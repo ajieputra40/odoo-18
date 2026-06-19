@@ -1,0 +1,141 @@
+<odoo>
+  <!-- LIST -->
+  <record id="view_hr_wf_mpd_list" model="ir.ui.view">
+    <field name="name">hr.workflow.mpd.list</field>
+    <field name="model">hr.workflow.mpd</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="sk_nomor_gd"/>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="move_type"/>
+        <field name="target_dept"/>
+        <field name="target_job"/>
+        <field name="target_gd_company_id"/>
+        <field name="effective_date"/>
+        <field name="state"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_hr_wf_mpd_form" model="ir.ui.view">
+    <field name="name">hr.workflow.mpd.form</field>
+    <field name="model">hr.workflow.mpd</field>
+    <field name="arch" type="xml">
+      <form string="Mutasi / Promosi / Demosi">
+        <header>
+            <button name="action_submit_l2" type="object" string="Submit to L2"
+                    class="oe_highlight"
+                    invisible="state != 'draft'"/>
+
+            <button name="action_l2_approve" type="object" string="L2 Approve"
+                    invisible="state != 'l2'"/>
+
+            <button name="action_hr_region_done" type="object" string="HR Region Complete"
+                    groups="hr_wf_mpd.group_hr_region,hr_wf_kontrak.group_ir"
+                    invisible="state != 'hr_region'"/>
+
+            <button name="action_pmo_approve" type="object" string="PMO Approve"
+                    groups="mpp_project_budget.group_mpp_pmo"
+                    invisible="state != 'pmo'"/>
+
+            <button name="action_employee_confirm_clearance" type="object" string="Employee Confirm Clearance"
+                    invisible="state != 'employee_clearance'"/>
+
+            <button name="action_ops_verify" type="object" string="Logistics Approval"
+                    groups="hr_wf_mpd.group_logistics,hr_wf_mpd.group_it,hr_wf_kontrak.group_ir"
+                    invisible="state != 'ops_verify'"/>
+
+            <button name="action_ir_finalize" type="object" string="IR Finalize"
+                    class="oe_highlight" groups="hr_wf_kontrak.group_ir"
+                    invisible="state != 'ir'"/>
+
+            <button name="action_cancel" type="object" string="Cancel"
+                    invisible="state not in ['draft','l2','hr_region','pmo','employee_clearance','ops_verify','ir']"/>
+
+            <!-- <button name="action_generate_pkwt"
+                    type="object"
+                    string="Generate PKWT"
+                    class="btn-primary"
+                    groups="hr_wf_kontrak.group_ir"
+                    invisible="state != 'done'"/>
+
+            <button name="action_generate_addendum"
+                    type="object"
+                    string="Generate Addendum"
+                    class="btn-secondary"
+                    groups="hr_wf_kontrak.group_ir"
+                    invisible="state != 'done'"/> -->
+
+            <button name="action_generate_mpd_gd"
+                    type="object"
+                    string="Generate addendum on GD"
+                    class="oe_highlight"
+                    invisible="state != 'done'"/>
+
+            <field name="state" widget="statusbar"
+                    statusbar_visible="draft,l2,hr_region,pmo,employee_clearance,ops_verify,ir,done"/>
+        </header>
+
+        <sheet>
+          <group>
+            <field name="name" readonly="1"/>
+            <field name="employee_id" required="1"
+                   domain="[('id', 'in', allowed_employee_ids)]"
+                   options="{'no_create': True}"/>
+            <field name="move_type" required="1"/>
+            <field name="effective_date" required="1"/>
+            <field name="project_master_id" required="1" options="{'no_create': True}"/>
+            <field name="project_name" readonly="1"/>
+            <field name="sk_nomor_gd" readonly="state not in ('ir','done')"/>
+          </group>
+
+          <group string="Target">
+            <field name="target_dept" required="1"/>
+            <field name="target_job"/>
+            <field name="target_gd_company_id" options="{'no_create': True}"/>
+          </group>
+
+          <group string="Approvers (computed)">
+            <field name="l1_user_id" readonly="1"/>
+            <field name="l2_user_id" readonly="1"/>
+            <field name="hr_region_group_id"/>
+            <field name="pmo_group_id"/>
+            <field name="logistics_group_id"/>
+            <field name="it_group_id"/>
+            <field name="ir_group_id"/>
+          </group>
+
+          <group string="Notes">
+            <field name="l1_note"/>
+            <field name="l2_note"
+                    readonly="state not in ('l2','hr_region','pmo','employee_clearance','ops_verify','ir')"/>
+            <field name="hr_region_note"
+                    readonly="state != 'hr_region'"/>
+            <field name="ops_note"
+                    readonly="state != 'ops_verify'"/>
+            <field name="ir_note"
+                    readonly="state != 'ir'"/>
+          </group>
+
+          <group string="Clearance">
+            <field name="clearance_needed_logistics"/>
+            <field name="clearance_needed_it"/>
+            <field name="clearance_done_logistics"/>
+            <field name="clearance_done_it"/>
+          </group>
+
+          <notebook>
+            <page string="Activities / Chatter">
+              <field name="activity_ids"/>
+              <field name="message_follower_ids"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

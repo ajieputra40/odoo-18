@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_aventis_opex_pm_admin,aventis.opex.pm admin,model_aventis_opex_pm,aventis_e_opex.group_aventis_e_opex_admin,1,1,1,1
+access_aventis_opex_pm_field,aventis.opex.pm field,model_aventis_opex_pm,aventis_e_opex.group_aventis_e_opex_field_team,1,0,0,0
+access_aventis_opex_pm_l2,aventis.opex.pm l2,model_aventis_opex_pm,aventis_e_opex.group_aventis_e_opex_l2,1,0,0,0
+access_aventis_opex_police_admin,aventis.opex.police.number admin,model_aventis_opex_police_number,aventis_e_opex.group_aventis_e_opex_admin,1,1,1,1
+access_aventis_opex_police_field,aventis.opex.police.number field,model_aventis_opex_police_number,aventis_e_opex.group_aventis_e_opex_field_team,1,0,0,0
+access_aventis_opex_police_l2,aventis.opex.police.number l2,model_aventis_opex_police_number,aventis_e_opex.group_aventis_e_opex_l2,1,0,0,0
+access_aventis_opex_request_admin,aventis.opex.request admin,model_aventis_opex_request,aventis_e_opex.group_aventis_e_opex_admin,1,1,1,1
+access_aventis_opex_request_l2,aventis.opex.request l2,model_aventis_opex_request,aventis_e_opex.group_aventis_e_opex_l2,1,1,0,0
+access_aventis_opex_request_field,aventis.opex.request field,model_aventis_opex_request,aventis_e_opex.group_aventis_e_opex_field_team,1,1,1,0
+access_aventis_opex_settlement_line_admin,aventis.opex.settlement.line admin,model_aventis_opex_settlement_line,aventis_e_opex.group_aventis_e_opex_admin,1,1,1,1
+access_aventis_opex_settlement_line_l2,aventis.opex.settlement.line l2,model_aventis_opex_settlement_line,aventis_e_opex.group_aventis_e_opex_l2,1,0,0,0
+access_aventis_opex_settlement_line_field,aventis.opex.settlement.line field,model_aventis_opex_settlement_line,aventis_e_opex.group_aventis_e_opex_field_team,1,1,1,0

@@ -1,0 +1,172 @@
+<odoo>
+  <record id="region_r00001" model="employee.region">
+    <field name="code">R00001</field>
+    <field name="name">Nation Wide</field>
+  </record>
+  <record id="stock_location_region_r00001" model="stock.location">
+    <field name="name">R00001 - Nation Wide</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00002" model="employee.region">
+    <field name="code">R00002</field>
+    <field name="name">All Java</field>
+  </record>
+  <record id="stock_location_region_r00002" model="stock.location">
+    <field name="name">R00002 - All Java</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00003" model="employee.region">
+    <field name="code">R00003</field>
+    <field name="name">All Sumatera</field>
+  </record>
+  <record id="stock_location_region_r00003" model="stock.location">
+    <field name="name">R00003 - All Sumatera</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00004" model="employee.region">
+    <field name="code">R00004</field>
+    <field name="name">All Kalimantan</field>
+  </record>
+  <record id="stock_location_region_r00004" model="stock.location">
+    <field name="name">R00004 - All Kalimantan</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00005" model="employee.region">
+    <field name="code">R00005</field>
+    <field name="name">All Sulawesi</field>
+  </record>
+  <record id="stock_location_region_r00005" model="stock.location">
+    <field name="name">R00005 - All Sulawesi</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00006" model="employee.region">
+    <field name="code">R00006</field>
+    <field name="name">All Papua</field>
+  </record>
+  <record id="stock_location_region_r00006" model="stock.location">
+    <field name="name">R00006 - All Papua</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00007" model="employee.region">
+    <field name="code">R00007</field>
+    <field name="name">All BalNusra</field>
+  </record>
+  <record id="stock_location_region_r00007" model="stock.location">
+    <field name="name">R00007 - All BalNusra</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00008" model="employee.region">
+    <field name="code">R00008</field>
+    <field name="name">JABO1-Jakbar-Banten</field>
+  </record>
+  <record id="stock_location_region_r00008" model="stock.location">
+    <field name="name">R00008 - JABO1-Jakbar-Banten</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00009" model="employee.region">
+    <field name="code">R00009</field>
+    <field name="name">JABO2-Jakpus-Jaksel-DeBoSuk</field>
+  </record>
+  <record id="stock_location_region_r00009" model="stock.location">
+    <field name="name">R00009 - JABO2-Jakpus-Jaksel-DeBoSuk</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00010" model="employee.region">
+    <field name="code">R00010</field>
+    <field name="name">JABO3-Jakut-Jaktim-BeKar</field>
+  </record>
+  <record id="stock_location_region_r00010" model="stock.location">
+    <field name="name">R00010 - JABO3-Jakut-Jaktim-BeKar</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00011" model="employee.region">
+    <field name="code">R00011</field>
+    <field name="name">West Java</field>
+  </record>
+  <record id="stock_location_region_r00011" model="stock.location">
+    <field name="name">R00011 - West Java</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00012" model="employee.region">
+    <field name="code">R00012</field>
+    <field name="name">Central Java</field>
+  </record>
+  <record id="stock_location_region_r00012" model="stock.location">
+    <field name="name">R00012 - Central Java</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00013" model="employee.region">
+    <field name="code">R00013</field>
+    <field name="name">East Java</field>
+  </record>
+  <record id="stock_location_region_r00013" model="stock.location">
+    <field name="name">R00013 - East Java</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00014" model="employee.region">
+    <field name="code">R00014</field>
+    <field name="name">North Central Sumatera (NCS)</field>
+  </record>
+  <record id="stock_location_region_r00014" model="stock.location">
+    <field name="name">R00014 - North Central Sumatera (NCS)</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00015" model="employee.region">
+    <field name="code">R00015</field>
+    <field name="name">South Sumatera (SS)</field>
+  </record>
+  <record id="stock_location_region_r00015" model="stock.location">
+    <field name="name">R00015 - South Sumatera (SS)</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00016" model="employee.region">
+    <field name="code">R00016</field>
+    <field name="name">North Sumatera (NS)</field>
+  </record>
+  <record id="stock_location_region_r00016" model="stock.location">
+    <field name="name">R00016 - North Sumatera (NS)</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00017" model="employee.region">
+    <field name="code">R00017</field>
+    <field name="name">Central Sumatera (CS)</field>
+  </record>
+  <record id="stock_location_region_r00017" model="stock.location">
+    <field name="name">R00017 - Central Sumatera (CS)</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00018" model="employee.region">
+    <field name="code">R00018</field>
+    <field name="name">Papua Maluku (PUMA)</field>
+  </record>
+  <record id="stock_location_region_r00018" model="stock.location">
+    <field name="name">R00018 - Papua Maluku (PUMA)</field>
+    <field name="usage">internal</field>
+  </record>
+
+  <record id="region_r00022" model="employee.region">
+    <field name="code">R00022</field>
+    <field name="name">All Jabo</field>
+  </record>
+  <record id="stock_location_region_r00022" model="stock.location">
+    <field name="name">R00022 - All Jabo</field>
+    <field name="usage">internal</field>
+  </record>
+</odoo>

@@ -1,0 +1,192 @@
+<odoo>
+    <record id="view_idp_opex_request_tree" model="ir.ui.view">
+        <field name="name">idp.opex.request.tree</field>
+        <field name="model">idp.opex.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="requester_user_id"/>
+                <field name="activity_id"/>
+                <field name="period_id"/>
+                <field name="request_amount"/>
+                <field name="transfer_amount"/>
+                <field name="balance_remaining"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_opex_request_search" model="ir.ui.view">
+        <field name="name">idp.opex.request.search</field>
+        <field name="model">idp.opex.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="requester_user_id"/>
+                <field name="activity_id"/>
+                <field name="period_id"/>
+                <filter string="Submitted" name="submitted" domain="[('state','=','submitted')]"/>
+                <filter string="Approved" name="approved" domain="[('state','=','approved')]"/>
+                <filter string="Transferred" name="transferred" domain="[('state','=','transferred')]"/>
+                <filter string="Settlement Submitted" name="settlement_submitted" domain="[('state','=','settlement_submitted')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Requester" name="group_requester" context="{'group_by': 'requester_user_id'}"/>
+                    <filter string="Period" name="group_period" context="{'group_by': 'period_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_idp_opex_request_form" model="ir.ui.view">
+        <field name="name">idp.opex.request.form</field>
+        <field name="model">idp.opex.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_request" string="Submit Request" type="object" class="btn-primary" invisible="state != 'draft'" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+                    <button name="action_admin_approve_request" string="Approve Request" type="object" class="btn-primary" invisible="state != 'submitted'" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                    <button name="action_admin_reject_request" string="Reject Request" type="object" class="btn-secondary" invisible="state != 'submitted'" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                    <button name="action_admin_mark_transferred" string="Mark Transferred" type="object" class="btn-primary" invisible="state != 'approved'" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                    <button name="action_submit_settlement" string="Submit Settlement" type="object" class="btn-primary" invisible="state != 'transferred'" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+                    <button name="action_admin_approve_all_settlement" string="Approve Expense" type="object" class="btn-primary" invisible="state != 'settlement_submitted'" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                    <button name="action_admin_reject_all_settlement" string="Reject Expense" type="object" class="btn-secondary" invisible="state != 'settlement_submitted'" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,transferred,settlement_submitted,completed,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="requester_user_id" readonly="1"/>
+                            <field name="requester_employee_id" readonly="1"/>
+                            <field name="activity_id" readonly="state != 'draft'"/>
+                            <field name="period_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="police_number" readonly="state != 'draft'"/>
+                            <field name="request_amount" readonly="state != 'draft'"/>
+                            <field name="transfer_amount" readonly="state not in ['approved']" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                            <field name="balance_remaining" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Request Detail">
+                            <group>
+                                <field name="request_note" readonly="state != 'draft'"/>
+                                <field name="admin_note" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                                <field name="approved_by" readonly="1"/>
+                                <field name="approved_date" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Transfer" groups="idp_e_opex.group_idp_e_opex_admin,idp_e_opex.group_idp_e_opex_field_team">
+                            <group>
+                                <field name="transfer_amount" readonly="state not in ['approved']" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                                <field name="transfer_date" readonly="state not in ['approved']" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                                <field name="transfer_reference" readonly="state not in ['approved']" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                                <field name="transfer_proof_attachment_ids" widget="many2many_binary" readonly="state not in ['approved']" groups="idp_e_opex.group_idp_e_opex_admin"/>
+                            </group>
+                        </page>
+
+                        <page string="Settlement">
+                            <field name="settlement_line_ids" readonly="state not in ['transferred']" context="{'default_activity_id': activity_id, 'default_period_id': period_id}">
+                                <list editable="bottom">
+                                    <field name="activity_id"/>
+                                    <field name="expense_type_id"/>
+                                    <field name="period_id"/>
+                                    <field name="amount"/>
+                                    <field name="description"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="state" readonly="1"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="total_settlement_submitted" readonly="1"/>
+                                <field name="total_settlement_approved" readonly="1"/>
+                                <field name="balance_remaining" readonly="1"/>
+                                <field name="settlement_submitted_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_idp_opex_request_all" model="ir.actions.act_window">
+        <field name="name">All OPEX</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_idp_opex_request_user_request" model="ir.actions.act_window">
+        <field name="name">User Request</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','in',['submitted','approved','rejected'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_idp_opex_request_transfer" model="ir.actions.act_window">
+        <field name="name">Transfer</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','in',['approved','transferred'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_idp_opex_request_expense" model="ir.actions.act_window">
+        <field name="name">Expense</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','in',['transferred','settlement_submitted','completed'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_idp_opex_field_request" model="ir.actions.act_window">
+        <field name="name">Request</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid)]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="context">{'default_requester_user_id': uid}</field>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_field_team')])]"/>
+    </record>
+
+    <record id="action_idp_opex_field_settlement" model="ir.actions.act_window">
+        <field name="name">Settlement</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid), ('state','in',['transferred','settlement_submitted'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_field_team')])]"/>
+    </record>
+
+    <record id="action_idp_opex_field_history" model="ir.actions.act_window">
+        <field name="name">History</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid), ('state','in',['completed','rejected'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_field_team')])]"/>
+    </record>
+
+    <record id="action_idp_opex_field_notification" model="ir.actions.act_window">
+        <field name="name">Notification</field>
+        <field name="res_model">idp.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid), ('state','in',['approved','rejected','transferred','settlement_submitted','completed'])]</field>
+        <field name="search_view_id" ref="idp_e_opex.view_idp_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('idp_e_opex.group_idp_e_opex_field_team')])]"/>
+    </record>
+</odoo>

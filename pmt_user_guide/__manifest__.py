@@ -1,0 +1,25 @@
+{
+    "name": "PMT User Guide",
+    "summary": "App-based PMT user guide and process flow handbook",
+    "version": "18.0.1.0.0",
+    "license": "LGPL-3",
+    "category": "Tools",
+    "depends": [
+        "base",
+        "mail",
+        "hr",
+        "hr_wf_kontrak",
+        "hr_wf_mpd",
+        "hr_wf_resign",
+        "hr_wf_exit_clearance",
+        "mpp_project_budget",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/pmt_user_guide_views.xml",
+        "views/pmt_user_guide_menu.xml",
+        "data/pmt_user_guide_data.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

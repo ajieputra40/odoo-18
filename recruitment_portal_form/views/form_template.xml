@@ -1,0 +1,198 @@
+<odoo>
+    <template id="form_template" name="Recruitment Form">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Recruitment Application</h2>
+                <form action="/recruitment/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="access_token" t-att-value="recruitment_record and recruitment_record.access_token or ''"/>
+                    <div class="form-group"><label>Nama Lengkap (Sesuai KTP)</label><input type="text" name="name" required="required" class="form-control" t-att-value="recruitment_record and recruitment_record.name or ''"/></div>
+                    <div class="form-group"><label>Tempat Lahir</label><input type="text" name="birth_place" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Tanggal Lahir</label><input type="date" name="birth_date" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Jenis Kelamin</label>
+                        <select name="gender" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="male">Laki-laki</option>
+                            <option value="female">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>NIK KTP</label>
+                        <input type="text" name="nik_ktp" pattern="\d{16}" maxlength="16" minlength="16" class="form-control" required="required" placeholder="Enter 16 digit NIK"/>
+                        <small class="form-text text-muted">Must be exactly 16 digits.</small>
+                    </div>
+                    <div class="form-group"><label>Nama Ibu Kandung</label><input type="text" name="ibu_kandung" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Agama</label>
+                        <select name="religion" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="islam" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'islam' else None">Islam</option>
+                            <option value="kristen_protestan" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'kristen_protestan' else None">Kristen Protestan</option>
+                            <option value="katolik" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'katolik' else None">Katolik</option>
+                            <option value="hindu" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'hindu' else None">Hindu</option>
+                            <option value="buddha" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'buddha' else None">Buddha</option>
+                            <option value="konghucu" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'konghucu' else None">Konghucu</option>
+                            <option value="kepercayaan" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'kepercayaan' else None">Penghayat Kepercayaan</option>
+                            <option value="lainnya" t-att-selected="'selected' if recruitment_record and recruitment_record.religion == 'lainnya' else None">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required="required" class="form-control" t-att-value="recruitment_record and recruitment_record.email or ''"/></div>
+                    <div class="form-group">
+                        <label>Status Perkawinan</label>
+                        <select name="marital_status" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="single" t-att-selected="'selected' if recruitment_record and recruitment_record.marital_status == 'single' else None">Lajang</option>
+                            <option value="married" t-att-selected="'selected' if recruitment_record and recruitment_record.marital_status == 'married' else None">Menikah</option>
+                            <option value="divorced" t-att-selected="'selected' if recruitment_record and recruitment_record.marital_status == 'divorced' else None">Cerai</option>
+                            <option value="widowed" t-att-selected="'selected' if recruitment_record and recruitment_record.marital_status == 'widowed' else None">Janda / Duda</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Tanggal Bergabung</label><input type="date" name="join_date" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Region</label>
+                        <input type="text" name="region" required="required" class="form-control"
+                               t-att-value="(recruitment_record and recruitment_record.mpp_project_id and recruitment_record.mpp_project_id.mpp_region_id and recruitment_record.mpp_project_id.mpp_region_id.name) or (recruitment_record and recruitment_record.region) or ''"
+                               t-att-readonly="'readonly' if recruitment_record and recruitment_record.mpp_project_id else None"/>
+                    </div>
+                    <div class="form-group"><label>Nomor NPWP</label><input type="text" name="npwp" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Nomor BPJS Kesehatan</label><input type="text" name="bpjs_kesehatan" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Nomor BPJS Ketenagakerjaan</label><input type="text" name="bpjs_ketenagakerjaan" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Posisi</label>
+                        <select name="posisi" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Operation">Operation</option>
+                            <option value="Management">Management</option>
+                        </select>
+                    </div>
+                    <t t-if="recruitment_record and recruitment_record.mpp_project_id">
+                        <div class="form-group">
+                            <label>Assigned Project</label>
+                            <input type="text" class="form-control" readonly="readonly"
+                                   t-att-value="recruitment_record.mpp_project_id.project_name or recruitment_record.mpp_project_id.project_code or ''"/>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="form-group">
+                            <label>Assigned Project</label>
+                            <select name="project_code_id" class="form-control">
+                                <option value="">Select</option>
+                                <t t-foreach="project_codes" t-as="project_code">
+                                    <option t-att-value="project_code.id"
+                                            t-att-selected="'selected' if recruitment_record and recruitment_record.project_code_id and recruitment_record.project_code_id.id == project_code.id else None">
+                                        <t t-esc="project_code.code"/> - <t t-esc="project_code.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </t>
+                    <div class="form-group"><label>Nomor Handphone</label><input type="text" name="phone" required="required" class="form-control" t-att-value="recruitment_record and recruitment_record.phone or ''"/></div>
+                    <div class="form-group"><label>Alamat Tinggal Sesuai KTP</label><textarea name="address_ktp" required="required" class="form-control"></textarea></div>
+                    <div class="form-group"><label>Kelurahan</label><input type="text" name="kelurahan_ktp" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Kecamatan</label><input type="text" name="kecamatan_ktp" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Kabupaten</label><input type="text" name="kabupaten_ktp" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Provinsi</label><input type="text" name="provinsi_ktp" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Kode Pos</label><input type="text" name="kode_pos" required="required" class="form-control"/></div>
+                    
+                    <div class="form-group"><label>Nomor Kontak Darurat</label><input type="text" name="emergency_contact" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Nama Kontak Darurat</label><input type="text" name="emergency_name" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Hubungan Dengan Employee</label>
+                        <select name="emergency_relation" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="ayah" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'ayah' else None">Ayah</option>
+                            <option value="ibu" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'ibu' else None">Ibu</option>
+                            <option value="suami_istri" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'suami_istri' else None">Suami / Istri</option>
+                            <option value="saudara_kandung" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'saudara_kandung' else None">Saudara Kandung</option>
+                            <option value="anak" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'anak' else None">Anak</option>
+                            <option value="kerabat" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'kerabat' else None">Kerabat</option>
+                            <option value="lainnya" t-att-selected="'selected' if recruitment_record and recruitment_record.emergency_relation == 'lainnya' else None">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Nomor Rekening</label><input type="text" name="bank_account" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Nama Bank</label><input type="text" name="bank_name" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Nama Pemilik Rekening</label><input type="text" name="account_holder" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Salary Replacement</label>
+                        <input type="number" step="0.01" name="salary_replacement" class="form-control"
+                               t-att-value="recruitment_record and recruitment_record.salary_replacement or ''"/>
+                    </div>
+                    <div class="form-group"><label>No Kartu Keluarga</label><input type="text" name="kk_number" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>No SKCK</label><input type="text" name="skck_number" class="form-control"/></div>
+                    <div class="form-group"><label>Masa Aktif SKCK</label><input type="date" name="skck_valid_date" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Pendidikan</label>
+                        <select name="education" required="required" class="form-control">
+                            <option value="">Select</option>
+                            <option value="sd" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'sd' else None">SD</option>
+                            <option value="smp" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'smp' else None">SMP</option>
+                            <option value="sma_smk" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'sma_smk' else None">SMA / SMK</option>
+                            <option value="d1" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'd1' else None">D1</option>
+                            <option value="d2" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'd2' else None">D2</option>
+                            <option value="d3" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'd3' else None">D3</option>
+                            <option value="d4" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'd4' else None">D4</option>
+                            <option value="s1" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 's1' else None">S1</option>
+                            <option value="s2" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 's2' else None">S2</option>
+                            <option value="s3" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 's3' else None">S3</option>
+                            <option value="lainnya" t-att-selected="'selected' if recruitment_record and recruitment_record.education == 'lainnya' else None">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>KTP</label><input type="file" name="ktp_attachment" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>KK</label><input type="file" name="kk_attachment" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Pass Foto</label><input type="file" name="photo_passport" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Foto Buku Rekening</label><input type="file" name="bank_book_attachment" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Scan Commitment Letter</label><input type="file" name="commitment_letter" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>CV</label><input type="file" name="cv_file" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>NPWP</label><input type="file" name="npwp_file" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>SKCK</label><input type="file" name="skck_file" class="form-control"/></div>
+                    <div class="form-group"><label>SIM A/B1</label><input type="file" name="sim_a_b1_file" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>SIM C</label><input type="file" name="sim_c_file" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Surat Keterangan Sehat</label><input type="file" name="health_certificate" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Surat Bebas Narkoba</label><input type="file" name="drug_free_letter" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Kartu BPJS Kesehatan</label><input type="file" name="bpjs_kesehatan_card" required="required" class="form-control"/></div>
+                    <div class="form-group"><label>Kartu BPJS Ketenagakerjaan</label><input type="file" name="bpjs_ketenagakerjaan_card" required="required" class="form-control"/></div>
+                    <div class="form-group">
+                        <label>Recruiter</label>
+                        <!-- <select name="recruiter_id" class="form-control" required="required">
+                            <option value="">Select</option>
+                            <t t-foreach="recruiters" t-as="recruiter">
+                                <option t-att-value="recruiter.id"><t t-esc="recruiter.name"/></option>
+                            </t>
+                        </select> -->
+                        <select name="recruiter_id" required="required" class="form-control">
+                            <t t-foreach="recruiters" t-as="rec">
+                                <option t-att-value="rec.id"
+                                        t-att-selected="'selected' if rec.id == selected_recruiter_id else None">
+                                    <t t-esc="rec.name"/> (<t t-esc="rec.x_nik_karyawan"/>)
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Apakah Anda pernah bekerja di perusahaan ini sebelumnya?</label>
+                        <select name="is_rehire" class="form-control">
+                            <option value="">Select</option>
+                            <option value="yes">Ya</option>
+                            <option value="no">Tidak</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jika Ya, mohon jelaskan (contoh: tahun bekerja, posisi, alasan resign)</label>
+                        <textarea name="rehire_note" class="form-control"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="thank_you" name="Thank You">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Thank you for submitting your application!</h2>
+            </div>
+        </t>
+    </template>
+</odoo>

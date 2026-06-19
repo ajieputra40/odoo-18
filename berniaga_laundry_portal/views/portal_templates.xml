@@ -1,0 +1,78 @@
+<odoo>
+    <template id="track_page" name="Laundry Tracking">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-7">
+                        <h1 class="mb-3">Track Laundry Order</h1>
+                        <t t-if="error">
+                            <div class="alert alert-danger"><t t-esc="error"/></div>
+                        </t>
+                        <form action="/track" method="post" class="card p-4">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="mb-3">
+                                <label class="form-label">Tracking code or order number</label>
+                                <input type="text" name="code" class="form-control" required="required"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="phone" class="form-control" required="required"/>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Track</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="track_result_page" name="Laundry Tracking Result">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <t t-if="order">
+                    <h1 class="mb-3">Order <t t-esc="order.name"/></h1>
+                    <div class="card mb-4 p-4">
+                        <div><strong>Status:</strong> <t t-esc="order.state"/></div>
+                        <div><strong>Promised date:</strong> <t t-esc="order.promised_date"/></div>
+                        <div><strong>Payment status:</strong> <t t-esc="order.payment_status"/></div>
+                    </div>
+                    <div class="card p-4">
+                        <h2 class="h4">Order Lines</h2>
+                        <ul class="list-group list-group-flush">
+                            <t t-foreach="order.line_ids" t-as="line">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><t t-esc="line.service_id.name"/> <t t-if="line.description">- <t t-esc="line.description"/></t></span>
+                                    <span><t t-esc="line.subtotal"/></span>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-warning">Order not found.</div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_laundry_orders" name="My Laundry Orders">
+        <t t-call="portal.portal_layout">
+            <div class="o_portal_wrap">
+                <div class="container py-4">
+                    <h1>My Laundry Orders</h1>
+                    <t t-if="orders">
+                        <ul class="list-group">
+                            <t t-foreach="orders" t-as="order">
+                                <li class="list-group-item">
+                                    <strong><t t-esc="order.name"/></strong>
+                                    - <t t-esc="order.state"/>
+                                </li>
+                            </t>
+                        </ul>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
+

@@ -1,0 +1,14 @@
+<odoo>
+    <!-- Group for DMS Administrator -->
+    <record id="group_dms_admin" model="res.groups">
+        <field name="name">DMS Administrator</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <!-- Group for DMS User -->
+    <record id="group_dms_user" model="res.groups">
+        <field name="name">DMS User</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+</odoo>

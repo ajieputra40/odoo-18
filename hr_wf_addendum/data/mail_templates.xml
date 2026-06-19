@@ -1,0 +1,17 @@
+<odoo>
+  <record id="mail_tmpl_addendum_letter" model="mail.template">
+    <field name="name">Addendum Letter</field>
+    <field name="model_id" ref="model_hr_workflow_addendum"/>
+    <field name="subject">Addendum – ${object.employee_id.name} (${object.name})</field>
+    <field name="email_from">${(user.email_formatted or '')}</field>
+    <field name="email_to">${object.employee_id.work_email or ''}</field>
+    <field name="body_html"><![CDATA[
+      <p>Dear ${object.employee_id.name},</p>
+      <p>Please find attached your addendum effective on ${format_date(object.effective_date)}.</p>
+      <p>Summary: ${object.change_summary or ''}</p>
+      <p>Regards,<br/>IR</p>
+    ]]></field>
+    <!-- <field name="report_template" ref="hr_wf_addendum.action_report_addendum"/> -->
+    <!-- <field name="report_name">${'Addendum_' + (object.name or '')}</field> -->
+  </record>
+</odoo>

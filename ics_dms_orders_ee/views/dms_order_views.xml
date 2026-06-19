@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="action_dms_orders" model="ir.actions.act_window">
+    <field name="name">Orders</field>
+    <field name="res_model">dms.order</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_ics_dms_orders"
+            name="Orders"
+            groups="ics_dms_access_control.group_dms_admin,ics_dms_access_control.group_dms_user"
+            parent="ics_atpm_dms_ee.menu_ics_dms_root"
+            action="action_dms_orders"
+            sequence="2"/>
+
+  <!-- List -->
+  <record id="view_dms_order_list" model="ir.ui.view">
+    <field name="name">dms.order.list</field>
+    <field name="model">dms.order</field>
+    <field name="arch" type="xml">
+      <list string="DMS Orders">
+        <field name="create_date"/>
+        <field name="dms_so"/>
+        <field name="dms_id"/>
+        <field name="partner_id"/>
+        <field name="order_type" optional="hide"/>
+        <field name="order_date"/>
+        <field name="dealer_company_id"/>
+        <field name="amount_total"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form -->
+  <record id="view_dms_order_form" model="ir.ui.view">
+    <field name="name">dms.order.form</field>
+    <field name="model">dms.order</field>
+    <field name="arch" type="xml">
+      <form string="DMS Order">
+        <sheet>
+          <group>
+            <group>
+              <field name="partner_id"/>
+              <field name="order_type" readonly="1"/>
+              <field name="sales_type" readonly="1"/>
+              <field name="leasing_account" readonly="1"/>
+              <field name="leasing_status" readonly="1"/>
+              <field name="repair_order" readonly="1" invisible="not repair_order"/>
+            </group>
+            <group>
+              <field name="order_date"/>
+              <field name="dms_id"/>
+              <field name="dms_so"/>
+              <field name="dealer_company_id"/>
+              <field name="currency_id"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Order Lines">
+              <field name="line_ids" readonly="1">
+                <list create="false" delete="false" edit="false">
+                  <field name="product_id"/>
+                  <field name="category_upper"/>
+                  <field name="quantity"/>
+                  <field name="uom_id"/>
+                  <field name="price_unit"/>
+                  <field name="tax_ids" widget="many2many_tags"/>
+                  <field name="discount"/>
+                  <field name="amount_subtotal" readonly="1"/>
+                  <field name="amount_total" readonly="1"/>
+                </list>
+              </field>
+            </page>
+
+            <page string="Invoice &amp; Payment">
+              <field name="invoice_ids" readonly="1">
+                <list create="false" delete="false" edit="false">
+                  <field name="date"/>
+                  <field name="invoice_type"/>
+                  <field name="journal_entry"/>
+                  <field name="amount"/>
+                  <field name="payment_status"/>
+                </list>
+              </field>
+            </page>
+
+            <page string="Lot/Serial Number">
+              <field name="lot_ids" readonly="1">
+                <list create="false" delete="false" edit="false">
+                  <field name="product"/>
+                  <field name="quantity"/>
+                  <field name="uom"/>
+                  <field name="lot"/>
+                  <field name="dinamo_number"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+
+          <div class="oe_subtotal_footer oe_right">
+              <group>
+                  <field name="amount_untaxed" readonly="1"/>
+                  <field name="amount_tax" readonly="1"/>
+                  <field name="amount_total" readonly="1" class="fw-bold"/>
+              </group>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_dms_order_search" model="ir.ui.view">
+      <field name="name">dms.order.search</field>
+      <field name="model">dms.order</field>
+      <field name="arch" type="xml">
+          <search>
+              <field name="dms_so"/>
+              <field name="order_type"/>
+              <group expand="0" string="Group By">
+                <filter string="Order Type" name="groupby_order_tpye" context="{'group_by': 'order_type'}"/>
+              </group>
+          </search>
+      </field>
+  </record>
+</odoo>

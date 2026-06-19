@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="action_consumable_item" model="ir.actions.act_window">
+    <field name="name">Items</field>
+    <field name="res_model">consumable.item</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Create your first Item
+      </p>
+    </field>
+  </record>
+
+  <menuitem id="menu_consumable_root" name="Consumables" sequence="10" groups="consumable_request.group_consumable_request_admin"/>
+  <menuitem id="menu_consumable_item"
+            name="Items"
+            parent="menu_consumable_root"
+            action="action_consumable_item"
+            sequence="20"/>
+
+  <record id="view_consumable_item_tree" model="ir.ui.view">
+    <field name="name">consumable.item.tree</field>
+    <field name="model">consumable.item</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_consumable_item_form" model="ir.ui.view">
+    <field name="name">consumable.item.form</field>
+    <field name="model">consumable.item</field>
+    <field name="arch" type="xml">
+      <form string="Item">
+        <sheet>
+          <group>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>

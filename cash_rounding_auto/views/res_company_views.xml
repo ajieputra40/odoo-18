@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_company_form_cash_rounding_default" model="ir.ui.view">
+        <field name="name">res.company.form.cash.rounding.default</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="ics_surat_pesanan_kendaraan.ics_spk_view_company_form_inherit" />
+        <field name="arch" type="xml">
+            <field name="branch_manager_id" position="after">
+                <field name="cash_rounding_default_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_leasing_request_form_inherit_dp" model="ir.ui.view">
+    <field name="name">leasing.request.form.inherit.dp</field>
+    <field name="model">leasing.request</field>
+    <field name="inherit_id" ref="ics_leasing_request.view_leasing_request_form"/>
+    <field name="priority" eval="50"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//field[@name='unit_price']" position="after">
+        <field name="downpayment_ids"
+               widget="many2many_tags"
+               domain="[('sale_order_id', '=', sale_order_id), ('payment_type', 'in', ('down_payment', 'booking_fee')), ('state', '!=', 'cancel')]"
+               readonly="state not in ('draft', 'to_approve')"
+               options="{'no_create': True, 'no_create_edit': True}"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

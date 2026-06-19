@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sop_type_user,sop.type user,sop_hub.model_sop_type,base.group_user,1,1,1,0
+access_sop_item_user,sop.item user,sop_hub.model_sop_item,base.group_user,1,1,1,0
+access_sop_document_internal,sop.document internal read,sop_hub.model_sop_document,base.group_user,1,0,0,0
+access_sop_document_admin,sop.document admin,sop_hub.model_sop_document,sop_hub.group_sop_admin,1,1,1,1
+access_sop_ack_internal,sop.ack internal rw,sop_hub.model_sop_ack,base.group_user,1,1,0,0
+access_sop_ack_admin,sop.ack admin,sop_hub.model_sop_ack,sop_hub.group_sop_admin,1,1,1,1
+access_sop_document_internal,sop.document internal read,sop_hub.model_sop_document,base.group_user,1,0,0,0
+access_sop_ack_internal,sop.ack internal rw,sop_hub.model_sop_ack,base.group_user,1,1,0,0

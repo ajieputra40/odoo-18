@@ -1,0 +1,65 @@
+<odoo>
+    <template id="report_certificate_basic_electrical">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page"
+                    t-att-style="'
+                        padding:30px;
+                        font-family: Arial, sans-serif; color: white; 
+                        position: relative; 
+                        background-image: url(' + request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/training_certificate/static/src/img/basic-electrical-base.png); 
+                        background-size: cover; 
+                        background-repeat: no-repeat; 
+                        height:94%;
+                        background-position: top center;'">
+
+                    <div style="text-align: center; margin-top: 300px;margin-left:60px;color: black">
+                        <h2 style="font-size: 50px; color: #376A44;margin:0"><t t-esc="doc.participant_name"/></h2>
+                        <h3 style="font-size: 24px;color: black; margin-top: 10px;">No. <t t-esc="doc.certificate_number"/></h3>
+                        <h2 style="font-size: 30px;color: black;margin-top:20px"><t t-esc="doc.company_name"/></h2>
+                        <p style="font-size: 20px;margin-top: 5px;">
+                            Has attended and completion in the First Aid Training at Workplace in Bandung,
+                            <t t-if="doc.training_date">
+                                <t t-esc="doc.training_date.strftime('%d %B %Y')"/>
+                            </t>
+                        </p>
+                        <div style="position:absolute;left:330px">
+                            <p> </p>
+                            <p>
+                                Tenaga Ahli K3 Listrik<br/>
+                                PT. Harapan Utama Prima
+                            </p>
+                        </div>
+                        <div style="position:absolute;right:310px">
+                            <p>Jakarta, 
+                                <t t-if="doc.certificate_release_date">
+                                    <t t-esc="doc.certificate_release_date.strftime('%d %B %Y')"/>
+                                </t>
+                                <t t-if="not doc.certificate_release_date">[Tanggal Belum Ditentukan]</t>
+                            </p>
+                            <p>
+                                Head of Training Division<br/>
+                                PT. Harapan Utama Prima
+                            </p>
+                        </div>
+                        
+                    </div>
+
+                    <div style="position: absolute; top: 720px; right: 20px; margin-right:30px;color: black">
+                        <div style="margin-top: 10px; text-align: center;">
+                            <t t-if="doc.qr_image">
+                                <img t-attf-src="data:image/jpg;base64,{{ doc.qr_image }}" height="100" width="100" style='margin-left:20px' />
+                            </t>
+                            <p> Validity Period: 
+                                <t t-if="doc.valid_until">
+                                    <t t-esc="doc.valid_until.strftime('%d %B %Y')"/>
+                                </t>
+                            </p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

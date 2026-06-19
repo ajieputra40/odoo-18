@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="ics_spk_view_company_form_inherit" model="ir.ui.view">
+            <field name="name">ics_spk.res.company.form.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//field[@name='currency_id']" position="after">
+                     <field name="spk_sequence" string="SPK Sequence"
+                        invisible="company_type != 'dealer'" required="company_type == 'dealer'"/>
+                 </xpath>
+                <xpath expr="//group[@name='social_media']" position="after">
+                    <group string="Additional Information" invisible="company_type != 'dealer'">
+                        <field name="branch_manager_id"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        <record id="ics_spk_view_company_tree_inherit" model="ir.ui.view">
+            <field name="name">ics_spk.res.company.list.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="branch_manager_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

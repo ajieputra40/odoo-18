@@ -1,0 +1,20 @@
+{
+    "name": "HR MPD Workflow (Mutasi/Promosi/Demosi)",
+    "summary": "Manual MPD workflow: L1 → L2 → HR Region → PMO → Employee → Logistics/IT → IR",
+    "version": "18.0.1.0.0",
+    "license": "LGPL-3",
+    "category": "Human Resources",
+    "depends": ["base", "mail", "hr", "employee_duty_roaster", "hr_greatday_connector", "mpp_project_budget", "hr_wf_super_admin"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "data/data.xml",
+        "data/greatday_company_data.xml",
+        "views/menu.xml",
+        "views/greatday_company_views.xml",
+        "views/mpd_views.xml",
+        "views/hr_workflow_mpd_cancel_wizard.xml",
+    ],
+    "installable": True,
+}

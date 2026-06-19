@@ -1,0 +1,128 @@
+<odoo>
+    <!-- Form View -->
+    <record id="lot_sn_import_views_forms" model="ir.ui.view">
+        <field name="name">lot_sn_import_views_forms</field>
+        <field name="model">lot.sn.import</field>
+        <field name="arch" type="xml">
+            <form string="Lot SN import">
+                <header name="lot_sn_import">
+                    <button name="import_stock_move" string="LINK" class="oe_highlight" type="object" invisible="state == 'linked'"/>
+                    <button name="unlink_stock_move" string="UNLINK" class="btn btn-danger" type="object" invisible="state == 'unlink'"/>
+                    <field name="state" widget="statusbar" nolabel="1" statusbar_visible="unlink,linked,error" clickable="0"/>
+                </header>
+                <sheet name="lot_sn_import_sheet">
+
+                    <div class="oe_title">
+                        <label for="package_reference" string="Package Reference"/>
+                        <h1>
+                            <field name="package_reference" readonly="state == 'linked'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="lot_sn_import_group_a">
+                            <field name="picking" domain="[('picking_type_id.code','=','incoming'),('picking_type_id.return_picking_type_id','!=',False),('state','=','assigned')]" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="state == 'linked'"/>
+                            <field name="picking_line" domain="[('picking_id','=',picking),('product_id.tracking','!=','none')]" options="{'no_quick_create': True, 'no_create_edit' : True}" readonly="state == 'linked'"/>
+                            <field name="product_id" readonly="1" force_save="1"/>
+                            <field name="is_generate" readonly="state == 'linked'"/>
+                            <label for="next_serial" string="First SN" force_save="1"/>
+                            <div class="o_row">
+                                <field name="next_serial" class="oe_inline" invisible="not is_generate" readonly="state == 'linked'"/>
+                                <button name="assign_generate_serial_numbers" string="Assign Serial Numbers" type="object" class="btn-link" data-hotkey="k" title="Assign Serial Numbers" invisible="not is_generate and state == 'linked'">
+                                </button>
+                                <button name="action_clear_lot_serial_numbers" string="Clear All" type="object" class="btn-link" data-hotkey="k" title="Clear All" invisible="not is_generate or not display_clear_all and state == 'linked'">
+                                </button>
+                            </div>
+                            <field name="next_serial_count" force_save="1" invisible="not is_generate" readonly="state == 'linked'"/>
+                            <field name="display_clear_all" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="response_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator/>
+                    <separator/>
+                    <notebook name="lot_sn_import_notebook">
+                        <page string="Details Line" name="details_line">
+                            <field name="lot_sn_import_detail_ids" readonly="state == 'linked'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="lot_sn" widget="text" placeholder="Write your Lot/Serial Number one by one or copy paste a list." groups="stock.group_production_lot"/>
+                                    <field name="quantity" invisible="True"/>
+                                    <field name="available_quantity" invisible="True"/>
+                                    <field name="reserved_quantity" invisible="True"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="expiration_date" widget="text" placeholder="Write your Expiration Date one by one or copy paste a list." groups="stock.group_production_lot"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--  List View -->
+    <record id="lot_sn_import_views_list" model="ir.ui.view">
+        <field name="name">lot_sn_import_views_list</field>
+        <field name="model">lot.sn.import</field>
+        <field name="arch" type="xml">
+            <list js_class="import_lot_sn_list">
+                <field name="package_reference"/>
+                <field name="picking"/>
+                <field name="picking_line"/>
+                <field name="response_message" decoration-success="response_message == 'Success!'" decoration-warning="response_message != 'Success!'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="lot_sn_import_search_view" model="ir.ui.view">
+        <field name="name">lot_sn_import_search_view</field>
+        <field name="model">lot.sn.import</field>
+        <field name="arch" type="xml">
+            <search string="Search Lot/SN Import">
+                <field name="package_reference" string="Package" filter_domain="[('package_reference.name', 'ilike', self)]"/>
+                <field name="picking" string="Receipt Number" filter_domain="[('picking.name', 'ilike', self)]"/>
+                <separator/>
+                <filter string="Error Response" name="error" domain="[('response_message', '!=', 'Success!')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="lot_sn_import_action" model="ir.actions.act_window">
+        <field name="name">Lot/Serial Number Import</field>
+        <field name="res_model">lot.sn.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create New Lot/Serial Number Import</p>
+        </field>
+    </record>
+
+    <!-- Menampilkan expiration_date di lot.sn.import.detail  -->
+    <record id="expiration_date" model="ir.ui.view">
+        <field name="name">expiration_date</field>
+        <field name="model">stock.quant.package</field>
+        <field name="inherit_id" ref="stock.view_quant_package_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom_id']" position="after">
+                <field name="expiration_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_lot_form_inherit" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
+        <field name="arch" type="xml">
+            <field name="expiration_date" position="attributes">
+                <attribute name="string">Expiration/Warranty Date</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

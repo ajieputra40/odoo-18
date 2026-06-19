@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_hr_wf_drug_test" model="ir.sequence">
+        <field name="name">Drug Test</field>
+        <field name="code">hr.workflow.drug.test</field>
+        <field name="prefix">DT</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="approval_view_order_form" model="ir.ui.view">
+        <field name="name">approval_view_order_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='payment_action_void']" position="after">
+                <button name="button_to_approve" invisible="state in ('sale', 'cancel', 'rejected', 'to_approve')" string="Confirm" type="object" class="oe_highlight" />
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm']" position="after">
+                <button name="button_approved" type="object" string="Approved" class="oe_highlight" invisible="state != 'to_approve' or rejected != 0 or remaining_approval != 0"/>
+                <button name="button_reject" type="object" string="Reject" class="oe_highlight" invisible="state not in ('to_approve', 'approved') or rejected != 0 or remaining_approval != 0"/>
+            </xpath>
+            <xpath expr="//header/button[@id='action_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                <attribute name="invisible">state not in ('cancel', 'rejected')</attribute>
+            </xpath>
+            <!-- Add new page approval list in sale order -->
+            <xpath expr="//notebook" position="inside">
+                <page name="approval_list" string="Approval List" invisible="state in ('draft', 'sent', 'cancel')">
+                    <field name="approval_ids" force_save="1" readonly="1">
+                        <list string="Approval List">
+                            <field name="res_model" column_invisible="1"/>
+                            <field name="res_name" column_invisible="1"/>
+                            <field name="matrix_id" column_invisible="1"/>
+                            <field name="approver_seq" readonly="1" />
+                            <field name="approver_ids" widget="many2many_tags" readonly="1" />
+                            <field name="minimum_approved" readonly="1" />
+                            <field name="approved_by_ids" widget="many2many_tags" readonly="1" />
+                            <field name="rejected_by_ids" widget="many2many_tags" readonly="1" />
+                            <field name="rejected_message_id" readonly="1" />
+                            <field name="action_date" readonly="1"/>
+                            <field name="approved_count" column_invisible="1"/>
+                            <field name="rejected_count" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <!-- Edit header of Sale Order -->
+            <xpath expr="//header" position="inside">
+                <field name="user_can_approve" invisible="1"/>
+                <field name="rejected" invisible="1"/>
+                <field name="remaining_approval" invisible="1"/>
+                <button name="approving_matrix" type="object" string="Approve" class="oe_highlight" invisible="remaining_approval == 0 or state not in ('draft','to_approve') or user_can_approve == False"/>
+                <button name="open_reject_message_wizard" type="object" string="Reject" invisible="remaining_approval == 0 or state not in ('draft','to_approve') or user_can_approve == False"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_view_quotation_tree_with_onboarding" model="ir.ui.view">
+        <field name="name">Approval Sale Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_ids']" position="after">
+                <field name="remaining_approver"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_view_sale_order_list_upload" model="ir.ui.view">
+        <field name="name">Approval Sale Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_ids']" position="after">
+                <field name="remaining_approver"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_view_sales_order_filter_inherit" model="ir.ui.view">
+        <field name="name">view.sale.order.search.ics_approval_matrix_sale_order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='salesperson']" position="attributes">
+                <attribute name="domain">[('state', '==', 'to_approve'),('user_can_approve', '==', True)]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="group_repair_technician_own" model="res.groups">
+    <field name="name">Technician (Own)</field>
+    <field name="category_id" ref="base.module_category_inventory"/>
+  </record>
+
+  <record id="group_repair_technician_all" model="res.groups">
+    <field name="name">Technician (All)</field>
+    <field name="category_id" ref="base.module_category_inventory"/>
+  </record>
+
+  <record id="rule_repair_order_own_read" model="ir.rule">
+    <field name="name">Repair Orders - Own assigned only</field>
+    <field name="model_id" ref="repair.model_repair_order"/>
+    <field name="groups" eval="[(4, ref('ics_custom_repair_technician.group_repair_technician_own'))]"/>
+    <field name="domain_force">[('technician_ids.user_id', '=', user.id)]</field>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="0"/>
+    <field name="perm_create" eval="0"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+</odoo>

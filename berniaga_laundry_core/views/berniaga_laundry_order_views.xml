@@ -1,0 +1,140 @@
+<odoo>
+    <record id="view_berniaga_laundry_order_search" model="ir.ui.view">
+        <field name="name">berniaga.laundry.order.search</field>
+        <field name="model">berniaga.laundry.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="tracking_code"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Received" name="received" domain="[('state','=','received')]"/>
+                <filter string="Ready" name="ready" domain="[('state','=','ready')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Payment" name="group_payment" context="{'group_by':'payment_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_berniaga_laundry_order_list" model="ir.ui.view">
+        <field name="name">berniaga.laundry.order.list</field>
+        <field name="model">berniaga.laundry.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="order_date"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="state"/>
+                <field name="payment_status"/>
+                <field name="total_weight"/>
+                <field name="total_amount"/>
+                <field name="promised_date"/>
+                <field name="tracking_code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_berniaga_laundry_order_kanban" model="ir.ui.view">
+        <field name="name">berniaga.laundry.order.kanban</field>
+        <field name="model">berniaga.laundry.order</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="partner_id"/>
+                <field name="total_amount"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="partner_id"/></div>
+                            <div><field name="state"/></div>
+                            <div><field name="total_amount"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_berniaga_laundry_order_form" model="ir.ui.view">
+        <field name="name">berniaga.laundry.order.form</field>
+        <field name="model">berniaga.laundry.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_receive_order" type="object" string="Confirm/Receive" class="btn-primary"/>
+                    <button name="action_start_washing" type="object" string="Start Washing"/>
+                    <button name="action_start_drying" type="object" string="Start Drying"/>
+                    <button name="action_start_ironing" type="object" string="Start Ironing"/>
+                    <button name="action_qc" type="object" string="QC"/>
+                    <button name="action_mark_ready" type="object" string="Mark Ready"/>
+                    <button name="action_mark_delivered" type="object" string="Mark Delivered"/>
+                    <button name="action_mark_done" type="object" string="Mark Done"/>
+                    <button name="action_cancel" type="object" string="Cancel"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,received,washing,drying,ironing,qc,ready,delivered,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="order_date"/>
+                            <field name="promised_date"/>
+                            <field name="payment_status"/>
+                            <field name="pickup_required"/>
+                            <field name="delivery_required"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="tracking_code" readonly="1"/>
+                            <field name="portal_access_token" readonly="1"/>
+                            <field name="pos_order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="service_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="weight"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" readonly="1"/>
+                                    <field name="item_notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="address"/>
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                    <group>
+                        <field name="total_weight" readonly="1"/>
+                        <field name="total_amount" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_berniaga_laundry_order" model="ir.actions.act_window">
+        <field name="name">Laundry Orders</field>
+        <field name="res_model">berniaga.laundry.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_berniaga_laundry_order_search"/>
+    </record>
+</odoo>
+

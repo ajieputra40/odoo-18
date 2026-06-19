@@ -1,0 +1,210 @@
+<odoo>
+  <record id="action_hr_wf_exit_clearance" model="ir.actions.act_window">
+    <field name="name">Exit Clearance</field>
+    <field name="res_model">hr.workflow.exit.clearance</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_hr_wf_exit_clearance"
+            name="Exit Clearance"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_wf_exit_clearance"
+            sequence="50"
+            groups="base.group_user"/>
+
+  <record id="view_hr_wf_exit_clearance_form" model="ir.ui.view">
+    <field name="name">hr.workflow.exit.clearance.form</field>
+    <field name="model">hr.workflow.exit.clearance</field>
+    <field name="arch" type="xml">
+      <form string="Exit Clearance">
+        <header>
+          <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+          <button name="action_logistics_approve" type="object" string="Logistics Approve" groups="hr_wf_mpd.group_logistics" invisible="state != 'logistics'"/>
+          <button name="action_it_approve" type="object" string="IT Approve" groups="hr_wf_mpd.group_it" invisible="state != 'it'"/>
+          <button name="action_scm_approve" type="object" string="SCM Approve" groups="hr_wf_exit_clearance.group_scm" invisible="state != 'scm'"/>
+          <button name="action_asset_approve" type="object" string="Asset Approve" groups="hr_wf_exit_clearance.group_asset" invisible="state != 'asset'"/>
+          <button name="action_admin_opex_approve" type="object" string="Admin Operation/Opex Approve" groups="hr_wf_exit_clearance.group_opex" invisible="state != 'admin_opex'"/>
+          <button name="action_ga_approve" type="object" string="GA Approve" groups="hr_wf_reimbursement.group_ga" invisible="state != 'ga'"/>
+          <button name="action_payroll_approve" type="object" string="Payroll Approve" groups="base.group_user" invisible="state != 'payroll' or not can_payroll_approve"/>
+          <button name="action_ir_finalize" type="object" string="IR Finalize" class="oe_highlight" groups="hr_wf_kontrak.group_ir" invisible="state != 'ir'"/>
+          <button name="action_generate_and_send_paklaring" type="object" string="Generate and Send Paklaring" class="btn-primary" groups="hr_wf_kontrak.group_ir" invisible="state not in ('ir','done')"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done','cancel')"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,logistics,it,scm,asset,admin_opex,ga,payroll,ir,done"/>
+        </header>
+
+        <sheet>
+          <group>
+            <group>
+              <field name="employee_id" domain="[('id', 'in', allowed_employee_ids)]"/>
+              <field name="employee_nik" readonly="1"/>
+              <field name="employee_cost_center" readonly="1"/>
+              <field name="can_payroll_approve" invisible="1"/>
+              <field name="company_id" readonly="1"/>
+              <field name="resignation_date"/>
+              <field name="clearance_date"/>
+            </group>
+            <group string="Workflow Info">
+              <field name="submitted_at" readonly="1"/>
+              <field name="sla_deadline" readonly="1"/>
+              <field name="sla_status" readonly="1"/>
+              <field name="current_approver_name" readonly="1"/>
+              <field name="last_approver_id" readonly="1"/>
+              <field name="paklaring_generated_at" readonly="1"/>
+              <field name="paklaring_sent" readonly="1"/>
+            </group>
+          </group>
+
+          <group string="Approval Summary" col="4">
+            <field name="logistics_approved" readonly="1"/>
+            <field name="it_approved" readonly="1"/>
+            <field name="scm_approved" readonly="1"/>
+            <field name="asset_approved" readonly="1"/>
+            <field name="admin_opex_approved" readonly="1"/>
+            <field name="ga_approved" readonly="1"/>
+            <field name="payroll_approved" readonly="1"/>
+            <field name="ir_approved" readonly="1"/>
+          </group>
+
+          <notebook>
+            <page string="Logistics Items" invisible="state not in ('logistics','it','scm','asset','admin_opex','ga','payroll','ir','done')">
+              <group>
+                <field name="logistics_attachment" filename="logistics_attachment_filename" readonly="state != 'logistics'"/>
+                <field name="logistics_attachment_filename" invisible="1"/>
+              </group>
+              <field name="logistics_line_ids" nolabel="1" context="{'default_department_type': 'logistics'}">
+                <list editable="bottom">
+                  <field name="department_type" invisible="1"/>
+                  <field name="item_id"/>
+                  <field name="name"/>
+                  <field name="model_reference"/>
+                  <field name="cleared"/>
+                  <field name="remarks"/>
+                </list>
+              </field>
+            </page>
+
+            <page string="IT Items" invisible="state not in ('it','scm','asset','admin_opex','ga','payroll','ir','done')">
+              <field name="it_line_ids" nolabel="1" context="{'default_department_type': 'it'}">
+                <list editable="bottom">
+                  <field name="department_type" invisible="1"/>
+                  <field name="item_id"/>
+                  <field name="name"/>
+                  <field name="model_reference"/>
+                  <field name="cleared"/>
+                  <field name="remarks"/>
+                </list>
+              </field>
+            </page>
+
+            <page string="GA Items" invisible="state not in ('ga','payroll','ir','done')">
+              <group>
+                <field name="ga_deduction_amount" readonly="state != 'ga'"/>
+                <field name="ga_deduction_remarks" readonly="state != 'ga'"/>
+              </group>
+              <field name="ga_line_ids" nolabel="1" context="{'default_department_type': 'ga'}">
+                <list editable="bottom">
+                  <field name="department_type" invisible="1"/>
+                  <field name="item_id"/>
+                  <field name="name"/>
+                  <field name="cleared"/>
+                  <field name="remarks"/>
+                </list>
+              </field>
+            </page>
+
+            <page string="Asset Deduction" invisible="state not in ('asset','admin_opex','ga','payroll','ir','done')">
+              <group>
+                <field name="asset_deduction_amount" readonly="state != 'asset'"/>
+                <field name="asset_deduction_remarks" readonly="state != 'asset'"/>
+              </group>
+            </page>
+
+            <page string="Admin Operation/Opex" invisible="state not in ('admin_opex','ga','payroll','ir','done')">
+              <group>
+                <field name="admin_opex_deduction_amount" readonly="state != 'admin_opex'"/>
+                <field name="admin_opex_deduction_remarks" readonly="state != 'admin_opex'"/>
+              </group>
+            </page>
+
+            <page string="Payroll" invisible="state not in ('payroll','ir','done')">
+              <group>
+                <field name="payroll_base_deduction_amount" readonly="1"/>
+                <field name="payroll_final_deduction_amount" readonly="state != 'payroll'"/>
+                <field name="payroll_deduction_remarks" readonly="state != 'payroll'"/>
+              </group>
+            </page>
+
+            <page string="Paklaring" invisible="state not in ('ir','done')">
+              <group>
+                <field name="paklaring_template_id"/>
+                <field name="paklaring_file" filename="paklaring_filename"/>
+                <field name="paklaring_filename" readonly="1"/>
+                <field name="paklaring_generated_at" readonly="1"/>
+                <field name="paklaring_sent" readonly="1"/>
+              </group>
+            </page>
+          </notebook>
+
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers"/>
+            <field name="activity_ids" widget="mail_activity"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_hr_wf_exit_clearance_list" model="ir.ui.view">
+    <field name="name">hr.workflow.exit.clearance.list</field>
+    <field name="model">hr.workflow.exit.clearance</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="employee_cost_center"/>
+        <field name="resignation_date"/>
+        <field name="clearance_date"/>
+        <field name="sla_status"/>
+        <field name="current_approver_name" string="Current Approver"/>
+        <field name="last_approver_id"/>
+        <field name="payroll_final_deduction_amount"/>
+        <field name="state"/>
+        <field name="paklaring_sent"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_wf_exit_clearance_admin_opex_list" model="ir.ui.view">
+    <field name="name">hr.workflow.exit.clearance.admin.opex.list</field>
+    <field name="model">hr.workflow.exit.clearance</field>
+    <field name="arch" type="xml">
+      <list string="Admin Operation/Opex Issues">
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="employee_cost_center"/>
+        <field name="asset_deduction_amount"/>
+        <field name="admin_opex_deduction_amount"/>
+        <field name="state"/>
+        <field name="clearance_date"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_hr_wf_exit_clearance_admin_opex_issues" model="ir.actions.act_window">
+    <field name="name">Admin Operation/Opex Issues</field>
+    <field name="res_model">hr.workflow.exit.clearance</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_hr_wf_exit_clearance_admin_opex_list"/>
+    <field name="domain">[('state','=','admin_opex')]</field>
+  </record>
+
+  <menuitem id="menu_hr_wf_exit_clearance_admin_opex_issues"
+            name="Admin Operation/Opex Issues"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_wf_exit_clearance_admin_opex_issues"
+            sequence="51"
+            groups="hr_wf_exit_clearance.group_opex"/>
+</odoo>

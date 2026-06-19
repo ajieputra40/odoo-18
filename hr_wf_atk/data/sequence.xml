@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_hr_wf_atk_request" model="ir.sequence">
+        <field name="name">ATK Request</field>
+        <field name="code">hr.wf.atk.request</field>
+        <field name="prefix">ATK/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

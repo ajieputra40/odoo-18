@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_rejected_wizard_form" model="ir.ui.view">
+        <field name="name">rejected.wizard.form</field>
+        <field name="model">rejected.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rejected Wizard">
+                <group>
+                    <field name="rejection_message_id" options="{'no_open': True, 'no_create': True}" placeholder="Select reason for rejection" domain="[('res_model_id', '=', model_id)]"/>
+                    <field name="model_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Submit" type="object" name="reject_document" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rejected_wizard" model="ir.actions.act_window">
+        <field name="name">Rejected Wizard</field>
+        <field name="res_model">rejected.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_rejected_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

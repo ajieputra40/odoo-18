@@ -1,0 +1,12 @@
+<odoo>
+    <record id="ir_cron_warranty_sync_queue" model="ir.cron">
+        <field name="name">Warranty Sync Queue</field>
+        <field name="model_id" ref="model_warranty_sync_queue"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_dispatch_queue()</field>
+        <field name="active">True</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="priority">5</field>
+    </record>
+</odoo>

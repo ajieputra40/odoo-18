@@ -1,0 +1,16 @@
+<odoo>
+  <data noupdate="0">
+    <!-- Super Admin Group -->
+    <record id="group_wf_super_admin" model="res.groups">
+      <field name="name">Workflow Super Admin</field>
+      <field name="category_id" ref="base.module_category_human_resources"/>
+      <field name="comment">Can view, approve, and be notified for all workflow processes.</field>
+    </record>
+
+    <record id="group_admin_project" model="res.groups">
+      <field name="name">Admin Project</field>
+      <field name="category_id" ref="base.module_category_human_resources"/>
+      <field name="comment">Can see all workflow data and submit workflows on behalf without getting super-admin approval bypass.</field>
+    </record>
+  </data>
+</odoo>

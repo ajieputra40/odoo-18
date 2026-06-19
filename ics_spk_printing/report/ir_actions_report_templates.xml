@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- REPORT ENTRYPOINT: loops records & sets language -->
+    <template id="report_saleorder_spk_printing">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <!-- put t-lang here (same node as t-call) -->
+                <t t-call="ics_spk_printing.report_saleorder_spk_printing_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- DOCUMENT laid out with standard Odoo basic layout -->
+    <template id="report_saleorder_spk_printing_document">
+        <t t-call="web.basic_layout">
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-set="partner" t-value="o.partner_id"/>
+        <t t-set="reg" t-value="o.registration_id"/>
+
+        <!-- Keep small component-specific styles here, or move to assets -->
+        <style>
+            .spk-title-underline {
+                text-decoration: none;
+                border-bottom: 2.5px solid #000;
+                padding-bottom: 3px;
+                display: inline-block;
+                font-size: 15pt;
+                font-weight: 700;
+                margin: 2mm 0 3mm;
+            }
+            .spk-title{font-size:15pt;font-weight:700;border-bottom:1px solid #000;text-align:center;margin:2mm 0 3mm}
+            .spk-section{
+                font-size:10pt;
+                font-weight:900;
+                border-bottom:2.5px solid #000;
+                text-align:center;
+                margin:2mm 0 2mm;
+                padding-bottom: 1mm;
+            }
+            .spk-small{font-size:8pt}
+            .spk-small { font-size: 8pt; }
+            .kv-fixed .kv-label { width: 40mm; white-space: normal; }  /* fixed, boleh wrap */
+            .kv-fixed .kv-colon { width: 4mm; text-align: center; }
+            .kv-fixed .kv-value { width: auto; }
+            /* Hilangkan semua border di blok KV */
+            .kv, .kv tr, .kv td, .kv th {
+                border: 0 !important;
+            }
+            .kv {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .kv td {
+                padding: 0.2mm 0;
+                vertical-align: top;
+            }
+            .no-border, .no-border * {
+                border: 0 !important;
+                outline: 0 !important;
+                box-shadow: none !important;
+            }
+            .kv-label { white-space: nowrap; padding-right: 2mm; min-width: 38mm; font-weight: 700;}
+            .kv-colon { width: 3mm; text-align: center; }
+            .kv-value { width: auto; }
+            .spk-kv .label{white-space:nowrap}
+            .spk-sig td{height:22mm;vertical-align:bottom}
+            .spk-note{font-style:italic}
+            .spk-section-row{font-weight:700}
+            .no-break{ page-break-inside: avoid; break-inside: avoid; }
+            .keep-with-next{ page-break-after: avoid; }
+            .spk-table tr{ page-break-inside: avoid; }
+            .detail-faktur-table td {
+                padding-top: 1px;
+                padding-bottom: 1px;
+            }
+            .kv-table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            .kv-table td {
+                padding: 1px 0;
+                vertical-align: top;
+            }
+            .kv-table .kv-label {
+                /* Sets a fixed width for the label column */
+                width: 35mm;
+                padding-right: 1mm;
+            }
+            .kv-table .kv-colon {
+                /* Sets a small, fixed width for the colon column */
+                width: 3mm;
+            }
+            .kv-table .kv-value {
+                /* The value column will fill the remaining space */
+                width: auto;
+            }
+        </style>
+
+        <div class="page">
+
+            <!-- Optional: your own compact company header block under the standard header -->
+            <div class="row align-items-center spk-small" style="margin-bottom:2mm">
+                <div class="col-1">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height:18mm;"/>
+                </div>
+                <div class="col-8">
+                    <span t-field="company.name"/><br/>
+                    <span t-field="company.street"/><br/>
+                    <span t-field="company.street2"/><br/>
+                    <span t-field="company.country_id"/>
+                </div>
+                <div class="col-3 text-end">
+                    <img t-if="o.logo" t-att-src="image_data_uri(o.logo)" style="max-height:18mm;"/>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div style="text-align: center;">
+                <h3 class="spk-title-underline keep-with-next">SURAT PESANAN KENDARAAN</h3>
+            </div>
+
+            <!-- Top meta (left/right) -->
+            <div class="row spk-small">
+                <!-- KIRI -->
+                <div class="col-6">
+                    <table class="kv-table kv kv-fixed no-border">
+                        <tr>
+                            <td class="kv-label">Sales Person</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.user_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Supervisor</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.supervisor_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Kepala Cabang</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.branch_manager_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Administrasi</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.admin_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Dealer</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="company.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Alamat</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="company.street"/>
+                                <br/>
+                                <span t-field="company.street2"/>
+                                <br/>
+                                <span t-field="company.country_id"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- KANAN -->
+                <div class="col-6">
+                    <table class="kv-table kv kv-fixed no-border">
+                        <tr>
+                            <td class="kv-label">No. SPK</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.spk_number"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">No. Surat Pesanan</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Tanggal Pemesanan</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.spk_date"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Tanggal Pengiriman</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.delivery_date"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Syarat Pembayaran</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.sales_type"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Tipe Pelanggan</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.customer_type"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Pemesan / Faktur STNK -->
+            <div class="row" style="margin-top:3mm">
+                <div class="col-6" style="padding-right: 5mm;">
+                    <h5 class="spk-section">DATA PEMESAN KENDARAAN</h5>
+                    <table class="kv-table kv no-border kv-fixed spk-small" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td class="kv-label">NPWP</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="partner.vat"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Nama Pemesan</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="partner.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Alamat Pemesan</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="partner.street"/><br/>
+                                <span t-field="partner.street2"/><br/>
+                                <span t-field="partner.country_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">No. HP</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="partner.phone"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Email</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="partner.email"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="col-6" style="padding-left: 0mm;">
+                    <h5 class="spk-section">DATA FAKTUR STNK</h5>
+                    <table class="kv-table kv no-border kv-fixed spk-small" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td class="kv-label">Nama Faktur</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="reg.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Alamat Faktur</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="reg.street"/><br/>
+                                <span t-field="reg.street2"/><br/>
+                                <span t-field="reg.country_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">No. HP</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="reg.phone"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Email</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="reg.email"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <h5 class="spk-section" style="margin-top:3mm">DATA KENDARAAN</h5>
+            <div class="row">
+                <div class="col-6">
+                    <table class="kv-table no-border spk-small" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td class="kv-label">Model</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.model_id"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Serial Number</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <t t-foreach="o.serial_number_ids" t-as="serial_number">
+                                    <span t-out="serial_number.name"/><br/>
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-6" style="display: none;">
+                    <table class="kv-table no-border spk-small" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td class="kv-label">No Rangka</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.skel_number"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">No Mesin</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.engine_number"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="kv-label">Tahun Produksi</td>
+                            <td class="kv-colon">:</td>
+                            <td class="kv-value">
+                                <span t-field="o.production_year"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <h5 class="spk-section" style="margin-top:3mm">DETAIL FAKTUR</h5>
+            <t t-set="details" t-value="o._get_spk_invoice_details()"/>
+            <table class="table table-borderless spk-small detail-faktur-table" style="width:100%; table-layout: fixed;">
+                <tbody>
+                    <tr>
+                        <td style="width: 30%;">Harga Jual Kendaraan</td>
+                        <td style="width: 25%;"/>
+                        <td class="text-end" style="width: 15%;">
+                            <span t-esc="details.get('spk_quantity_str')"/>
+                        </td>
+                        <td style="width: 5%;">Rp</td>
+                        <td class="text-end" style="width: 25%;">
+                            <span t-esc="details.get('harga_jual_kendaraan')"/>
+                        </td>
+                    </tr>
+
+                    <t t-foreach="details.get('accessories_lines', [])" t-as="acc">
+                        <tr>
+                            <td t-if="acc_first">Accessories Tambahan</td>
+                            <td t-else=""/>
+                            <td>
+                                <span t-esc="acc.get('name')"/>
+                            </td>
+                            <td class="text-end">
+                                <span t-esc="acc.get('quantity')"/>
+                            </td>
+                            <td>Rp</td>
+                            <td class="text-end">
+                                <span t-esc="acc.get('price_subtotal')"/>
+                            </td>
+                        </tr>
+                    </t>
+
+                    <tr>
+                        <td>Discount Accessories</td>
+                        <td colspan="2"/>
+                        <td>Rp</td>
+                        <td class="text-end">
+                            <span t-esc="details.get('discount_accessories')"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Discount Dealer</td>
+                        <td colspan="2"/>
+                        <td>Rp</td>
+                        <td class="text-end">
+                            <span t-esc="details.get('discount_dealer')"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Dasar Pengenaan Pajak</td>
+                        <td colspan="2"/>
+                        <td>Rp</td>
+                        <td class="text-end">
+                            <span t-esc="details.get('dpp')"/>
+                        </td>
+                    </tr>
+                    <t t-foreach="details.get('tax_lines', [])" t-as="tax">
+                        <tr>
+                            <td>
+                                <span t-esc="tax.get('name')"/>
+                            </td>
+                            <td colspan="2"/>
+                            <td>Rp</td>
+                            <td class="text-end">
+                                <span t-esc="tax.get('amount')"/>
+                            </td>
+                        </tr>
+                    </t>
+                    <tr>
+                        <td>BBN</td>
+                        <td colspan="2"/>
+                        <td>Rp</td>
+                        <td class="text-end">
+                            <span t-esc="details.get('bbn')"/>
+                        </td>
+                    </tr>
+
+                    <tr style="font-weight: bold;">
+                        <td colspan="3" class="text-end" style="padding-top: 2px;">TOTAL FAKTUR</td>
+                        <td style="border-top: 1px solid black; padding-top: 2px;">Rp</td>
+                        <td class="text-end" style="border-top: 1px solid black; padding-top: 2px;">
+                            <span t-esc="details.get('total_faktur')"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Booking Fee / DP (only 'done') -->
+            <t t-set="dp_done" t-value="o.dp_sale_order_ids.filtered(lambda d: d.state == 'done')"/>
+            <t t-if="dp_done">
+            <div class="spk-small" style="margin-top:3mm">
+                <t t-foreach="dp_done" t-as="dp">
+                <div class="row">
+                    <div class="col-3"><span t-esc="dict(dp._fields['payment_type'].selection).get(dp.payment_type)"/></div>
+                    <div class="col-6 text-center">
+                    <span>Tanggal Transfer <span t-field="dp.date"/> a.n <span t-field="dp.partner_id"/></span>
+                    </div>
+                    <div class="col-3 text-end">
+                    <span t-field="dp.amount"/>
+                    </div>
+                </div>
+                </t>
+            </div>
+            </t>
+
+            <!-- Ketentuan -->
+            <h5 class="spk-section" style="margin-top:3mm">KETENTUAN</h5>
+            <div class="spk-small">
+            <span t-field="o.content"/>
+            </div>
+
+            <!-- Signature block (content, not footer, so it won't collide) -->
+            <div class="spk-small" style="margin-top:4mm">
+            <table class="ms-auto spk-sig" style="width:40%">
+                <tr>
+                <td class="text-center">
+                    <div>Kami setuju atas semua ketentuan dalam SPK ini</div>
+                    <div style="font-weight:700">Pemesan</div>
+                    <div style="margin-top:14mm"><span t-field="partner.name"/></div>
+                </td>
+                </tr>
+            </table>
+            </div>
+
+            <!-- Bottom verification band -->
+            <div style="margin-top:6mm">
+            <p class="text-center spk-small" style="border-bottom:1px solid #000;font-weight:700">VERIFIKASI</p>
+            <table style="width:100%" class="spk-small">
+                <tr>
+                <td class="text-center">
+                    Salesperson<br/><br/><br/><span t-field="o.user_id"/>
+                </td>
+                <td class="text-center">
+                    Supervisor<br/><br/><br/><span t-field="o.supervisor_id"/>
+                </td>
+                <td class="text-center">
+                    Kepala Cabang<br/><br/><br/><span t-field="o.branch_manager_id"/>
+                </td>
+                <td class="text-center">
+                    Administrasi<br/><br/><br/><span t-field="o.admin_id"/>
+                </td>
+                </tr>
+            </table>
+            </div>
+
+        </div>
+        </t>
+    </template>
+</odoo>

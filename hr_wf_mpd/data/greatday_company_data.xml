@@ -1,0 +1,18 @@
+<odoo>
+  <data noupdate="1">
+    <record id="greatday_company_pmt_group" model="hr.greatday.company">
+      <field name="name">PMT Group</field>
+      <field name="company_id">35290</field>
+    </record>
+
+    <record id="greatday_company_group" model="hr.greatday.company">
+      <field name="name">GROUP</field>
+      <field name="company_id">35291</field>
+    </record>
+
+    <record id="greatday_company_harapan_utama_prima" model="hr.greatday.company">
+      <field name="name">PT. Harapan Utama Prima</field>
+      <field name="company_id">35292</field>
+    </record>
+  </data>
+</odoo>

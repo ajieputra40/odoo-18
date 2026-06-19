@@ -1,0 +1,331 @@
+FLOW APLIKASI IDP CHARGING STATION
+
+1. Overview
+Modul idp_charging_station saat ini baru meng-cover proses CM (Corrective Maintenance / Trouble Ticket).
+Flow PM, Survey, dan Commissioning belum diimplementasikan di code saat ini.
+
+Aplikasi ini terdiri dari:
+- master data aktivitas CM
+- master data province
+- master data cluster
+- master data station charging
+- ticket CM manual/internal
+- ticket CM inbound dari partner/VOMS via API
+- proses assignment, handling engineer, review admin, dan update balik ke VOMS
+
+
+2. Role yang Terlibat
+- IDP CM User
+  Dapat melihat ticket sesuai membership cluster, manager, atau assignment engineer.
+
+- IDP CM Cluster Manager
+  Dapat melihat ticket di cluster yang dia kelola / ikuti dan melakukan assign engineer.
+
+- IDP CM Engineer
+  Hanya melihat ticket yang assigned ke dirinya dan mengerjakan proses teknis lapangan.
+
+- IDP CM Admin
+  Memiliki akses paling lengkap untuk CM, termasuk complete ticket dan push update ke VOMS.
+
+
+3. Persiapan Awal Sistem
+Sebelum ticket bisa berjalan, admin harus menyiapkan:
+- Activity Type
+  Contoh: CM
+
+- Province
+  Menyimpan kode province yang dipakai untuk pembentukan nomor TT.
+
+- Cluster
+  Menyimpan:
+  - nama cluster
+  - kode cluster
+  - cluster manager
+  - member user cluster
+
+- Station
+  Menyimpan:
+  - nama station
+  - station_partner_id
+  - province master
+  - province_id, district_id, ward_id dari source external
+  - alamat
+  - nomor telepon
+  - cluster
+
+
+4. Konfigurasi Sistem
+Di Settings, System Administrator mengisi:
+- IDP CM Inbound API Key
+  Dipakai untuk autentikasi inbound API partner.
+
+- VOMS Base URL
+  Dipakai untuk push update ke VOMS.
+
+- VOMS Partner Code
+  Dipakai untuk endpoint partner pada VOMS.
+
+- VOMS Basic Token
+  Dipakai untuk Authorization Basic saat patch update ke VOMS.
+
+
+5. Flow Ticket dari API Partner / VOMS
+Endpoint inbound create ticket:
+- POST /api/v1/cases
+- alias lama masih tersedia: /idp/cm/v1/tickets
+
+Flow:
+1. Partner kirim request dengan Authorization token dan payload JSON.
+2. Sistem validasi API key.
+3. Sistem validasi field wajib:
+   - StationPartnerID
+   - PartnerRefVoucherID
+   - Address
+4. Sistem cari station berdasarkan StationPartnerID.
+5. Jika station tidak ditemukan, request ditolak.
+6. Jika station ditemukan:
+   - cluster diambil otomatis dari station
+   - province master diambil otomatis dari station
+   - manager diambil otomatis dari cluster
+   - activity type default diambil dari code CM
+7. Sistem membuat ticket CM baru.
+8. Sistem generate nomor ticket internal secara otomatis.
+9. Sistem return response success ke partner.
+
+Output utama:
+- ticket internal dibuat di model idp.cm.ticket
+- nomor ticket internal tersimpan di field name
+- nomor referensi partner tersimpan di voms_ticket_no dan partner_ref_voucher_id
+
+
+6. Flow Pembuatan Ticket Manual di Odoo
+Flow manual dilakukan oleh Manager/Admin:
+1. User buka menu CM Trouble Tickets.
+2. User buat ticket baru.
+3. User isi informasi utama:
+   - VOMS ticket no
+   - partner ref voucher id
+   - station
+   - severity
+   - issue detail
+   - product/item list
+4. Saat station dipilih, cluster/province/manager terisi melalui logic model saat create.
+5. Sistem generate nomor TT internal otomatis.
+6. Ticket masuk state new.
+
+
+7. Lifecycle Ticket CM
+State ticket saat ini:
+- new
+- assigned
+- in_progress
+- waiting_admin
+- completed
+- cancelled
+
+Flow detail:
+
+7.1 New
+- Ticket baru masuk state new.
+- Sumber ticket bisa dari API partner atau input manual.
+- Pada state ini manager/admin dapat menentukan engineer.
+
+7.2 Assigned
+- Cluster Manager atau Admin klik Assign.
+- Syarat: engineer_id harus sudah diisi.
+- Sistem set:
+  - state = assigned
+  - assigned_date = waktu assign
+
+7.3 In Progress
+- Engineer membuka ticket assigned miliknya.
+- Engineer klik Accept.
+- Sistem set:
+  - state = in_progress
+  - accepted_date = waktu accept
+
+7.4 Waiting Admin
+- Setelah pengerjaan selesai, engineer isi data handling/repair lalu klik Submit to Admin.
+- Sistem set:
+  - state = waiting_admin
+
+7.5 Completed
+- Admin review hasil kerja engineer.
+- Jika valid, admin klik Complete.
+- Sistem set:
+  - state = completed
+- Setelah itu sistem otomatis memanggil push update ke VOMS.
+
+7.6 Cancelled
+- Ticket bisa dibatalkan dengan tombol Cancel selama belum completed/cancelled.
+- Sistem set:
+  - state = cancelled
+
+
+8. Data yang Diisi Engineer
+Pada state in_progress, engineer dapat melengkapi:
+- handling_type
+  - ONNSITE
+  - REMOTE
+
+- repair_category
+  - WARRANTY_REPAIR
+  - PAID_SERVICE_REPAIR
+  - REPLACEMENT_RETURN
+
+- evidence_attachment_ids
+  Upload foto bukti.
+
+- image_path
+  URL gambar tambahan, satu URL per baris.
+
+- errors_json
+  JSON array error.
+
+- handling_code_json
+  JSON array handling code.
+
+- error_description
+- repair_description
+- operator_staff_comments
+
+- parts_used_ids
+- parts_returned_ids
+
+
+9. Flow Evaluasi Case dari Partner
+Endpoint inbound evaluate:
+- PATCH /api/v1/cases/_evaluate
+- alias lama masih tersedia: /idp/cm/v1/tickets/evaluate
+
+Flow:
+1. Partner kirim request evaluate dengan token.
+2. Sistem validasi Authorization.
+3. Sistem validasi field wajib:
+   - ShipmentOrderID
+   - QualityAssessTypeID
+4. Sistem cari ticket berdasarkan voms_ticket_no = ShipmentOrderID.
+5. Jika ticket tidak ditemukan, response error.
+6. Jika ditemukan, sistem update:
+   - quality_assess_type_id
+   - evaluation_note
+   - evaluation_notification
+   - evaluation_date
+7. Mapping state dari QualityAssessTypeID:
+   - 19 -> completed
+   - 20 -> assigned
+   - 201 -> in_progress
+8. Sistem return response success ke partner.
+
+
+10. Flow Push Update ke VOMS
+Flow ini dipakai saat admin complete ticket atau saat admin klik manual Push Update to VOMS.
+
+Langkah:
+1. Sistem ambil konfigurasi:
+   - idp_cm.voms_base_url
+   - idp_cm.voms_partner_code
+   - idp_cm.voms_basic_token
+2. Sistem bentuk payload patch VOMS dari ticket:
+   - partnerRefId
+   - handlingType
+   - repairCategory
+   - imagePath
+   - errors
+   - handlingCode
+   - errorDescription
+   - repairDescription
+   - status
+   - operatorStaffComments
+   - partsUsed
+   - partsReturned
+3. Sistem call PATCH ke endpoint VOMS partner repair-cases.
+4. Sistem simpan hasil sync ke field:
+   - voms_sync_done
+   - voms_sync_date
+   - voms_sync_response
+5. Jika response VOMS gagal, user akan mendapat error.
+
+
+11. Flow Nomor Ticket
+Nomor ticket internal dibentuk saat create ticket baru.
+Format saat ini:
+- YYMMDD-ACTIVITY-PROVINCE-CLUSTER-SEQ
+
+Komponen:
+- YYMMDD dari tanggal create
+- ACTIVITY dari code activity type
+- PROVINCE dari code province
+- CLUSTER dari code cluster
+- SEQ dari sequence idp.cm.ticket
+
+Contoh:
+- 260511-CM-JKT-01-0001
+
+
+12. Flow Akses Menu
+Menu utama:
+- IDP Charging Station
+  Untuk user manager/admin
+
+- Charging Station Engineer
+  Untuk engineer
+
+Submenu:
+- CM Trouble Tickets
+- Engineer Tickets
+- Master Data
+  - Activity Types
+  - Provinces
+  - Clusters
+  - Stations
+
+
+13. Flow Visibilitas Data
+Ticket tidak bisa dilihat semua orang secara bebas.
+
+Rule akses:
+- CM User
+  Bisa lihat ticket jika:
+  - menjadi member cluster ticket
+  - atau engineer_id = user login
+  - atau manager_id = user login
+
+- CM Cluster Manager
+  Bisa lihat ticket jika:
+  - manager cluster = user login
+  - atau user termasuk member cluster
+
+- CM Engineer
+  Hanya bisa lihat ticket yang engineer_id = user login
+
+- CM Admin
+  Bisa lihat semua ticket
+
+
+14. Flow Akhir Proses
+Sebuah ticket dianggap selesai jika:
+- admin sudah review
+- ticket state = completed
+- update ke VOMS sudah dikirim
+- hasil sync tersimpan di ticket
+
+Jika ticket tidak dilanjutkan:
+- state diubah menjadi cancelled
+
+
+15. Scope yang Belum Ada di Code Saat Ini
+Saat ini modul baru mencakup CM.
+Scope berikut belum aktif di implementation sekarang:
+- PM
+- Survey
+- Commissioning
+
+Jika nanti dikembangkan, sebaiknya tetap pakai pola serupa:
+- master data
+- state workflow
+- role access
+- inbound API
+- outbound sync
+- audit trail / chatter
+

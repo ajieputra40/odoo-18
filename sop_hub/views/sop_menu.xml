@@ -1,0 +1,45 @@
+<odoo>
+  
+
+  <record id="action_sop_type" model="ir.actions.act_window">
+    <field name="name">Types</field>
+    <field name="res_model">sop.type</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_sop_type" name="Types" parent="menu_sop_config" action="action_sop_type"/>
+
+  <record id="action_sop_item" model="ir.actions.act_window">
+    <field name="name">Items</field>
+    <field name="res_model">sop.item</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_sop_item" name="Items" parent="menu_sop_config" action="action_sop_item"/>
+
+  <record id="action_sop_document" model="ir.actions.act_window">
+    <field name="name">SOP Documents</field>
+    <field name="res_model">sop.document</field>
+    <field name="view_mode">list,form,kanban</field>
+  </record>
+  <menuitem id="menu_sop_document" name="Documents" parent="menu_sop_root" action="action_sop_document" sequence="10"/>
+
+  <record id="action_sop_ack" model="ir.actions.act_window">
+    <field name="name">Acknowledgements</field>
+    <field name="res_model">sop.ack</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_sop_ack" name="Acknowledgements" parent="menu_sop_root" action="action_sop_ack" sequence="20"/>
+
+  <record id="action_my_ack" model="ir.actions.act_window">
+    <field name="name">My Acknowledgements</field>
+    <field name="res_model">sop.ack</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('user_id','=',uid)]</field>
+  </record>
+  <menuitem id="menu_sop_my_ack" name="My Acknowledgements"
+            parent="menu_sop_root" action="sop_hub.action_my_ack" sequence="25"/>
+
+            
+  <menuitem id="menu_sop_root" name="SOP Repository" sequence="10"/>
+  <menuitem id="menu_sop_config" name="Configuration" parent="menu_sop_root" sequence="90"/>
+
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="view_account_move_pack_detail_list" model="ir.ui.view">
+    <field name="name">account.move.pack.detail.list</field>
+    <field name="model">account.move.pack.detail</field>
+    <field name="arch" type="xml">
+      <list string="Product Pack Details" create="0" edit="0" delete="0">
+        <field name="product_id"/>
+        <field name="pack_product_id"/>
+        <field name="quantity"/>
+        <field name="uom_id"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_move_form_inherit_pack_details" model="ir.ui.view">
+    <field name="name">account.move.form.inherit.pack.details</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//form//sheet//group[1]" position="inside">
+        <field name="has_any_pack" invisible="1"/>
+      </xpath>
+
+      <xpath expr="//form//sheet//notebook/page[.//field[@name='line_ids']]" position="after">
+        <page string="Product Pack Details" name="invoice_product_pack_details_page" invisible="not has_any_pack">
+          <group>
+            <field name="pack_detail_ids"
+                   nolabel="1"
+                   readonly="1"
+                   options="{'no_create': True, 'no_edit': True, 'no_open': True}"
+                   views="[(ref('ics_invoice_pack_details.view_account_move_pack_detail_list'),'list')]"/>
+          </group>
+        </page>
+      </xpath>
+
+    </field>
+  </record>
+
+</odoo>

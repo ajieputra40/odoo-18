@@ -1,0 +1,137 @@
+ATURAN BISNIS MAN POWER PLANNING (MPP)
+
+1. Kepemilikan Project MPP
+- Project MPP dikelola pada model project.master melalui addon mpp_project_budget.
+- PMO membuat data perencanaan project.
+- PMO Requester harus merupakan user yang berada di group MPP PMO Requester.
+- Menu utama MPP hanya dapat dilihat oleh user dalam group MPP User.
+- Menu approval over budget hanya dapat dilihat oleh user dalam group MPP PMO Approver.
+
+2. Informasi Master Project
+- User wajib mengisi company, business unit, customer, region, project code, project name, PMO requester, department, project manager, start date, dan end date.
+- Business unit, customer, dan region dipilih dari master data MPP.
+- Master data yang diblokir tidak dapat digunakan pada pengajuan project MPP baru.
+- MPP start date dan MPP end date wajib diisi.
+- End date tidak boleh lebih kecil dari start date.
+- Durasi project dalam bulan dihitung dari MPP start date dan MPP end date.
+
+3. Aturan Budget
+- Total Project Budget diisi manual oleh PMO.
+- Budget position line dihitung dari:
+  requested_qty x budget_per_head x project_duration_months
+- Monthly budget dihitung dari:
+  requested_qty x budget_per_head
+- Project available budget dihitung dari:
+  total_project_budget - reserved_budget - consumed_budget
+- Jika total budget position line lebih besar dari total project budget, sistem akan memblokir submit/update.
+- Budget applicant dicek saat applicant berpindah dari Second Interview ke Contract Proposal.
+- Pengecekan budget memvalidasi project available budget dan position line available budget.
+- Jika budget melebihi batas, HR harus menghentikan/mengembalikan applicant atau meminta approval over budget.
+- Hanya PMO Approver yang dapat menyetujui request over budget.
+- Approval over budget akan menambah total project budget.
+- Available budget dihitung ulang setelah approval.
+
+4. Aturan Position Plan
+- Setiap project MPP wajib memiliki minimal satu position plan line sebelum submit.
+- Setiap position line wajib memiliki department, position/job, employment type, requested quantity, dan budget per head.
+- Requested quantity harus lebih besar dari nol.
+- Budget per head tidak boleh negatif.
+- Approved headcount tidak boleh terlampaui.
+- Position line mencatat hired quantity, reserved quantity, still searching quantity, dan fulfillment status.
+- Arti fulfillment status:
+  Not Started: belum ada candidate yang hired/reserved.
+  In Progress: ada proses hiring aktif atau posisi sudah terisi sebagian.
+  Fulfilled: hired quantity sudah sama dengan atau lebih besar dari requested quantity.
+
+5. Aturan Recruitment Posting
+- PMO hanya dapat memulai recruitment setelah project MPP approved.
+- Start Recruitment membuat atau memperbarui posting hr.job dari MPP position line.
+- hr.job yang dibuat menyimpan link ke MPP position line.
+- Applicant yang dibuat dari job tersebut akan terhubung kembali ke MPP project dan MPP position line.
+
+6. Aturan Reservasi Budget Applicant
+- Applicant cost diisi pada stage Second Interview.
+- Saat applicant berpindah dari Second Interview ke Contract Proposal, budget akan di-reserve.
+- Jika applicant keluar dari Contract Proposal sebelum hired, reserved budget akan dilepas.
+- Jika applicant hired, reserved budget menjadi consumed.
+- Candidate yang masih reserved belum dianggap fully hired.
+- Fulfillment MPP didasarkan pada employee yang benar-benar dibuat atau hiring state yang sudah consumed.
+
+7. Aturan Recruitment Form
+- Pada stage Contract Proposal, HR dapat mengirim recruitment form ke applicant.
+- Recruitment form direpresentasikan oleh hr.recruitment.external.
+- Applicant dan recruitment form dihubungkan melalui applicant_id dan access_token.
+- URL recruitment form dapat dikirim melalui email atau WhatsApp.
+- Applicant mengisi data pribadi dan data employment melalui recruitment portal.
+- HR dapat membuat Odoo user dan employee dari recruitment form yang sudah lengkap.
+- Login Odoo user menggunakan NIK employee.
+- Default password adalah PmT2025#.
+
+8. Aturan Pembuatan Employee
+- Saat HR klik Add Employee on Odoo, sistem membuat atau memperbarui res.users dan hr.employee.
+- Employee dihubungkan ke MPP project dan MPP position line.
+- Employee menyimpan informasi MPP budget untuk kebutuhan pengelolaan budget berikutnya.
+- Field MPP budget pada employee hanya terlihat oleh MPP User, Admin, HR, HR Manager, dan IR group.
+- Employee yang dibuat dari proses hiring MPP dianggap aktif pada MPP.
+- Employee MPP yang aktif dihitung sebagai hired quantity pada position line.
+
+9. Aturan SLA
+- SLA level project mengukur timeline fulfillment recruitment project awal.
+- Project recruitment start date diset saat Start Recruitment dijalankan.
+- Project SLA deadline dihitung dari:
+  recruitment_start_date + mpp_sla_days
+- Project SLA status:
+  Not Started: recruitment belum dimulai.
+  On Track: recruitment sudah dimulai dan masih dalam waktu SLA aman.
+  Near SLA: sisa hari sudah mendekati deadline.
+  Over SLA: deadline sudah lewat dan project belum fully fulfilled.
+  Fulfilled: semua position line memiliki hired quantity sama dengan requested quantity.
+- Project SLA tidak restart ketika employee resign.
+
+10. Aturan Replacement SLA
+- Saat employee yang sudah fulfilled resign dan exit clearance selesai melalui sync Paklaring GreatDay, position line akan terbuka kembali.
+- Replacement SLA dimulai pada level position line.
+- Replacement SLA menggunakan line SLA days, atau project SLA days jika line SLA days kosong.
+- Replacement SLA status:
+  Not Started: belum ada siklus replacement yang dimulai.
+  On Track: replacement hiring aktif dan masih dalam waktu SLA aman.
+  Near SLA: replacement hiring mendekati deadline.
+  Over SLA: deadline replacement sudah lewat.
+  Fulfilled: replacement sudah hired dan line fulfilled kembali.
+
+11. Aturan Resignation / Exit Clearance
+- Release budget MPP terjadi setelah IR generate/sync Paklaring ke GreatDay dari exit clearance.
+- Saat proses ini terjadi:
+  employee mpp_is_active menjadi False.
+  employee tidak lagi dihitung sebagai hired dalam MPP.
+  budget MPP terkait dilepas.
+  project available budget bertambah kembali berdasarkan budget MPP employee.
+  position line terkait terbuka kembali.
+  replacement SLA dimulai pada position line tersebut.
+  project dapat kembali ke In Recruitment jika dibutuhkan.
+
+12. Aturan Dashboard
+- Dashboard mendukung analisis management berdasarkan company, business unit, customer, region, dan project code.
+- Dashboard menampilkan budget status dan SLA status menggunakan badge warna.
+- Arti warna budget:
+  Healthy: hijau.
+  Low Budget: kuning.
+  Over Budget: merah.
+- Arti warna SLA:
+  Not Started: abu-abu.
+  On Track: biru.
+  Near SLA: kuning.
+  Over SLA: merah.
+  Fulfilled: hijau.
+- Dashboard dapat dikelompokkan berdasarkan company, business unit, customer, region, project code, MPP status, dan SLA status.
+
+13. Aturan Import
+- PMO dapat import MPP position plan dari CSV melalui form MPP.
+- Kolom CSV wajib:
+  department, position, requested_qty, budget_per_head
+- Kolom CSV opsional:
+  designation, employment_type, recruiter, sla_days, notes
+- Nilai employment type:
+  contract, permanent, freelance
+- Import memvalidasi department, position, designation, recruiter, quantity, dan budget.
+- Import tidak melewati validasi budget.

@@ -1,0 +1,274 @@
+RULE APLIKASI IDP CHARGING STATION
+
+1. Rule Umum
+- Modul saat ini hanya meng-cover CM.
+- Semua proses ticket menggunakan model utama idp.cm.ticket.
+- Semua data station partner harus terdaftar dulu di master station sebelum ticket API bisa dibuat.
+- Semua konfigurasi API dan VOMS harus diset di Settings sebelum integrasi dipakai.
+
+
+2. Rule Master Data
+
+2.1 Activity Type
+- Code wajib unik.
+- Name wajib diisi.
+- Activity type default untuk inbound API saat ini adalah code = CM.
+
+2.2 Province
+- Code wajib unik.
+- Code dipakai untuk pembentukan nomor ticket.
+
+2.3 Cluster
+- Harus punya name dan code.
+- Cluster boleh punya:
+  - 1 manager_user_id
+  - banyak member_user_ids
+
+2.4 Station
+- station_partner_id wajib unik.
+- Setiap station wajib terkait ke 1 cluster.
+- Province master pada station menjadi referensi province ticket.
+- Station menjadi titik validasi utama untuk inbound create case.
+
+
+3. Rule Konfigurasi Sistem
+- Inbound API key wajib diisi agar endpoint partner bisa dipakai.
+- VOMS Base URL wajib diisi jika ingin push update ke VOMS.
+- VOMS Partner Code wajib diisi jika ingin push update ke VOMS.
+- VOMS Basic Token wajib diisi jika ingin push update ke VOMS.
+
+
+4. Rule Inbound API Create Case
+- Endpoint resmi baru:
+  - POST /api/v1/cases
+- Alias lama:
+  - POST /idp/cm/v1/tickets
+
+Rule:
+- Authorization wajib valid.
+- Field wajib:
+  - StationPartnerID
+  - PartnerRefVoucherID
+  - Address
+- Jika StationPartnerID tidak ada di master station:
+  - request gagal
+- Jika sukses:
+  - cluster otomatis diambil dari station
+  - province otomatis diambil dari station
+  - manager otomatis diambil dari cluster
+  - activity type default CM
+
+Response contract:
+- success:
+  - IsError = false
+  - StatusID = 0
+  - Message = Create order success
+  - ResultObject = nomor ticket internal
+
+- error:
+  - IsError = true
+  - StatusID sesuai error
+  - Message = Create order fail
+
+
+5. Rule Inbound API Evaluate Case
+- Endpoint resmi baru:
+  - PATCH /api/v1/cases/_evaluate
+- Alias lama:
+  - PATCH /idp/cm/v1/tickets/evaluate
+
+Rule:
+- Authorization wajib valid.
+- Field wajib:
+  - ShipmentOrderID
+  - QualityAssessTypeID
+- Ticket dicari berdasarkan:
+  - voms_ticket_no = ShipmentOrderID
+- Jika ticket tidak ditemukan:
+  - request gagal
+
+Mapping QualityAssessTypeID:
+- 19 -> completed
+- 20 -> assigned
+- 201 -> in_progress
+
+Response contract:
+- success:
+  - IsError = false
+  - Message = Update case success
+- error:
+  - IsError = true
+  - Message = Update case fail
+
+
+6. Rule Pembuatan Ticket
+- name ticket internal di-generate otomatis.
+- voms_ticket_no wajib unik.
+- partner_ref_voucher_id wajib diisi.
+- station_id wajib diisi.
+- cluster_id wajib terisi.
+- province_master_id wajib terisi.
+- cm_activity_type_id wajib terisi.
+- address wajib diisi.
+
+Rule auto-fill saat create:
+- jika station_id ada dan cluster_id kosong:
+  - cluster_id diisi dari station.cluster_id
+- jika station_id ada dan province_master_id kosong:
+  - province_master_id diisi dari station.province_master_id
+- jika cluster_id ada dan manager_id kosong:
+  - manager_id diisi dari cluster.manager_user_id
+- jika cm_activity_type_id kosong:
+  - sistem ambil activity type default CM
+
+
+7. Rule State Ticket
+- new
+  Ticket baru.
+
+- assigned
+  Ticket sudah ditugaskan ke engineer.
+
+- in_progress
+  Engineer sudah menerima ticket dan mulai proses.
+
+- waiting_admin
+  Engineer sudah submit hasil kerja ke admin.
+
+- completed
+  Admin menyatakan ticket selesai dan update dikirim ke VOMS.
+
+- cancelled
+  Ticket dibatalkan.
+
+
+8. Rule Tombol Aksi
+
+8.1 Assign
+- Hanya manager/admin.
+- Hanya muncul saat state = new.
+- engineer_id harus terisi.
+
+8.2 Accept
+- Dipakai engineer.
+- Hanya muncul saat state = assigned.
+
+8.3 Submit to Admin
+- Dipakai engineer.
+- Hanya muncul saat state = in_progress.
+
+8.4 Complete
+- Hanya admin.
+- Hanya muncul saat state = waiting_admin.
+- Saat complete, sistem otomatis push update ke VOMS.
+
+8.5 Push Update to VOMS
+- Hanya admin.
+- Bisa dipakai manual untuk re-push.
+
+8.6 Cancel
+- Tidak bisa dipakai jika state sudah completed atau cancelled.
+
+
+9. Rule Engineer Handling
+- Engineer hanya boleh melihat ticket assigned ke dirinya.
+- Engineer tidak boleh assign ticket.
+- Engineer tidak boleh complete ticket.
+- Engineer hanya boleh isi area handling & repair pada form engineer.
+
+
+10. Rule Manager
+- Manager cluster dapat melihat ticket cluster yang dia kelola.
+- Manager dapat assign engineer.
+- Manager tidak melakukan final complete ke VOMS kecuali juga punya role admin.
+
+
+11. Rule Admin
+- Admin punya akses penuh ke semua ticket.
+- Admin dapat complete ticket.
+- Admin dapat push update manual ke VOMS.
+- Admin dapat mengelola master data dan ticket secara penuh.
+
+
+12. Rule Record Access
+- CM User
+  Domain akses:
+  - cluster member
+  - atau engineer ticket
+  - atau manager ticket
+
+- CM Cluster Manager
+  Domain akses:
+  - cluster manager
+  - atau cluster member
+
+- CM Engineer
+  Domain akses:
+  - engineer_id = current user
+
+- CM Admin
+  Domain akses:
+  - semua ticket
+
+
+13. Rule Data Handling & Repair
+- evidence_attachment_ids digunakan untuk upload bukti foto.
+- image_path boleh berisi URL gambar tambahan.
+- errors_json harus format JSON array jika diisi.
+- handling_code_json harus format JSON array jika diisi.
+- parts_used_ids dan parts_returned_ids diisi per item part.
+
+
+14. Rule Push Update ke VOMS
+- Tidak boleh jalan jika config VOMS belum lengkap.
+- Endpoint VOMS dibentuk dari:
+  - base_url
+  - partner_code
+- Authorization memakai Basic token.
+- Status yang dikirim:
+  - COMPLETED jika state ticket completed
+  - ACCEPTED selain completed
+
+Sistem menyimpan hasil push ke:
+- voms_sync_done
+- voms_sync_date
+- voms_sync_response
+
+Jika response VOMS gagal:
+- sistem raise error ke user
+- status sync tersimpan sebagai referensi troubleshooting
+
+
+15. Rule Numbering
+- Nomor TT internal dibentuk otomatis dari:
+  - tanggal
+  - activity code
+  - province code
+  - cluster code
+  - sequence
+- Sequence source:
+  - idp.cm.ticket
+
+
+16. Rule Future Development
+Karena nanti akan ada PM, Survey, dan Commissioning, rule desain yang disarankan:
+- setiap domain proses punya model sendiri
+- setiap domain punya state machine sendiri
+- setiap domain punya role matrix sendiri
+- jika pakai API inbound/outbound, contract dipisah jelas per proses
+- master station/cluster/province tetap dijadikan shared master
+
+
+17. Rule Operasional
+- Sebelum go-live partner API:
+  - pastikan station master lengkap
+  - pastikan cluster manager dan member cluster terisi
+  - pastikan activity type CM ada
+  - pastikan config API key dan VOMS valid
+
+- Sebelum admin complete ticket:
+  - pastikan engineer sudah isi handling
+  - pastikan data part jika ada sudah diisi
+  - pastikan bukti foto jika dibutuhkan sudah terupload
+  - pastikan payload VOMS tidak kosong untuk field mandatory proses partner
+

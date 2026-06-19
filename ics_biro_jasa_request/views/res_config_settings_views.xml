@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.ics_bjr</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//block[@id='default_accounts']" position="inside">
+                    <setting id="biro_jasa_request" string="Biro Jasa Request" company_dependent="1">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="biro_jasa_product_template_id" class="col-lg-4 o_light_label" string="Product"/>
+                                <field name="biro_jasa_product_template_id" class="w-50"/>
+                            </div>
+                        </div>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+</odoo>

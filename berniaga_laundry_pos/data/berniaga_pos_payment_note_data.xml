@@ -1,0 +1,17 @@
+<odoo>
+    <data noupdate="1">
+        <record id="note_cash" model="berniaga.pos.payment.note">
+            <field name="name">Cash</field>
+            <field name="description">Accept cash payment at the counter.</field>
+        </record>
+        <record id="note_qris_manual" model="berniaga.pos.payment.note">
+            <field name="name">QRIS Manual</field>
+            <field name="description">Show QRIS manually and confirm payment outside the POS flow.</field>
+        </record>
+        <record id="note_bank_transfer" model="berniaga.pos.payment.note">
+            <field name="name">Bank Transfer</field>
+            <field name="description">Mark the order paid after bank transfer is verified.</field>
+        </record>
+    </data>
+</odoo>
+

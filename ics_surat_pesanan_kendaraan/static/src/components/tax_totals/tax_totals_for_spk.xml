@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+
+    <t t-name="ics_surat_pesanan_kendaraan.TaxTotalsField">
+        <table t-if="totals" class="float-end">
+            <tbody>
+                <t t-if="sales_discount !== 0">
+                    <tr>
+                        <td class="o_td_label">
+                            <label class="o_form_label o_tax_total_label">Untaxed Amount (Before Disc)</label>
+                        </td>
+                        <td class="o_list_monetary">
+                            <span name="untaxed_amount_before_disc" t-out="formatMonetary(untaxed_amount_before_disc)" style="font-size: 1.3em; font-weight: bold; white-space: nowrap;" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="o_td_label">
+                            <label class="o_form_label o_tax_total_label">Discount</label>
+                        </td>
+
+                        <td class="o_list_monetary">
+                            <span name="sales_discount" t-out="formatMonetary(sales_discount)" style="font-size: 1.3em; font-weight: bold; white-space: nowrap;" />
+                        </td>
+                    </tr>
+                </t>
+                <t t-foreach="totals.subtotals" t-as="subtotal" t-key="subtotal_index">
+                    <tr>
+                        <td class="o_td_label">
+                            <label class="o_form_label o_tax_total_label" t-out="subtotal.name"/>
+                        </td>
+
+                        <td class="o_list_monetary">
+                            <span t-att-name="subtotal.name" style="white-space: nowrap; font-weight: bold;" t-out="formatMonetary(subtotal.base_amount_currency)"/>
+                        </td>
+                    </tr>
+
+                    <t t-foreach="subtotal.tax_groups" t-as="taxGroup" t-key="taxGroup_index">
+                        <TaxGroupComponent totals="totals" subtotal="subtotal" taxGroup="taxGroup" isReadonly="readonly" onChangeTaxGroup.bind="_onChangeTaxValueByTaxGroup" invalidate.bind="invalidate" />
+                    </t>
+                </t>
+
+                <tr t-if="'cash_rounding_base_amount_currency' in totals">
+                    <td class="o_td_label">
+                        <label class="o_form_label o_tax_total_label">Rounding</label>
+                    </td>
+                    <td class="o_list_monetary">
+                        <span t-out="formatMonetary(totals.cash_rounding_base_amount_currency)" />
+                    </td>
+                </tr>
+
+                <!-- Total amount with all taxes-->
+                <tr>
+                    <td class="o_td_label">
+                        <label class="o_form_label o_tax_total_label">Total</label>
+                    </td>
+
+                    <td class="o_list_monetary">
+                        <span name="amount_total" t-att-class="{'oe_subtotal_footer_separator': totals.has_tax_groups}" t-out="formatMonetary(totals.total_amount_currency)" style="font-size: 1.3em; font-weight: bold; white-space: nowrap;" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+</templates>

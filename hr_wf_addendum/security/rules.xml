@@ -1,0 +1,43 @@
+<odoo>
+  <record id="rule_hr_wf_addendum_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned addendum requests</field>
+      <field name="model_id" ref="model_hr_workflow_addendum"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          ['|', '|',
+              ('employee_id.user_id', '=', user.id),
+              ('l1_user_id', '=', user.id),
+              ('l2_user_id', '=', user.id)
+          ]
+      </field>
+  </record>
+
+  <record id="rule_hr_wf_addendum_ir" model="ir.rule">
+      <field name="name">IR can see all data on addendum</field>
+      <field name="model_id" ref="model_hr_workflow_addendum"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_addendum_payroll" model="ir.rule">
+      <field name="name">Payroll can see all data on addendum</field>
+      <field name="model_id" ref="model_hr_workflow_addendum"/>
+      <field name="groups" eval="[(4, ref('hr_wf_exit_clearance.group_payroll'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_addendumg_hr_manager" model="ir.rule">
+      <field name="name">HR Manager can see all data on addendum</field>
+      <field name="model_id" ref="model_hr_workflow_addendum"/>
+      <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_addendum" model="ir.rule">
+      <field name="name">HOD can see all data on addendum</field>
+      <field name="model_id" ref="model_hr_workflow_addendum"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hod'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+</odoo>

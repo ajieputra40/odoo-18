@@ -1,0 +1,443 @@
+<odoo>
+    <record id="view_fixed_asset_upload_form" model="ir.ui.view">
+        <field name="name">fixed.asset.upload.form</field>
+        <field name="model">fixed.asset.upload</field>
+        <field name="arch" type="xml">
+            <form string="Fixed Asset Upload">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="user_id" readonly="1"/>
+                    </group>
+                    <field name="asset_line_ids">
+                        <list editable="bottom">
+                            <field name="category"/>
+                            <field name="brand"/>
+                            <field name="brand_custom" invisible="brand != 'OTHERS'"/>
+                            <field name="type"/>
+                            <field name="model"/>
+                            <field name="specification"/>
+                            <field name="serial_number"/>
+                            <field name="fa_location"/>
+                            <field name="condition"/>
+                            <field name="condition_reason" invisible="condition not in ('RUSAK', 'HILANG')"/>
+                            <!-- <field name="responsible_id"/> -->
+                            <!-- <field name="nik"/>
+                            <field name="position"/>
+                            <field name="project_name"/> -->
+                            <field name="created_by"/>
+                            <field name="project"/>
+                            <field name="photo_1" widget="image"/>
+                            <field name="photo_2" widget="image"/>
+                            <field name="photo_3" widget="image"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_opname_form" model="ir.ui.view">
+        <field name="name">asset.opname.form</field>
+        <field name="model">asset.opname</field>
+        <field name="arch" type="xml">
+            <form string="Asset Opname Upload">
+                <sheet>
+
+                    <group>
+                        <field name="name" placeholder="Batch Name (e.g. OP-NAME-2026-01)"/>
+                        <field name="user_id" readonly="1" placeholder="Created by"/>
+                    </group>
+
+                    <field name="asset_line_ids">
+                        <list editable="bottom">
+
+                            <field name="category_id"
+                                placeholder="Select Category (APD, IT Tools, Vehicle, etc.)"/>
+
+                            <field name="item_asset_id"
+                                placeholder="Select Item / Asset based on Category"/>
+
+                            <field name="brand"
+                                placeholder="Brand / Manufacturer (e.g. Fujikura, Huawei)"/>
+
+                            <field name="type"
+                                placeholder="Type (e.g. Clamp Meter, Splicer)"/>
+
+                            <field name="model"
+                                placeholder="Model (e.g. FSM-60S)"/>
+
+                            <field name="specification"
+                                placeholder="Specification / Detail Information"/>
+
+                            <field name="serial_number"
+                                placeholder="Serial Number (Required)"/>
+
+                            <field name="fa_location"
+                                placeholder="Asset Location / Warehouse / Region"/>
+
+                            <field name="condition"
+                                placeholder="Asset Condition (Bagus / Rusak / Hilang)"/>
+
+                            <field name="condition_reason"
+                                placeholder="Required if condition is Rusak or Hilang"/>
+
+                            <!-- <field name="responsible_id"
+                                placeholder="Person Responsible for this Asset"/> -->
+
+                            <field name="created_by"
+                                readonly="1"
+                                placeholder="Automatically filled"/>
+
+                            <field name="project"
+                                readonly="1"/>
+
+                            <field name="photo_1"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 1 (Required)"/>
+
+                            <field name="photo_2"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 2"/>
+
+                            <field name="photo_3"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 3"/>
+
+                            <field name="photo_4"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 4"/>
+
+                            <field name="photo_5"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 5"/>
+
+                        </list>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_transition_out_form" model="ir.ui.view">
+        <field name="name">transition.out.form</field>
+        <field name="model">transition.out</field>
+        <field name="arch" type="xml">
+            <form string="Transition Upload">
+                <sheet>
+
+                    <group>
+                        <field name="name" placeholder="Batch Name (e.g. TR-OUT-2026-01)"/>
+                        <field name="user_id" readonly="1" placeholder="Created by"/>
+                    </group>
+
+                    <field name="asset_line_ids">
+                        <list editable="bottom">
+
+                            <field name="category_id"
+                                placeholder="Select Category (APD, IT Tools, Vehicle, etc.)"/>
+
+                            <field name="item_asset_id"
+                                placeholder="Select Item / Asset based on Category"/>
+
+                            <field name="brand"
+                                placeholder="Brand / Manufacturer (e.g. Fujikura, Huawei)"/>
+
+                            <field name="type"
+                                placeholder="Type (e.g. Clamp Meter, Splicer)"/>
+
+                            <field name="model"
+                                placeholder="Model (e.g. FSM-60S)"/>
+
+                            <field name="specification"
+                                placeholder="Specification / Detail Information"/>
+
+                            <field name="serial_number"
+                                placeholder="Serial Number (Required)"/>
+
+                            <field name="fa_location_new"
+                                placeholder="Asset Location / Warehouse / Region"/>
+
+                            <field name="condition"
+                                placeholder="Asset Condition (Bagus / Rusak / Hilang)"/>
+
+                            <field name="condition_reason"
+                                placeholder="Required if condition is Rusak or Hilang"/>
+
+                            <!-- <field name="responsible_id"
+                                placeholder="Person Responsible for this Asset"/> -->
+
+                            <field name="created_by"
+                                readonly="1"
+                                placeholder="Automatically filled"/>
+
+                            <field name="project"
+                                readonly="1"/>
+
+                            <field name="photo_1"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 1 (Required)"/>
+
+                            <field name="photo_2"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 2"/>
+
+                            <field name="photo_3"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 3"/>
+
+                            <field name="photo_4"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 4"/>
+
+                            <field name="photo_5"
+                                widget="image"
+                                class="oe_avatar"
+                                placeholder="Upload Asset Photo 5"/>
+
+                        </list>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fixed_asset_upload_list" model="ir.ui.view">
+        <field name="name">fixed.asset.upload.list</field>
+        <field name="model">fixed.asset.upload</field>
+        <field name="arch" type="xml">
+            <list string="Fixed Asset Uploads">
+                <field name="name"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_opname_list" model="ir.ui.view">
+        <field name="name">asset.opname.list</field>
+        <field name="model">asset.opname</field>
+        <field name="arch" type="xml">
+            <list string="Asset Opname Uploads">
+                <field name="name"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_transition_out_list" model="ir.ui.view">
+        <field name="name">transition.out.list</field>
+        <field name="model">transition.out</field>
+        <field name="arch" type="xml">
+            <list string="Transition Out Uploads">
+                <field name="name"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fixed_asset_upload_line_list" model="ir.ui.view">
+        <field name="name">fixed.asset.upload.line.list</field>
+        <field name="model">fixed.asset.upload.line</field>
+        <field name="arch" type="xml">
+            <list string="All Fixed Assets">
+                <field name="serial_number"/>
+                <field name="category"/>
+                <field name="brand"/>
+                <field name="brand_custom" invisible="brand != 'OTHERS'"/>
+
+                <field name="type"/>
+                <field name="model"/>
+                <field name="specification"/>
+                <field name="fa_location"/>
+                <field name="condition"/>
+                <field name="condition_reason" invisible="condition not in ('RUSAK', 'HILANG')"/>
+                <!-- <field name="responsible_id"/> -->
+                <!-- <field name="nik"/>
+                <field name="position"/>
+                <field name="project_name"/> -->
+                <field name="created_by"/>
+                <field name="project"/>
+                <field name="photo_1" widget="image" class="oe_avatar"/>
+                <field name="photo_2" widget="image" class="oe_avatar"/>
+                <field name="photo_3" widget="image" class="oe_avatar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_opname_line_list" model="ir.ui.view">
+        <field name="name">asset.opname.line.list</field>
+        <field name="model">asset.opname.line</field>
+        <field name="arch" type="xml">
+            <list string="All Asset Opname">
+                <field name="serial_number"/>
+                <field name="category_id"/>
+                <field name="item_asset_id"/>
+                <field name="brand"/>
+                <!-- <field name="brand_custom" invisible="brand != 'OTHERS'"/> -->
+
+                <field name="type"/>
+                <field name="model"/>
+                <field name="specification"/>
+                <field name="fa_location"/>
+                <field name="condition"/>
+                <!-- <field name="condition_reason" invisible="condition not in ('RUSAK', 'HILANG')"/> -->
+                <field name="condition_reason"/>
+                <!-- <field name="responsible_id"/> -->
+                <field name="project_code_created_by"/>
+                <field name="created_by"/>
+                <field name="project"/>
+                <field name="photo_1" widget="image" class="oe_avatar"/>
+                <field name="photo_2" widget="image" class="oe_avatar"/>
+                <field name="photo_3" widget="image" class="oe_avatar"/>
+                <field name="photo_4" widget="image" class="oe_avatar"/>
+                <field name="photo_5" widget="image" class="oe_avatar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_transition_out_line_list" model="ir.ui.view">
+        <field name="name">transition.out.line.list</field>
+        <field name="model">transition.out.line</field>
+        <field name="arch" type="xml">
+            <list string="All Transition Out">
+                <field name="serial_number"/>
+                <field name="category_id"/>
+                <field name="item_asset_id"/>
+                <field name="brand"/>
+                <!-- <field name="brand_custom" invisible="brand != 'OTHERS'"/> -->
+
+                <field name="type"/>
+                <field name="model"/>
+                <field name="specification"/>
+                <field name="fa_location_new"/>
+                <field name="condition"/>
+                <!-- <field name="condition_reason" invisible="condition not in ('RUSAK', 'HILANG')"/> -->
+                <field name="condition_reason"/>
+                <!-- <field name="responsible_id"/> -->
+                <field name="project_code_created_by"/>
+                <field name="created_by"/>
+                <field name="project"/>
+                <field name="photo_1" widget="image" class="oe_avatar"/>
+                <field name="photo_2" widget="image" class="oe_avatar"/>
+                <field name="photo_3" widget="image" class="oe_avatar"/>
+                <field name="photo_4" widget="image" class="oe_avatar"/>
+                <field name="photo_5" widget="image" class="oe_avatar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_fixed_asset_upload" model="ir.actions.act_window">
+        <field name="name">My Fixed Asset Uploads</field>
+        <field name="res_model">fixed.asset.upload</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("user_id", "=", uid)]</field>
+    </record>
+
+    <record id="action_asset_opname" model="ir.actions.act_window">
+        <field name="name">My Asset Opname Uploads</field>
+        <field name="res_model">asset.opname</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("user_id", "=", uid)]</field>
+    </record>
+
+    <record id="action_transition_out" model="ir.actions.act_window">
+        <field name="name">My Transtion Out Uploads</field>
+        <field name="res_model">transition.out</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("user_id", "=", uid)]</field>
+    </record>
+
+    <record id="action_all_fixed_assets" model="ir.actions.act_window">
+        <field name="name">All Fixed Assets</field>
+        <field name="res_model">fixed.asset.upload.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_fixed_asset_upload_line_list"/>
+    </record>
+
+    <record id="action_all_asset_opname" model="ir.actions.act_window">
+        <field name="name">All Asset Opname</field>
+        <field name="res_model">asset.opname.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_asset_opname_line_list"/>
+    </record>
+
+    <record id="action_all_transition_out" model="ir.actions.act_window">
+        <field name="name">All Transition Out</field>
+        <field name="res_model">transition.out.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_transition_out_line_list"/>
+    </record>
+    
+
+    <menuitem 
+        id="menu_fixed_asset_upload_root" 
+        name="Tools" 
+        web_icon="fixed_asset,static/description/tools.png"
+        sequence="10"/>
+    <menuitem 
+        id="menu_transition_out_root" 
+        name="Transition Out" 
+        web_icon="fixed_asset,static/description/to.png"
+        groups="fixed_asset.transition_out_user"
+        sequence="10"/>
+    <!-- <menuitem 
+        id="menu_fixed_asset_upload_main" 
+        name="My Uploads" 
+        parent="menu_fixed_asset_upload_root" 
+        action="action_fixed_asset_upload"/>
+    <menuitem 
+        id="menu_all_fixed_assets" 
+        name="Fixed Assets" 
+        parent="menu_fixed_asset_upload_root" 
+        action="action_all_fixed_assets"
+        groups="fixed_asset.fixed_asset_admin"/> -->
+    <menuitem 
+        id="menu_assset_opname_main" 
+        name="My Asset Opname Uploads" 
+        parent="menu_fixed_asset_upload_root" 
+        action="action_asset_opname"/>
+    <menuitem 
+        id="menu_all_asset_opname" 
+        name="Asset Opname" 
+        parent="menu_fixed_asset_upload_root" 
+        action="action_all_asset_opname"
+        groups="fixed_asset.fixed_asset_admin"/>
+
+    <menuitem 
+        id="menu_transition_out_main" 
+        name="My Transition Out Uploads" 
+        parent="menu_transition_out_root" 
+        action="action_transition_out"/>
+    <menuitem 
+        id="menu_all_transition_out" 
+        name="Transition Out" 
+        parent="menu_transition_out_root" 
+        action="action_all_transition_out"
+        groups="fixed_asset.fixed_asset_admin"/>
+ 
+
+    <!-- <menuitem id="menu_fixed_asset_upload_root" name="Fixed Asset Tools"
+          sequence="10"
+          groups="xgroup_fixed_asset_user"/>
+
+    <menuitem id="menu_fixed_asset_upload_main" name="My Uploads"
+            parent="menu_fixed_asset_upload_root"
+            action="action_fixed_asset_upload"
+            groups="group_fixed_asset_user"/>
+
+    <menuitem id="menu_all_fixed_assets" name="Fixed Assets"
+            parent="menu_fixed_asset_upload_root"
+            action="action_all_fixed_assets"
+            groups="group_fixed_asset_user"/> -->
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_wf_reimbursement_user,hr.workflow.reimbursement.user,model_hr_workflow_reimbursement,base.group_user,1,1,1,0
+access_hr_wf_reimbursement_ga,hr.workflow.reimbursement.ga,model_hr_workflow_reimbursement,hr_wf_reimbursement.group_ga,1,1,0,0
+access_hr_wf_reimbursement_finance,hr.workflow.reimbursement.finance,model_hr_workflow_reimbursement,hr_wf_reimbursement.group_finance,1,1,0,0
+access_wf_super_admin_reimb,Workflow Super Admin Access (Reimbursement),hr_wf_reimbursement.model_hr_workflow_reimbursement,hr_wf_super_admin.group_wf_super_admin,1,1,1,1
+access_admin_project_reimb,Admin Project Access (Reimbursement),hr_wf_reimbursement.model_hr_workflow_reimbursement,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_reimbursement_cancel_wizard,access_reimbursement_cancel_wizard,model_hr_workflow_reimbursement_cancel_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,419 @@
+HIGH LEVEL DESIGN (HLD)
+Man Power Planning (MPP) - Budget Control Integration
+
+PMT - Developed by Aventis
+
+1. Overview
+Dokumen ini menjelaskan desain tingkat tinggi dari modul Man Power Planning (MPP) yang dibangun di Odoo PMT.
+
+MPP digunakan untuk mengelola kebutuhan manpower berbasis project, mulai dari PMO membuat rencana project dan budget, HR menjalankan recruitment, sampai applicant menjadi employee Odoo dan dikirim ke GreatDay.
+
+Tujuan utama desain ini adalah memastikan proses manpower planning memiliki kontrol budget, approval over budget, SLA recruitment, dashboard monitoring, dan koneksi dengan proses exit clearance jika employee resign.
+
+2. System Context
+MPP berada di dalam ekosistem Odoo PMT dan terhubung dengan beberapa modul/sistem:
+- project.master sebagai data utama project dan MPP Project Budget.
+- hr.job sebagai job posting dari kebutuhan Position Plan.
+- hr.applicant sebagai proses recruitment candidate.
+- hr.recruitment.external sebagai recruitment form applicant.
+- recruitment_portal_form sebagai portal form yang diakses applicant.
+- hr.employee dan res.users untuk pembuatan employee dan user Odoo.
+- GreatDay HRMS untuk proses HRMS lanjutan.
+- hr_wf_exit_clearance untuk release budget saat employee resign.
+
+3. High Level Architecture
+Arsitektur MPP terdiri dari beberapa layer:
+- Master Data Layer: Business Unit, Customer, Region, Company, Department, Job Position.
+- Planning Layer: MPP Project Budget dan Position Plan.
+- Recruitment Layer: hr.job, hr.applicant, recruitment stage, applicant cost.
+- Budget Control Layer: budget validation, reserve budget, consume budget, over budget request.
+- Approval Layer: approval over budget oleh PMO.
+- Portal Layer: recruitment form URL, email link, WhatsApp link.
+- Employee Layer: create user, create employee, store MPP budget information.
+- Exit Clearance Layer: release employee budget dan buka ulang position requirement.
+- Dashboard Layer: budget, SLA, fulfillment, dan drilldown management.
+
+4. Main Module Design
+4.1 mpp_project_budget
+Modul utama MPP yang menambahkan fungsi budget control ke Odoo.
+Model utama:
+- project.master
+- project.master.position.line
+- mpp.overbudget.request
+- mpp.overbudget.wizard
+- mpp.position.import.wizard
+- mpp.business.unit
+- mpp.customer
+- mpp.region
+
+4.2 project.master
+project.master digunakan sebagai MPP Project Budget.
+Field penting:
+- Project Code dan Project Name.
+- MPP Requester.
+- Company.
+- Business Unit.
+- Customer.
+- Region.
+- Department.
+- Project Manager.
+- MPP Start Date dan End Date.
+- MPP Total Budget.
+- MPP Available Budget.
+- MPP Reserved Budget.
+- MPP Consumed Budget.
+- MPP Over Budget Amount.
+- MPP SLA Days.
+- MPP SLA Deadline.
+- MPP SLA Status.
+- MPP Position Lines.
+
+Fungsi utama:
+- Menyimpan rencana budget project.
+- Menghitung durasi project.
+- Menghitung planned budget dari position line.
+- Menghitung available, reserved, consumed, dan over budget.
+- Menyimpan SLA project.
+- Menjadi sumber utama dashboard MPP.
+
+4.3 project.master.position.line
+Model ini menyimpan kebutuhan posisi per project.
+Field penting:
+- Department.
+- Job Position.
+- Designation.
+- Employment Type.
+- Recruiter.
+- Requested Qty.
+- Budget Per Head.
+- Budget Per Month.
+- Total Budget.
+- Reserved Qty.
+- Hired Qty.
+- Searching Qty.
+- Fulfilled Qty.
+- Fulfillment Status.
+- SLA Days.
+- Recruitment Start Date.
+- Line SLA Deadline.
+- Replacement SLA fields.
+- hr.job reference.
+
+Fungsi utama:
+- Menyimpan kebutuhan headcount per posisi.
+- Menjadi dasar pembuatan hr.job.
+- Menghitung budget posisi.
+- Menghitung hired, searching, dan fulfilled.
+- Menyimpan SLA untuk kebutuhan posisi dan replacement.
+
+4.4 mpp.overbudget.request
+Model untuk approval over budget.
+Fungsi:
+- Dibuat saat applicant masuk Contract Proposal tetapi budget tidak cukup.
+- Direview oleh PMO Approver.
+- Jika approved, total budget project bertambah.
+- Available budget ikut berubah karena dihitung ulang dari total budget.
+- Jika rejected, applicant dikembalikan ke stage Second Interview.
+
+4.5 mpp.position.import.wizard
+Wizard untuk import Position Plan dari CSV.
+Fungsi:
+- Upload file CSV.
+- Download template CSV.
+- Validasi kolom wajib.
+- Membuat line Position Plan ke MPP Project Budget.
+
+5. Master Data Design
+Modul menyediakan master data:
+- mpp.business.unit
+- mpp.customer
+- mpp.region
+
+Field umum:
+- Code.
+- Name.
+- Dimension Value Type.
+- Totaling.
+- Blocked.
+- Active.
+- Description.
+
+Dimension Value Type:
+- Standard.
+- Heading.
+- Total.
+- Begin Total.
+- End Total.
+
+Master data ini dipakai untuk dashboard drilldown dan reporting management.
+
+6. End-to-End Flow
+6.1 Planning Flow
+1. PMO membuat MPP Project Budget di project.master.
+2. PMO memilih existing project code atau membuat project code baru.
+3. Sistem mengisi Project Name dari project code jika project code existing dipilih.
+4. PMO memilih company, business unit, customer, region, requester, department, start date, end date, total budget, dan SLA.
+5. Department dapat terisi otomatis dari department requester.
+6. PMO mengisi Position Plan manual atau import CSV.
+7. Sistem menghitung budget per position line dan total budget planning.
+8. Sistem menampilkan budget health: healthy, warning, atau over budget.
+
+6.2 Start Recruitment Flow
+1. PMO/authorized user menjalankan action Start Recruitment.
+2. Sistem membuat atau update hr.job untuk setiap Position Plan.
+3. hr.job menyimpan referensi ke MPP Position Line.
+4. Job belum otomatis publish ke website sehingga HR masih dapat review konten job.
+5. SLA project dan SLA line mulai dihitung dari recruitment start date.
+
+6.3 Recruitment Flow
+1. Applicant masuk ke hr.applicant dari recruitment process.
+2. Applicant terhubung dengan hr.job.
+3. Dari hr.job, sistem mengetahui MPP Project dan MPP Position Line.
+4. HR memproses applicant sampai Second Interview.
+5. Saat Second Interview, HR mengisi applicant salary/cost.
+6. Saat applicant dipindah ke Contract Proposal, sistem menjalankan budget validation.
+
+6.4 Budget Validation Flow
+1. Sistem mengambil applicant cost.
+2. Sistem mengambil available budget project.
+3. Sistem mengambil available budget position line.
+4. Sistem membandingkan applicant cost dengan budget yang tersedia.
+5. Jika budget cukup, applicant dapat masuk Contract Proposal dan budget menjadi reserved.
+6. Jika budget tidak cukup, sistem menampilkan popup over budget.
+7. HR dapat memilih kembali ke Second Interview atau request approval.
+8. Jika request approval, sistem membuat mpp.overbudget.request.
+
+6.5 Over Budget Approval Flow
+1. PMO membuka menu Over Budget Approval di MPP.
+2. PMO melihat applicant, project, position line, current budget, requested amount, dan over budget amount.
+3. PMO dapat approve atau reject.
+4. Jika approve, total budget project bertambah.
+5. Jika reject, applicant dikembalikan ke Second Interview.
+
+6.6 Recruitment Form Flow
+1. Saat applicant sudah Contract Proposal, HR dapat menekan Send Recruitment Form.
+2. Sistem membuat atau menggunakan data hr.recruitment.external.
+3. Sistem membuat URL portal dengan access token.
+4. HR dapat mengirim URL melalui email atau WhatsApp.
+5. Applicant membuka portal dan mengisi data.
+6. Data tersimpan di hr.recruitment.external.
+7. Data tetap terhubung dengan applicant, project, position line, recruiter, dan budget MPP.
+
+6.7 Create Employee Flow
+1. HR membuka hr.recruitment.external yang sudah diisi applicant.
+2. HR menekan Add Employee on Odoo.
+3. Sistem membuat atau update res.users dengan login NIK.
+4. Sistem membuat hr.employee.
+5. Sistem menyimpan data MPP ke employee.
+6. Budget applicant berubah dari reserved menjadi consumed.
+7. Position line menghitung ulang hired qty dan searching qty.
+8. Jika hired qty sudah sama dengan requested qty, position line menjadi fulfilled.
+
+6.8 Exit Clearance and Replacement Flow
+1. Employee yang berasal dari MPP melakukan resign.
+2. Employee menjalankan proses exit clearance.
+3. IR melakukan sync GreatDay melalui action_send_paklaring_gd.
+4. Sistem menandai employee MPP sebagai inactive.
+5. Budget employee dikembalikan ke available budget project.
+6. Position line dibuka kembali menjadi in progress.
+7. Replacement SLA dimulai di position line.
+8. HR perlu mencari replacement sesuai budget yang kembali tersedia.
+
+7. Budget Architecture
+Budget dihitung dari beberapa komponen:
+- Total Budget: budget utama project dari PMO.
+- Line Budget Total: total budget dari seluruh position plan.
+- Reserved Budget: budget applicant yang sudah masuk Contract Proposal tetapi belum menjadi employee.
+- Consumed Budget: budget applicant yang sudah menjadi employee.
+- Available Budget: total budget dikurangi reserved dan consumed.
+- Over Budget Amount: nilai minus jika budget sudah melewati total budget.
+
+Budget validation dilakukan saat applicant pindah dari Second Interview ke Contract Proposal.
+
+Decision logic:
+- Jika applicant cost <= project available budget dan <= line available budget, proses lanjut.
+- Jika tidak cukup, tampilkan popup over budget.
+- Jika over budget approved, total budget project dinaikkan.
+- Jika employee resign dan exit clearance selesai, consumed budget employee dilepas kembali.
+
+8. SLA Architecture
+MPP memiliki dua jenis SLA:
+- Project SLA.
+- Replacement SLA.
+
+Project SLA:
+- Mulai saat recruitment dimulai.
+- Mengukur target awal pemenuhan semua manpower project.
+- Tidak reset ketika employee resign.
+
+Replacement SLA:
+- Mulai saat employee MPP resign dan exit clearance selesai.
+- Dihitung di level position line.
+- Digunakan untuk memonitor kecepatan HR mencari pengganti.
+
+SLA Status:
+- Not Started.
+- On Track.
+- Warning.
+- Overdue.
+- Fulfilled.
+
+Status SLA ditampilkan menggunakan teks dan warna agar user mudah membaca kondisi.
+
+9. Dashboard Design
+Dashboard MPP digunakan oleh PMO, HR, dan management.
+Informasi utama:
+- Total Budget.
+- Used Budget.
+- Available Budget.
+- Over Budget Amount.
+- Budget Usage Percentage.
+- Budget Health.
+- Requested Headcount.
+- Hired Headcount.
+- Searching Headcount.
+- SLA Status.
+- SLA Days Used.
+- SLA Days Remaining.
+- SLA Overdue Days.
+
+Dashboard mendukung drilldown dengan urutan:
+Company > Business Unit > Customer > Region > Project Code.
+Dashboard menggunakan list, kanban, graph, pivot, dan search group by bawaan Odoo.
+
+Color indicator:
+- Healthy budget: green.
+- Warning budget: yellow.
+- Over budget: red.
+- Not Started SLA: gray.
+- On Track SLA: blue.
+- Warning SLA: yellow.
+- Overdue SLA: red.
+- Fulfilled SLA: green.
+
+10. Security and Access Control
+Access control menggunakan Odoo group.
+Group utama:
+- MPP User.
+- PMO Requester.
+- PMO Approver.
+- HR / Recruiter.
+- IR.
+- Admin.
+
+Aturan akses:
+- Menu utama MPP hanya bisa diakses oleh MPP user, HR, dan PMO.
+- PMO Requester dapat membuat MPP Project Budget.
+- PMO Approver dapat approve over budget.
+- HR dapat memproses applicant, recruitment form, dan employee creation.
+- Informasi budget MPP di employee hanya bisa dilihat oleh MPP User, HR, HR Manager, IR, dan Admin.
+
+11. Integration Design
+11.1 Integration with hr.job
+- MPP Position Plan membuat atau update hr.job.
+- hr.job menyimpan link ke MPP Position Line.
+- Informasi budget MPP dapat ditampilkan di job untuk kebutuhan HR.
+
+11.2 Integration with hr.applicant
+- Applicant mengambil MPP Project dan Position Line dari job.
+- Applicant memiliki salary/cost untuk budget validation.
+- Stage Contract Proposal memicu budget checking.
+
+11.3 Integration with hr.recruitment.external
+- Recruitment external menyimpan data form applicant.
+- Data ini menjadi sumber pembuatan employee Odoo.
+- Recruitment external membawa link ke applicant, project, dan position line MPP.
+
+11.4 Integration with Portal Recruitment Form
+- Portal menggunakan token URL.
+- Applicant dapat mengisi form tanpa login Odoo.
+- Recruiter information dan applicant relation disimpan dari URL.
+
+11.5 Integration with hr.employee
+- Employee menyimpan MPP Project, Position Line, Applicant, budget/salary, dan active status.
+- Data ini dipakai untuk release budget ketika resign.
+
+11.6 Integration with Exit Clearance
+- action_send_paklaring_gd menjadi trigger release budget.
+- Setelah exit clearance selesai, MPP position line kembali membutuhkan replacement.
+
+12. Data Model Relationship
+Relasi utama:
+- project.master memiliki banyak project.master.position.line.
+- project.master.position.line memiliki satu hr.job.
+- hr.job memiliki banyak hr.applicant.
+- hr.applicant terhubung ke project.master dan project.master.position.line.
+- hr.applicant terhubung ke hr.recruitment.external.
+- hr.recruitment.external membuat hr.employee dan res.users.
+- hr.employee menyimpan relasi ke project.master dan project.master.position.line.
+- hr.employee resign akan mempengaruhi project.master.position.line dan project.master budget.
+
+13. Technology Stack
+- Odoo 18.
+- Python untuk business logic.
+- XML untuk views, menus, actions, dan security.
+- PostgreSQL sebagai database Odoo.
+- Odoo ORM untuk model dan compute field.
+- Odoo mail.mail untuk email recruitment form.
+- Odoo web controller untuk portal recruitment form.
+
+14. Deployment Consideration
+Modul yang perlu terpasang:
+- mpp_project_budget.
+- recruitment_portal_form.
+- hr_recruitment.
+- hr.
+- mail.
+- hr_wf_exit_clearance.
+- dependency custom lain yang dipakai PMT.
+
+Upgrade module diperlukan jika ada perubahan model, field, view, security, atau wizard.
+
+15. Monitoring and Reporting
+Monitoring dilakukan melalui:
+- MPP dashboard.
+- MPP Project Budget list.
+- Position Plan line.
+- Over Budget Approval menu.
+- Applicant recruitment stage.
+- Recruitment external form status.
+- Employee MPP information.
+
+Report utama:
+- Budget per project.
+- Budget per company.
+- Budget per business unit.
+- Budget per customer.
+- Budget per region.
+- SLA per project.
+- SLA replacement per position.
+- Fulfillment manpower per position.
+
+16. Scalability Consideration
+Desain ini mendukung:
+- Banyak project berjalan secara paralel.
+- Multi company.
+- Multi business unit.
+- Banyak applicant per job.
+- Monitoring untuk ribuan employee.
+- Drilldown dashboard untuk management.
+
+Compute field yang dipakai harus dibuat store=True jika field digunakan untuk search, group by, atau domain.
+
+17. Future Enhancement
+Pengembangan berikutnya dapat mencakup:
+- Integrasi payroll untuk validasi salary actual.
+- Forecasting manpower demand.
+- Auto recommendation replacement candidate.
+- Approval matrix multi-level.
+- Notifikasi SLA otomatis ke HR dan PMO.
+- Export dashboard ke Excel atau PDF.
+- Integrasi lebih dalam dengan GreatDay untuk employee lifecycle.
+
+18. Conclusion
+HLD ini menggambarkan desain high-level MPP yang sudah berjalan di Odoo PMT.
+
+MPP menghubungkan planning PMO, recruitment HR, budget control, approval over budget, recruitment form, employee creation, exit clearance, dan dashboard monitoring dalam satu flow digital.
+
+Dengan desain ini, PMT dapat memonitor kebutuhan manpower project secara lebih transparan, mengontrol budget, dan mengukur SLA pemenuhan manpower dari awal project sampai replacement employee.
+

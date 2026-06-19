@@ -1,0 +1,12 @@
+<odoo>
+  <record id="view_sop_type_list" model="ir.ui.view">
+    <field name="name">sop.type.list</field>
+    <field name="model">sop.type</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="code"/><field name="active"/></list></field>
+  </record>
+  <record id="view_sop_type_form" model="ir.ui.view">
+    <field name="name">sop.type.form</field>
+    <field name="model">sop.type</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="code"/><field name="active"/></group></sheet></form></field>
+  </record>
+</odoo>

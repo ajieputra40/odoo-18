@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ics_spk_view_order_form_inherit" model="ir.ui.view">
+        <field name="name">ics_spk.sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="supervisor_id"/>
+                <field name="branch_manager_id"/>
+                <field name="admin_id"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="company_type" invisible="1"/>
+                <field name="order_type" invisible="company_type != 'dealer'"/>
+            </xpath>
+            <xpath expr="//field[@name='product_template_id']" position="after">
+                <field name="commercial_category" column_invisible="parent.company_type != 'dealer'"/>
+            </xpath>
+            <xpath expr="//page[@name='customer_signature']" position="after">
+                <page name="spk" string="SPK" invisible="order_type != 'spk'">
+                    <group>
+                        <group string="General Information">
+                            <field name="spk_number"/>
+                            <field name="sales_discount" invisible="1"/>
+                            <field name="amount_untaxed" invisible="1"/>
+                            <field name="spk_date" required="order_type == 'spk'"/>
+                            <field name="delivery_date" required="order_type == 'spk'"/>
+                            <field name="customer_type"/>
+                            <field name="terms_condition_id" required="order_type == 'spk'"/>
+                        </group>
+                        <group name="payment_information" string="Payment Information">
+                            <field name="sales_type" required="order_type == 'spk'"/>
+                            <field name="leasing_account_id" invisible="sales_type != 'credit'" required="sales_type == 'credit'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Faktur STNK/BPKB">
+                            <field name="registration_id" required="order_type == 'spk'"/>
+                        </group>
+                        <group string="Vehicle Information">
+                            <field name="model_id"/>
+                            <field name="attr_color_id" force_save="1" readonly="1" invisible="1"/>
+                            <field name="serial_number_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+
+                </page>
+                <page name="terms_condition" string="Terms &amp; Condition" invisible="not terms_condition_id">
+                    <field name="content" readonly="0"/>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="attributes">
+                <attribute name="widget">account-tax-totals-field-for-spk</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="spk_view_quotation_tree_with_onboarding" model="ir.ui.view">
+        <field name="name">SPK Sale Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="order_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="spk_sale_order_view_search_inherit_quotation" model="ir.ui.view">
+        <field name="name">SPK Sale Order Search Inherit Quotation - Add Group By Order Type</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <filter name="groupby_order_type" string="Order Type" context="{'group_by':'order_type'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

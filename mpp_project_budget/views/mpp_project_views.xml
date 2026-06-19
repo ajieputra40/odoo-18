@@ -1,0 +1,540 @@
+<odoo>
+    <record id="view_project_master_form_mpp" model="ir.ui.view">
+        <field name="name">project.master.form.mpp</field>
+        <field name="model">project.master</field>
+        <field name="inherit_id" ref="vehicle_master_data.view_project_master_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_code']" position="replace">
+                <field name="project_code"/>
+            </xpath>
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <button name="action_mpp_submit" type="object" string="Submit MPP" class="oe_highlight" groups="mpp_project_budget.group_mpp_pmo_requester" invisible="mpp_state != 'draft'"/>
+                    <button name="action_mpp_cancel" type="object" string="Cancel MPP" groups="mpp_project_budget.group_mpp_pmo_requester" invisible="mpp_state != 'draft'"/>
+
+                    <button name="action_mpp_approve" type="object" string="Approve MPP" groups="mpp_project_budget.group_mpp_pmo" invisible="mpp_state != 'submitted'"/>
+                    <button name="action_mpp_cancel" type="object" string="Cancel MPP" groups="mpp_project_budget.group_mpp_pmo" invisible="mpp_state != 'submitted'"/>
+
+                    <button name="action_mpp_start_recruitment" type="object" string="Start Recruitment" groups="mpp_project_budget.group_mpp_hr_manager" invisible="mpp_state != 'approved'"/>
+                    <button name="action_mpp_close" type="object" string="Close MPP" groups="mpp_project_budget.group_mpp_hr_manager" invisible="mpp_state not in ['approved', 'in_recruitment']"/>
+                    <button name="action_mpp_cancel" type="object" string="Cancel MPP" groups="mpp_project_budget.group_mpp_hr_manager" invisible="mpp_state not in ['approved', 'in_recruitment']"/>
+                    <field name="mpp_state" widget="statusbar" statusbar_visible="draft,submitted,approved,in_recruitment,closed"/>
+                </header>
+            </xpath>
+            <xpath expr="//form/sheet/group" position="after">
+                <group string="MPP Information">
+                    <group>
+                        <field name="mpp_company_id"/>
+                        <field name="mpp_business_unit_id" options="{'no_create': True}"/>
+                        <field name="mpp_customer_id" options="{'no_create': True}"/>
+                        <field name="mpp_region_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="mpp_requester_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="mpp_department_id"/>
+                        <field name="mpp_manager_id" options="{'no_create': True}"/>
+                        <field name="mpp_currency_id"/>
+                    </group>
+                    <group>
+                        <field name="mpp_date_start"/>
+                        <field name="mpp_date_end"/>
+                        <field name="mpp_sla_days" readonly="mpp_state in ['closed', 'cancel']"/>
+                        <field name="mpp_recruitment_start_date" readonly="1"/>
+                        <field name="mpp_sla_deadline" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="mpp_duration_months" readonly="1"/>
+                        <field name="mpp_requested_headcount" readonly="1"/>
+                        <field name="mpp_hired_headcount" readonly="1"/>
+                        <field name="mpp_filled_date" readonly="1"/>
+                        <field name="mpp_sla_days_remaining" readonly="1"/>
+                        <field name="mpp_sla_overdue_days" readonly="1"/>
+                        <field name="mpp_sla_status" widget="badge" readonly="1"
+                            decoration-muted="mpp_sla_status == 'not_started'"
+                            decoration-info="mpp_sla_status == 'on_track'"
+                            decoration-warning="mpp_sla_status == 'warning'"
+                            decoration-danger="mpp_sla_status == 'overdue'"
+                            decoration-success="mpp_sla_status == 'fulfilled'"/>
+                    </group>
+                </group>
+                <group string="MPP Budget Overview">
+                    <field name="mpp_total_budget"/>
+                    <field name="mpp_line_budget_total" readonly="1"/>
+                    <field name="mpp_reserved_budget" readonly="1"/>
+                    <field name="mpp_consumed_budget" readonly="1"/>
+                    <field name="mpp_available_budget" readonly="1"/>
+                    <field name="mpp_budget_attachment_ids" widget="many2many_binary"/>
+                </group>
+                <group string="Audit Information">
+                    <field name="create_date" readonly="1"/>
+                    <field name="write_date" readonly="1"/>
+                </group>
+                <group invisible="mpp_state != 'draft'">
+                    <button name="action_import_position_plan" type="object" string="Import Position Plan"
+                        groups="mpp_project_budget.group_mpp_pmo_requester"
+                        class="btn-primary"/>
+                </group>
+                <notebook>
+                    <page string="MPP Position Plan">
+                        <field name="mpp_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="department_id"/>
+                                <field name="designation_id"/>
+                                <field name="job_id"/>
+                                <field name="employment_type"/>
+                                <field name="recruiter_id"/>
+                                <field name="job_post_id" readonly="1" optional="show"/>
+                                <field name="requested_qty"/>
+                                <field name="line_sla_days"/>
+                                <field name="need_hiring_status" widget="badge" readonly="1"
+                                    decoration-warning="need_hiring_status == 'need_hiring'"
+                                    decoration-success="need_hiring_status == 'fulfilled'"/>
+                                <field name="recruitment_start_date" readonly="1" optional="show"/>
+                                <field name="line_sla_deadline" readonly="1" optional="show"/>
+                                <field name="replacement_start_date" readonly="1" optional="show"/>
+                                <field name="replacement_sla_deadline" readonly="1" optional="show"/>
+                                <field name="replacement_sla_status" widget="badge" readonly="1" optional="show"
+                                    decoration-muted="replacement_sla_status == 'not_started'"
+                                    decoration-info="replacement_sla_status == 'on_track'"
+                                    decoration-warning="replacement_sla_status == 'warning'"
+                                    decoration-danger="replacement_sla_status == 'overdue'"
+                                    decoration-success="replacement_sla_status == 'fulfilled'"/>
+                                <field name="budget_per_head"/>
+                                <field name="gross_budget_per_head"/>
+                                <field name="duration_months" readonly="1" optional="show"/>
+                                <field name="monthly_budget" readonly="1"/>
+                                <field name="total_budget" readonly="1"/>
+                                <field name="reserved_qty" readonly="1"/>
+                                <field name="hired_qty" readonly="1"/>
+                                <field name="searching_qty" readonly="1"/>
+                                <field name="line_filled_date" readonly="1" optional="show"/>
+                                <field name="fulfillment_state" widget="badge" readonly="1"
+                                    decoration-muted="fulfillment_state == 'not_started'"
+                                    decoration-info="fulfillment_state == 'in_progress'"
+                                    decoration-success="fulfillment_state == 'fulfilled'"/>
+                                <button name="action_post_to_job_portal" type="object" string="Post to Job Portal" groups="mpp_project_budget.group_mpp_pmo_requester,mpp_project_budget.group_mpp_pmo"
+                                    class="btn-primary" invisible="searching_qty &lt;= 0"/>
+                                <field name="available_budget" readonly="1"/>
+                            </list>
+                            <form string="MPP Position Line">
+                                <group>
+                                    <group>
+                                        <field name="department_id"/>
+                                        <field name="designation_id"/>
+                                        <field name="job_id"/>
+                                        <field name="employment_type"/>
+                                        <field name="recruiter_id"/>
+                                        <field name="job_post_id" readonly="1"/>
+                                        <field name="line_sla_days"/>
+                                        <field name="recruitment_start_date" readonly="1"/>
+                                        <field name="line_sla_deadline" readonly="1"/>
+                                        <field name="replacement_start_date" readonly="1"/>
+                                        <field name="replacement_sla_days" readonly="1"/>
+                                        <field name="replacement_sla_deadline" readonly="1"/>
+                                        <field name="need_hiring_status" widget="badge" readonly="1"
+                                            decoration-warning="need_hiring_status == 'need_hiring'"
+                                            decoration-success="need_hiring_status == 'fulfilled'"/>
+                                    </group>
+                                    <group>
+                                        <field name="requested_qty"/>
+                                        <field name="budget_per_head"/>
+                                        <field name="gross_budget_per_head"/>
+                                        <field name="duration_months" readonly="1"/>
+                                        <field name="monthly_budget" readonly="1"/>
+                                        <field name="total_budget" readonly="1"/>
+                                        <field name="reserved_qty" readonly="1"/>
+                                        <field name="hired_qty" readonly="1"/>
+                                        <field name="searching_qty" readonly="1"/>
+                                        <field name="line_filled_date" readonly="1"/>
+                                        <field name="fulfillment_state" widget="badge" readonly="1"
+                                            decoration-muted="fulfillment_state == 'not_started'"
+                                            decoration-info="fulfillment_state == 'in_progress'"
+                                            decoration-success="fulfillment_state == 'fulfilled'"/>
+                                        <field name="replacement_filled_date" readonly="1"/>
+                                        <field name="replacement_sla_days_remaining" readonly="1"/>
+                                        <field name="replacement_sla_overdue_days" readonly="1"/>
+                                        <field name="replacement_sla_status" widget="badge" readonly="1"
+                                            decoration-muted="replacement_sla_status == 'not_started'"
+                                            decoration-info="replacement_sla_status == 'on_track'"
+                                            decoration-warning="replacement_sla_status == 'warning'"
+                                            decoration-danger="replacement_sla_status == 'overdue'"
+                                            decoration-success="replacement_sla_status == 'fulfilled'"/>
+                                        <field name="reserved_budget" readonly="1"/>
+                                        <field name="consumed_budget" readonly="1"/>
+                                        <field name="available_budget" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <button name="action_post_to_job_portal" type="object" string="Post to Job Portal" groups="mpp_project_budget.group_mpp_pmo_requester,mpp_project_budget.group_mpp_pmo"
+                                        class="btn-primary" invisible="searching_qty &lt;= 0"/>
+                                </group>
+                                <group string="Notes">
+                                    <field name="note"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                    <page string="MPP Notes">
+                        <field name="mpp_note" placeholder="PMO notes, assumptions, or approval remarks."/>
+                    </page>
+                    <page string="Over Budget Requests">
+                        <field name="mpp_overbudget_request_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="applicant_id"/>
+                                <field name="requested_cost"/>
+                                <field name="overbudget_amount"/>
+                                <field name="requested_by_id"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="MPP Chatter">
+                        <field name="activity_ids"/>
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_master_tree_mpp" model="ir.ui.view">
+        <field name="name">project.master.tree.mpp</field>
+        <field name="model">project.master</field>
+        <field name="inherit_id" ref="vehicle_master_data.view_project_master_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">create_date desc</attribute>
+                <attribute name="decoration-danger">mpp_available_budget &lt; 0</attribute>
+                <attribute name="decoration-warning">mpp_available_budget &gt;= 0 and mpp_budget_health == 'warning'</attribute>
+                <attribute name="decoration-success">mpp_budget_health == 'healthy'</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='project_code']" position="replace">
+                <field name="project_code" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='project_name']" position="after">
+                <field name="mpp_company_id" optional="show"/>
+                <field name="mpp_business_unit_id" optional="show"/>
+                <field name="mpp_customer_id" optional="show"/>
+                <field name="mpp_region_id" optional="show"/>
+                <field name="mpp_total_budget" optional="show"/>
+                <field name="mpp_line_budget_total" optional="show"/>
+                <field name="mpp_available_budget" optional="show"/>
+                <field name="mpp_sla_deadline" optional="show"/>
+                <field name="mpp_sla_days_remaining" optional="show"/>
+                <field name="mpp_sla_overdue_days" optional="show"/>
+                <field name="mpp_sla_status" widget="badge" optional="show"
+                    decoration-muted="mpp_sla_status == 'not_started'"
+                    decoration-info="mpp_sla_status == 'on_track'"
+                    decoration-warning="mpp_sla_status == 'warning'"
+                    decoration-danger="mpp_sla_status == 'overdue'"
+                    decoration-success="mpp_sla_status == 'fulfilled'"/>
+                <field name="mpp_over_budget_amount" optional="show" decoration-danger="1"/>
+                <field name="mpp_budget_usage_pct" optional="show"/>
+                <field name="mpp_budget_health" widget="badge" optional="show"
+                    decoration-danger="mpp_budget_health == 'over'"
+                    decoration-warning="mpp_budget_health == 'warning'"
+                    decoration-success="mpp_budget_health == 'healthy'"/>
+                <field name="mpp_state" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_master_kanban_mpp" model="ir.ui.view">
+        <field name="name">project.master.kanban.mpp</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_order="create_date desc">
+                <field name="project_code"/>
+                <field name="project_name"/>
+                <field name="mpp_company_id"/>
+                <field name="mpp_business_unit_id"/>
+                <field name="mpp_customer_id"/>
+                <field name="mpp_region_id"/>
+                <field name="mpp_state"/>
+                <field name="mpp_total_budget"/>
+                <field name="mpp_consumed_budget"/>
+                <field name="mpp_available_budget"/>
+                <field name="mpp_sla_deadline"/>
+                <field name="mpp_sla_status"/>
+                <field name="mpp_sla_days_remaining"/>
+                <field name="mpp_sla_overdue_days"/>
+                <field name="mpp_over_budget_amount"/>
+                <field name="mpp_budget_usage_pct"/>
+                <field name="mpp_budget_usage_bar_pct"/>
+                <field name="mpp_budget_health"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_record_top mb-2">
+                                <strong><field name="project_name"/></strong>
+                                <div class="text-muted"><field name="project_code"/></div>
+                                <div class="text-muted"><field name="mpp_company_id"/></div>
+                                <div class="text-muted"><field name="mpp_business_unit_id"/> / <field name="mpp_region_id"/></div>
+                                <div class="text-muted"><field name="mpp_customer_id"/></div>
+                            </div>
+                            <div class="mb-2">
+                                <field name="mpp_budget_health" widget="badge"
+                                    decoration-danger="mpp_budget_health == 'over'"
+                                    decoration-warning="mpp_budget_health == 'warning'"
+                                    decoration-success="mpp_budget_health == 'healthy'"/>
+                                <field name="mpp_sla_status" widget="badge"
+                                    decoration-muted="mpp_sla_status == 'not_started'"
+                                    decoration-info="mpp_sla_status == 'on_track'"
+                                    decoration-warning="mpp_sla_status == 'warning'"
+                                    decoration-danger="mpp_sla_status == 'overdue'"
+                                    decoration-success="mpp_sla_status == 'fulfilled'"/>
+                            </div>
+                            <div>Total Budget: <field name="mpp_total_budget"/></div>
+                            <div>Consumed: <field name="mpp_consumed_budget"/></div>
+                            <div t-attf-class="{{ record.mpp_available_budget.raw_value &lt; 0 and 'text-danger fw-bold' or '' }}">
+                                Available: <field name="mpp_available_budget"/>
+                            </div>
+                            <div>SLA Deadline: <field name="mpp_sla_deadline"/></div>
+                            <div t-if="record.mpp_sla_days_remaining.raw_value &gt; 0">SLA Remaining: <field name="mpp_sla_days_remaining"/> days</div>
+                            <div t-if="record.mpp_sla_overdue_days.raw_value &gt; 0" class="text-danger fw-bold">
+                                Over SLA: <field name="mpp_sla_overdue_days"/> days
+                            </div>
+                            <div t-if="record.mpp_over_budget_amount.raw_value &gt; 0" class="text-danger fw-bold">
+                                Over Budget: -<field name="mpp_over_budget_amount"/>
+                            </div>
+                            <div class="mt-2">
+                                Usage:
+                                <field name="mpp_budget_usage_pct"/>%
+                            </div>
+                            <div class="progress mt-1" style="height: 8px;">
+                                <div class="progress-bar"
+                                    t-attf-class="{{ record.mpp_budget_health.raw_value == 'over' and 'bg-danger' or (record.mpp_budget_health.raw_value == 'warning' and 'bg-warning' or 'bg-success') }}"
+                                    role="progressbar"
+                                    t-att-style="'width:%s%%' % (record.mpp_budget_usage_bar_pct.raw_value or 0)"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_project_master_graph_mpp" model="ir.ui.view">
+        <field name="name">project.master.graph.mpp</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <graph string="MPP Budget Dashboard" type="bar" sample="1">
+                <field name="project_code" type="row"/>
+                <field name="mpp_total_budget" type="measure"/>
+                <field name="mpp_line_budget_total" type="measure"/>
+                <field name="mpp_consumed_budget" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_project_master_pivot_mpp" model="ir.ui.view">
+        <field name="name">project.master.pivot.mpp</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <pivot string="MPP Budget Analysis" sample="1">
+                <field name="mpp_company_id" type="row"/>
+                <field name="mpp_business_unit_id" type="row"/>
+                <field name="mpp_customer_id" type="row"/>
+                <field name="project_code" type="row"/>
+                <field name="mpp_region_id" type="row"/>
+                <field name="mpp_state" type="col"/>
+                <field name="mpp_sla_status" type="col"/>
+                <field name="mpp_total_budget" type="measure"/>
+                <field name="mpp_consumed_budget" type="measure"/>
+                <field name="mpp_available_budget" type="measure"/>
+                <field name="mpp_over_budget_amount" type="measure"/>
+                <field name="mpp_sla_days_remaining" type="measure"/>
+                <field name="mpp_sla_overdue_days" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_project_master_search_mpp" model="ir.ui.view">
+        <field name="name">project.master.search.mpp</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <search string="MPP Projects">
+                <field name="project_code"/>
+                <field name="project_name"/>
+                <field name="mpp_state"/>
+                <field name="mpp_company_id"/>
+                <field name="mpp_business_unit_id"/>
+                <field name="mpp_customer_id"/>
+                <field name="project_code"/>
+                <field name="mpp_region_id"/>
+                <field name="mpp_sla_status"/>
+                <filter string="Over Budget" name="over_budget" domain="[('mpp_available_budget', '&lt;', 0)]"/>
+                <filter string="Low Budget" name="low_budget" domain="[('mpp_budget_health', '=', 'warning')]"/>
+                <filter string="Healthy" name="healthy_budget" domain="[('mpp_budget_health', '=', 'healthy')]"/>
+                <filter string="Near SLA" name="near_sla" domain="[('mpp_sla_status', '=', 'warning')]"/>
+                <filter string="Over SLA" name="over_sla" domain="[('mpp_sla_status', '=', 'overdue')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="MPP Status" name="group_mpp_state" context="{'group_by': 'mpp_state'}"/>
+                    <filter string="SLA Status" name="group_mpp_sla_status" context="{'group_by': 'mpp_sla_status'}"/>
+                    <filter string="Department" name="group_mpp_department" context="{'group_by': 'mpp_department_id'}"/>
+                    <filter string="Company" name="group_mpp_company" context="{'group_by': 'mpp_company_id'}"/>
+                    <filter string="Business Unit" name="group_mpp_business_unit" context="{'group_by': 'mpp_business_unit_id'}"/>
+                    <filter string="Customer" name="group_mpp_customer" context="{'group_by': 'mpp_customer_id'}"/>
+                    <filter string="Project Code" name="group_mpp_project_code" context="{'group_by': 'project_code'}"/>
+                    <filter string="Region" name="group_mpp_region" context="{'group_by': 'mpp_region_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_project_master_position_line_tree_mpp" model="ir.ui.view">
+        <field name="name">project.master.position.line.tree.mpp</field>
+        <field name="model">project.master.position.line</field>
+        <field name="arch" type="xml">
+            <list string="MPP Position Lines" default_order="create_date desc"
+                decoration-info="fulfillment_state == 'in_progress'"
+                decoration-success="fulfillment_state == 'fulfilled'"
+                decoration-danger="available_budget &lt; 0 or replacement_sla_status == 'overdue'"
+                decoration-warning="need_hiring_status == 'need_hiring' or replacement_sla_status == 'warning'">
+                <field name="project_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="designation_id" optional="show"/>
+                <field name="job_id" optional="show"/>
+                <field name="employment_type" optional="show"/>
+                <field name="recruiter_id" optional="show"/>
+                <field name="requested_qty" optional="show"/>
+                <field name="reserved_qty" optional="show"/>
+                <field name="hired_qty" optional="show"/>
+                <field name="searching_qty" optional="show"/>
+                <field name="need_hiring_status" widget="badge" optional="show"
+                    decoration-warning="need_hiring_status == 'need_hiring'"
+                    decoration-success="need_hiring_status == 'fulfilled'"/>
+                <field name="budget_per_head" optional="show"/>
+                <field name="gross_budget_per_head" optional="show"/>
+                <field name="duration_months" optional="show"/>
+                <field name="monthly_budget" optional="show"/>
+                <field name="total_budget" optional="show"/>
+                <field name="reserved_budget" optional="show"/>
+                <field name="consumed_budget" optional="show"/>
+                <field name="available_budget" optional="show"/>
+                <field name="recruitment_start_date" optional="show"/>
+                <field name="line_sla_deadline" optional="show"/>
+                <field name="replacement_sla_deadline" optional="show"/>
+                <field name="replacement_sla_status" widget="badge" optional="show"
+                    decoration-muted="replacement_sla_status == 'not_started'"
+                    decoration-info="replacement_sla_status == 'on_track'"
+                    decoration-warning="replacement_sla_status == 'warning'"
+                    decoration-danger="replacement_sla_status == 'overdue'"
+                    decoration-success="replacement_sla_status == 'fulfilled'"/>
+                <field name="fulfillment_state" widget="badge" optional="show"
+                    decoration-muted="fulfillment_state == 'not_started'"
+                    decoration-info="fulfillment_state == 'in_progress'"
+                    decoration-success="fulfillment_state == 'fulfilled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_master_position_line_form_mpp" model="ir.ui.view">
+        <field name="name">project.master.position.line.form.mpp</field>
+        <field name="model">project.master.position.line</field>
+        <field name="arch" type="xml">
+            <form string="MPP Position Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="department_id"/>
+                            <field name="designation_id"/>
+                            <field name="job_id"/>
+                            <field name="employment_type"/>
+                            <field name="recruiter_id"/>
+                            <field name="job_post_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="requested_qty"/>
+                            <field name="reserved_qty" readonly="1"/>
+                            <field name="hired_qty" readonly="1"/>
+                            <field name="searching_qty" readonly="1"/>
+                            <field name="need_hiring_status" widget="badge" readonly="1"
+                                decoration-warning="need_hiring_status == 'need_hiring'"
+                                decoration-success="need_hiring_status == 'fulfilled'"/>
+                            <field name="fulfillment_state" widget="badge" readonly="1"
+                                decoration-muted="fulfillment_state == 'not_started'"
+                                decoration-info="fulfillment_state == 'in_progress'"
+                                decoration-success="fulfillment_state == 'fulfilled'"/>
+                        </group>
+                    </group>
+                    <group string="Budget Information">
+                        <group>
+                            <field name="budget_per_head"/>
+                            <field name="gross_budget_per_head"/>
+                            <field name="duration_months" readonly="1"/>
+                            <field name="monthly_budget" readonly="1"/>
+                            <field name="total_budget" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="reserved_budget" readonly="1"/>
+                            <field name="consumed_budget" readonly="1"/>
+                            <field name="available_budget" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="SLA Information">
+                        <group>
+                            <field name="line_sla_days"/>
+                            <field name="recruitment_start_date" readonly="1"/>
+                            <field name="line_sla_deadline" readonly="1"/>
+                            <field name="line_filled_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="replacement_start_date" readonly="1"/>
+                            <field name="replacement_sla_days" readonly="1"/>
+                            <field name="replacement_sla_deadline" readonly="1"/>
+                            <field name="replacement_filled_date" readonly="1"/>
+                            <field name="replacement_sla_status" widget="badge" readonly="1"
+                                decoration-muted="replacement_sla_status == 'not_started'"
+                                decoration-info="replacement_sla_status == 'on_track'"
+                                decoration-warning="replacement_sla_status == 'warning'"
+                                decoration-danger="replacement_sla_status == 'overdue'"
+                                decoration-success="replacement_sla_status == 'fulfilled'"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_master_position_line_search_mpp" model="ir.ui.view">
+        <field name="name">project.master.position.line.search.mpp</field>
+        <field name="model">project.master.position.line</field>
+        <field name="arch" type="xml">
+            <search string="MPP Position Lines">
+                <field name="project_id"/>
+                <field name="department_id"/>
+                <field name="designation_id"/>
+                <field name="job_id"/>
+                <field name="recruiter_id"/>
+                <filter string="Need Hiring" name="need_hiring" domain="[('need_hiring_status', '=', 'need_hiring')]"/>
+                <filter string="Fulfilled" name="fulfilled" domain="[('fulfillment_state', '=', 'fulfilled')]"/>
+                <filter string="Replacement Warning" name="replacement_warning" domain="[('replacement_sla_status', 'in', ['warning', 'overdue'])]"/>
+                <filter string="Over Budget" name="over_budget" domain="[('available_budget', '&lt;', 0)]"/>
+                <filter string="Project Code" name="group_project_code" context="{'group_by': 'project_id'}"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project Code" name="group_by_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Department" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Job Position" name="group_by_job" context="{'group_by': 'job_id'}"/>
+                    <filter string="Recruiter" name="group_by_recruiter" context="{'group_by': 'recruiter_id'}"/>
+                    <filter string="Fulfillment Status" name="group_by_fulfillment" context="{'group_by': 'fulfillment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_project_master_position_line_mpp" model="ir.actions.act_window">
+        <field name="name">MPP Position Lines</field>
+        <field name="res_model">project.master.position.line</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="mpp_project_budget.view_project_master_position_line_search_mpp"/>
+        <field name="context">{'search_default_group_project_code': 1}</field>
+    </record>
+</odoo>

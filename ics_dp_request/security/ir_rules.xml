@@ -1,0 +1,23 @@
+<odoo>
+    <!-- Own: only records you created -->
+    <record id="rule_sales_dp_own" model="ir.rule">
+        <field name="name">Sales DP: Own Only</field>
+        <field name="model_id" ref="model_so_downpayment"/>
+        <field name="domain_force">[('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('ics_dp_request.group_sales_dp_own'))]"/>
+    </record>
+
+    <!-- Approver: only records where you're the approver -->
+    <!-- <record id="rule_sales_dp_approver" model="ir.rule">
+        <field name="name">Sales DP: Approver</field>
+        <field name="model_id" ref="model_so_downpayment"/>
+        <field name="domain_force">[('approver_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('ics_dp_request.group_sales_dp_approver'))]"/>
+    </record> -->
+    <record id="sale_dp_see_all" model="ir.rule">
+        <field name="name">All Request DP</field>
+        <field ref="model_so_downpayment" name="model_id"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('ics_dp_request.group_sales_dp_all'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_huawei_po_sync" model="ir.cron">
+            <field name="name">Huawei PO Sync</field>
+            <field name="model_id" ref="model_huawei_purchase_order"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_huawei_po()</field>
+            <field name="active">True</field>
+            <field name="interval_type">minutes</field>
+            <field name="interval_number">60</field>
+        </record>
+    </data>
+</odoo>

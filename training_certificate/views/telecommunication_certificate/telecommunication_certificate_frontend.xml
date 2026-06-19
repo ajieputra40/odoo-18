@@ -1,0 +1,44 @@
+<odoo>
+    <template id="template_certificate_validation">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <h1>Validasi Sertifikat</h1>
+
+                <p><strong>Nama:</strong> <t t-esc="certificate.participant_name"/></p>
+                <t t-if="certificate.certificate_type in ('first_aid','basic_electrical')">
+                    <p><strong>Perusahaan:</strong> <t t-esc="certificate.company_name"/></p>
+                </t>
+                <t t-else="else">
+                    <p><strong>Perusahaan Training:</strong> <t t-esc="certificate.training_company"/></p>
+                </t>
+                <p><strong>No Sertifikat:</strong> <t t-esc="certificate.certificate_number"/></p>
+
+                <!-- ✅ Certificate Type Section -->
+                <p><strong>Jenis Sertifikat:</strong>
+                    <t t-if="certificate.certificate_type == 'telecommunication'">Telecommunication</t>
+                    <t t-if="certificate.certificate_type == 'first_aid'">First Aid</t>
+                    <t t-if="certificate.certificate_type == 'basic_electrical'">Basic Electrical</t>
+                </p>
+
+                <t t-if="certificate.certificate_type == 'telecommunication'">
+                    <p><strong>Periode:</strong> 
+                        <t t-esc="certificate.training_date_start.strftime('%d %B %Y')"/> - 
+                        <t t-esc="certificate.training_date_end.strftime('%d %B %Y')"/>
+                    </p>
+                    <p><strong>Nilai:</strong> <t t-esc="certificate.training_score"/></p>
+                    <p><strong>Hasil:</strong> <t t-esc="certificate.training_result"/></p>
+                </t>
+                
+
+                <p style="color:green;">✅ Sertifikat ini valid.</p>
+
+                <p>
+                    <a t-att-href="'/certificate/download/%s' % certificate.id"
+                        class="btn btn-primary" target="_blank">
+                        <i class="fa fa-download"></i> Download Sertifikat PDF
+                    </a>
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>

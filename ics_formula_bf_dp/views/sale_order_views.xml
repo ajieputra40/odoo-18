@@ -1,0 +1,12 @@
+<odoo>
+  <record id="view_order_form_inherit_formula_bf_dp" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.formula.bf.dp</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="ics_dp_request.view_order_form_inherit"/>
+    <field name="arch" type="xml">
+        <xpath expr="//button[@name='action_create_down_payment']" position="attributes">
+            <attribute name="invisible">state in ('sale', 'cancel')</attribute>
+        </xpath>
+    </field>
+  </record>
+</odoo>

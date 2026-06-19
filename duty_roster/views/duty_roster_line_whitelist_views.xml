@@ -1,0 +1,86 @@
+<odoo>
+  <record id="view_roster_line_whitelist_tree" model="ir.ui.view">
+    <field name="name">duty.roster.line.whitelist.tree</field>
+    <field name="model">duty.roster.line.whitelist</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="employee_id"/>
+        <field name="project_code"/>
+        <field name="contract_end_date"/>
+        <field name="roster_id"/>
+        <field name="status"/>
+
+        <field name="x_nik_karyawan"/>
+        <field name="x_project_name"/>
+        <field name="x_region_id"/>
+        <!-- <field name="x_region_code"/> -->
+        <field name="x_cluster_code"/>
+        <field name="x_sub_cluster"/>
+        <field name="x_primary_phone"/>
+        <field name="x_secondary_phone"/>
+        <field name="x_ktp_number"/>
+        <field name="x_sim_type"/>
+        <field name="x_sim_number"/>
+        <field name="x_sim_expired_date"/>
+        <field name="x_sim_type_2"/>
+        <field name="x_sim_number_2"/>
+        <field name="x_sim_expired_date_2"/>
+        <field name="x_account_mateline"/>
+        <field name="x_date_joined"/>
+        <field name="x_employee_status"/>
+        <!-- <field name="x_employee_status_actual"/> -->
+        <field name="x_pass_id_number"/>
+        <field name="x_training_k3"/>
+        <field name="x_total_site"/>
+        <field name="x_sm_name"/>
+        <field name="x_koordinator_name"/>
+        <field name="x_designation"/>
+        <field name="x_personal_email"/>
+        <field name="x_direct_manager_id"/>
+        <field name="x_direct_manager_name"/>
+        <field name="x_exit_date"/>
+        <field name="x_service_manager_id"/>
+        <!-- <field name="x_contract_end_date"/> -->
+        <!-- <field name="x_complete_profile"/> -->
+        <field name="x_position_job"/>
+        <!-- <field name="x_position"/> -->
+        <!-- <field name="x_sub_position"/> -->
+        <field name="x_employee_level"/>
+        <!-- <field name="duty_roster_blacklist"/> -->
+        <!-- <field name="x_changed_after_sync"/> -->
+        <!-- <field name="x_changed_fields"/> -->
+        <field name="state"/>
+        
+      </list>
+    </field>
+  </record>
+
+  <record id="view_roster_line_whitelist_search" model="ir.ui.view">
+    <field name="name">duty.roster.line.whitelist.search</field>
+    <field name="model">duty.roster.line.whitelist</field>
+    <field name="arch" type="xml">
+        <search>
+        <field name="submit_month" string="Submit Month"/>
+        <filter name="current_month"
+            string="This Month"
+            domain="[('submit_month', '=', '%s')]" 
+            context="{'group_by':'submit_month'}"
+            help="Show only records for the current month"/>
+        </search>
+    </field>
+  </record>
+
+  <record id="action_duty_roster_whitelist" model="ir.actions.act_window">
+    <field name="name">Duty Roster Employees</field>
+    <field name="res_model">duty.roster.line.whitelist</field>
+    <field name="view_mode">list</field>
+    <field name="search_view_id" ref="view_roster_line_whitelist_search"/>
+    <field name="context">{'search_default_current_month': 1}</field>
+  </record>
+
+  <menuitem id="menu_duty_roster_whitelist"
+            name="Duty Roster Employees"
+            parent="menu_duty_roster_root"
+            action="action_duty_roster_whitelist"
+            groups="duty_roster.duty_roster_psm_role,duty_roster.duty_roster_manager_role,duty_roster.duty_roster_sm_role"/>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates>
+    <t t-name="ImportLotListView.import_button" owl="1">
+        <button type="button" class="btn btn-secondary" t-on-click="onClickImport">
+            Import Operations
+        </button>
+    </t>
+
+
+    <t t-name="ImportLotListView.buttons" t-extend="web.ListView.buttons" t-inherit-mode="primary" owl="1">
+        <!-- Force Overide only this view -->
+        <div class="o_list_buttons d-flex" role="toolbar" aria-label="Main actions">
+            <t t-if="props.showButtons">
+                <t t-if="model.root.editedRecord">
+                    <button type="button" class="btn btn-primary o_list_button_save" data-hotkey="s" t-on-click.stop="onClickSave">
+                        Save
+                    </button>
+                    <button type="button" class="btn btn-secondary o_list_button_discard" data-hotkey="j" t-on-click="onClickDiscard" t-on-mousedown="onMouseDownDiscard">
+                        Discard
+                    </button>
+                </t>
+                <t t-elif="activeActions.create">
+                    <button type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
+                        New
+                    </button>
+                </t>
+                <t t-call="ImportLotListView.import_button"/>
+                <t t-if="nbTotal and !nbSelected and activeActions.exportXlsx and isExportEnable and !env.isSmall">
+                    <button type="button" class="btn btn-secondary fa fa-download o_list_export_xlsx" data-tooltip="Export All" aria-label="Export All" t-on-click="onDirectExportData"/>
+                </t>
+            </t>
+            <t t-if="nbSelected">
+                <t t-foreach="archInfo.headerButtons" t-as="button" t-key="button.id">
+                    <ListViewHeaderButton
+                        list="model.root"
+                        clickParams="button.clickParams"
+                        defaultRank="button.defaultRank"
+                        domain="props.domain"
+                        icon="button.icon"
+                        string="button.string"
+                        title="button.title"
+                    />
+                </t>
+                <t t-if="!env.isSmall">
+                    <t t-call="web.ListView.Selection"/>
+                </t>
+            </t>
+        </div>
+   </t>
+
+</templates>

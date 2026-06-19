@@ -1,0 +1,34 @@
+<odoo>
+    <record id="rule_hr_wf_drug_test_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned drug test requests</field>
+      <field name="model_id" ref="model_hr_workflow_drug_test"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          ['|',
+              ('employee_id.user_id', '=', user.id),
+              ('l1_user_id', '=', user.id)
+          ]
+      </field>
+    </record>
+
+  <record id="rule_hr_wf_drug_test_srm" model="ir.rule">
+      <field name="name">SRM can see all data on drug test</field>
+      <field name="model_id" ref="model_hr_workflow_drug_test"/>
+      <field name="groups" eval="[(4, ref('hr_wf_drug_test.group_srm'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_drug_test_ir" model="ir.rule">
+      <field name="name">IR can see all data on drug test</field>
+      <field name="model_id" ref="model_hr_workflow_drug_test"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_drug_test_admin_project" model="ir.rule">
+      <field name="name">Admin Project can see all data on drug test</field>
+      <field name="model_id" ref="model_hr_workflow_drug_test"/>
+      <field name="groups" eval="[(4, ref('hr_wf_super_admin.group_admin_project'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+</odoo>

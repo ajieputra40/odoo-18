@@ -1,0 +1,67 @@
+<odoo>
+    <record id="rule_hr_wf_exit_clearance_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned exit clearence requests</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          [('employee_id.user_id', '=', user.id)]
+      </field>
+  </record>
+
+  <record id="rule_hr_wf_exit_clearance_logistics" model="ir.rule">
+      <field name="name">Logistics can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_mpd.group_logistics'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_exit_clearance_scm" model="ir.rule">
+      <field name="name">SCM can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_exit_clearance.group_scm'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_exit_clearance_asset" model="ir.rule">
+      <field name="name">Asset can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_exit_clearance.group_asset'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_exit_clearance_it" model="ir.rule">
+      <field name="name">IT can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_mpd.group_it'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_exit_clearance_ga" model="ir.rule">
+      <field name="name">GA can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_reimbursement.group_ga'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_exit_clearance_opex" model="ir.rule">
+      <field name="name">Admin Operation/Opex can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_exit_clearance.group_opex'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_exit_clearance_payroll" model="ir.rule">
+      <field name="name">Payroll can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_exit_clearance.group_payroll'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_exit_clearance_ir" model="ir.rule">
+      <field name="name">IR can see all data on exit clearance</field>
+      <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+</odoo>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_dms_dealer_company_form" model="ir.ui.view">
+    <field name="name">dms.dealer.company.form</field>
+    <field name="model">dms.dealer.company</field>
+    <field name="arch" type="xml">
+      <form string="Dealer Company">
+        <header>
+          <button name="action_connect_to_dms" type="object" string="Connect to DMS"
+                  class="btn-primary" invisible="status != 'new'"/>
+          <field name="status" widget="statusbar" statusbar_visible="new,sync"/>
+        </header>
+        <sheet>
+          <group>
+            <group string="DEALER INFORMATION" colspan="1">
+              <field name="ics_dealer_id" string="Dealer ID"/>
+              <field name="name" string="Dealer Name"/>
+              <field name="ics_company_type" string="Company Type"/>
+              <field name="street" placeholder="Street..."/>
+              <field name="street2" placeholder="Street 2..."/>
+              <field name="city"/>
+              <field name="state_id"/>
+              <field name="zip"/>
+              <field name="country_id"/>
+              <field name="ics_tax_id" string="Tax ID"/>
+              <field name="ics_seller_tku_id" string="ID TKU Penjual"/>
+              <field name="ics_company_reg" string="Company ID"/>
+              <field name="currency_id" string="Currency"/>   
+              <field name="phone"/>
+              <field name="mobile"/>
+              <field name="email"/>
+              <field name="website" placeholder="e.g. https://www.odoo.com"/>
+              <field name="parent_id" string="Parent Company"/>
+              <field name="color" widget="color"/>
+            </group>
+
+            <group string="DEALER REGISTRATION" colspan="1">
+              <field name="active" class="oe_inline"/>
+              <field name="create_date" string="Created On" readonly="1"/>
+              <field name="create_uid" string="Created By" readonly="1"/>
+              <field name="ics_latest_sync" string="Latest Sync" readonly="1"/>
+              <field name="partner_id" string="Partner"/>
+              <field name="company_id" string="Company" readonly="1"/>
+            </group>
+          </group>
+
+          <separator string="INTERCOMPANY"/>
+
+          <group>
+            <group>
+              <field name="ics_flag_chart_of_account" string="Chart of Account"/>
+              <field name="ics_flag_journal" string="Journal"/>
+              <field name="ics_flag_taxes" string="Taxes"/>
+              <field name="ics_flag_uom" string="UoM Categories &amp; UoM"/>
+              <field name="ics_flag_product_categories_products" string="Product Categories &amp; Product"/>
+              <field name="ics_flag_product_variants_attributes" string="Product Variant &amp; Attributes"/>
+              <field name="ics_flag_warranty_mgmt" string="Warranty Management"/>
+            </group>
+            <group>
+              <field name="ics_flag_partner_group_partner" string="Partner Group &amp; Partner"/>
+              <field name="ics_flag_generate_dms_customer" string="Generate DMS Customer"/>
+              <field name="ics_flag_generate_po" string="Generate Purchase Orders"/>
+              <field name="ics_flag_generate_so" string="Generate Sales Orders"/>
+              <field name="ics_flag_general_conf_default" string="General Configuration Default"/>
+              <field name="ics_create_as_user_id" string="Create as"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="General Configuration">
+              <group>
+                <group string="Default Taxes">
+                  <field name="gc_sales_tax_id"/>
+                  <field name="gc_purchase_tax_id"/>
+                </group>
+                <group string="Exchange Difference Entries">
+                  <field name="gc_exch_diff_journal_id"/>
+                  <field name="gc_exch_gain_account_id"/>
+                  <field name="gc_exch_loss_account_id"/>
+                </group>
+              </group>
+              <group>
+                <group string="Bank Transactions &amp; Payments">
+                  <field name="gc_bank_suspense_account_id"/>
+                  <field name="gc_internal_transfer_account_id"/>
+                </group>
+                <group string="Deferred Expense Entries">
+                  <field name="gc_def_exp_journal_id"/>
+                  <field name="gc_def_exp_account_id"/>
+                  <field name="gc_def_exp_generate_entries"/>
+                  <field name="gc_def_exp_based_on"/>
+                </group>
+              </group>
+              <group>
+                <group string="Deferred Revenue Entries">
+                  <field name="gc_def_rev_journal_id"/>
+                  <field name="gc_def_rev_account_id"/>
+                  <field name="gc_def_rev_generate_entries"/>
+                  <field name="gc_def_rev_based_on"/>
+                </group>
+                <group string="Invoice Line Discount">
+                  <field name="gc_inv_disc_customer_account_id"/>
+                  <field name="gc_inv_disc_vendor_account_id"/>
+                </group>
+              </group>
+              <group>
+                <group string="Early Payment Discount">
+                  <field name="gc_early_discount_gain_account_id"/>
+                  <field name="gc_early_discount_loss_account_id"/>
+                </group>
+                <group string="Leasing Request">
+                  <field name="gc_leasing_transfer_journal_id"/>
+                  <field name="gc_leasing_invoice_journal_id"/>
+                  <field name="gc_leasing_account_id"/>
+                  <field name="gc_leasing_product_id"/>
+                  <!-- <field name="gc_partner_group_id"/> -->
+                </group>
+              </group>
+              <group>
+                <group string="Down Payment">
+                  <field name="gc_so_dp_account_id"/>
+                  <field name="gc_so_dp_journal_id"/>
+                </group>
+                <group string="Stock Valuation">
+                  <field name="gc_stock_income_account_id"/>
+                  <field name="gc_stock_expense_account_id"/>
+                  <field name="gc_stock_valuation_account_id"/>
+                  <field name="gc_stock_journal_id"/>
+                  <field name="gc_stock_input_account_id"/>
+                  <field name="gc_stock_output_account_id"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_dms_dealer_company_list" model="ir.ui.view">
+    <field name="name">dms.dealer.company.list</field>
+    <field name="model">dms.dealer.company</field>
+    <field name="arch" type="xml">
+      <list string="Dealer Companies">
+        <field name="ics_dealer_id"/>
+        <field name="name"/>
+        <field name="partner_id"/>
+        <field name="ics_latest_sync"/>
+        <field name="status"/>
+      </list>
+    </field>
+  </record>
+</odoo>

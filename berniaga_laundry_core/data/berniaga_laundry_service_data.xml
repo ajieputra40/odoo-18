@@ -1,0 +1,30 @@
+<odoo>
+    <data noupdate="1">
+        <record id="service_cuci_kering_kiloan" model="berniaga.laundry.service">
+            <field name="name">Cuci Kering Kiloan</field>
+            <field name="service_type">kiloan</field>
+            <field name="price">7000</field>
+        </record>
+        <record id="service_cuci_setrika_kiloan" model="berniaga.laundry.service">
+            <field name="name">Cuci Setrika Kiloan</field>
+            <field name="service_type">kiloan</field>
+            <field name="price">10000</field>
+        </record>
+        <record id="service_setrika_kiloan" model="berniaga.laundry.service">
+            <field name="name">Setrika Kiloan</field>
+            <field name="service_type">kiloan</field>
+            <field name="price">5000</field>
+        </record>
+        <record id="service_bed_cover" model="berniaga.laundry.service">
+            <field name="name">Bed Cover</field>
+            <field name="service_type">satuan</field>
+            <field name="price">25000</field>
+        </record>
+        <record id="service_sepatu" model="berniaga.laundry.service">
+            <field name="name">Sepatu</field>
+            <field name="service_type">satuan</field>
+            <field name="price">35000</field>
+        </record>
+    </data>
+</odoo>
+

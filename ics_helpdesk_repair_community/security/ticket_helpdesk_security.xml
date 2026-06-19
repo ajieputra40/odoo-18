@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ticket_helpdesk_multicompany_rule" model="ir.rule">
+            <field name="name">Ticket Helpdesk Multi-Company</field>
+            <field name="model_id" ref="odoo_website_helpdesk.model_ticket_helpdesk"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

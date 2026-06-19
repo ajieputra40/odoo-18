@@ -1,0 +1,76 @@
+<odoo>
+  <record id="view_consumable_request_admin_list" model="ir.ui.view">
+    <field name="name">consumable.request.admin.list</field>
+    <field name="model">consumable.request.admin</field>
+    <field name="arch" type="xml">
+      <list string="Requested (Admin)" editable="bottom" create="false">
+        <field name="name" readonly="1"/>
+        <field name="request_id" string="Open" options="{'no_open': False}"/> 
+        <field name="employee_id" readonly="1"/>
+
+        <field name="project_type" readonly="1"/>
+        <field name="project_area" readonly="1"/>
+        <field name="items_summary" readonly="1"/>
+        <field name="description" readonly="1"/>
+
+        <field name="approval"/>
+        <field name="pr_number_bc"/>
+        <field name="po_number_bc"/>
+        <field name="status_progress"/>
+        <field name="jbp_draft_switch"
+          widget="boolean_toggle"
+          invisible="state != 'submitted'"/>
+        <field name="state" readonly="1"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_consumable_request_admin_form" model="ir.ui.view">
+    <field name="name">consumable.request.admin.form</field>
+    <field name="model">consumable.request.admin</field>
+    <field name="arch" type="xml">
+      <form string="Requested (Admin)" create="false" delete="false">
+        <sheet>
+          <group>
+            <field name="request_id" options="{'no_open': False}"/>
+            <field name="name" readonly="1"/>
+            <field name="employee_id" readonly="1"/>
+          </group>
+          <group string="Project" colspan="2">
+            <field name="project_type" readonly="1"/>
+            <field name="project_area" readonly="1"/>
+          </group>
+          <group string="Items">
+            <field name="items_summary" readonly="1"/>
+            <field name="description" readonly="1"/>
+          </group>
+          <group string="Fulfillment (SCM / BC)">
+            <field name="approval"/>
+            <field name="pr_number_bc"/>
+            <field name="po_number_bc"/>
+            <field name="status_progress"/>
+            <field name="state" readonly="1"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_consumable_request_admin" model="ir.actions.act_window">
+    <field name="name">Requested</field>
+    <field name="res_model">consumable.request.admin</field>
+    <field name="view_mode">list,form</field>
+    <field name="views" eval="[
+      (ref('view_consumable_request_admin_list'), 'list'),
+      (ref('view_consumable_request_admin_form'), 'form')
+    ]"/>
+    <field name="context">{}</field>
+  </record>
+
+  <menuitem id="menu_consumable_request_admin"
+            name="Requested"
+            parent="menu_consumable_request_root"
+            action="action_consumable_request_admin"
+            groups="consumable_request.group_consumable_request_admin"
+            sequence="20"/>
+</odoo>

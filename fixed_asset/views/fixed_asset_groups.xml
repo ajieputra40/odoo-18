@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record model="res.groups" id="group_fixed_asset_user">
+           <field name="name">Fixed Asset User</field>
+           <field name="category_id" ref="base.module_category_inventory"/>
+       </record>
+   </data>
+</odoo>
+

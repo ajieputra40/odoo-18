@@ -1,0 +1,43 @@
+<odoo>
+  <record id="view_duty_roster_monitoring_wizard_form" model="ir.ui.view">
+    <field name="name">duty.roster.monitoring.wizard.form</field>
+    <field name="model">duty.roster.monitoring.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Duty Roster Monitoring">
+        <field name="line_ids">
+          <list>
+            <field name="service_manager_id"/>
+            <field name="january"/>
+            <field name="february"/>
+            <field name="march"/>
+            <field name="april"/>
+            <field name="may"/>
+            <field name="june"/>
+            <field name="july"/>
+            <field name="august"/>
+            <field name="september"/>
+            <field name="october"/>
+            <field name="november"/>
+            <field name="december"/>
+          </list>
+        </field>
+        <footer>
+          <button string="Close" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_duty_roster_monitoring_wizard" model="ir.actions.act_window">
+    <field name="name">Duty Roster Monitoring</field>
+    <field name="res_model">duty.roster.monitoring.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <menuitem id="menu_duty_roster_monitoring"
+            name="Duty Roster Monitoring"
+            parent="menu_duty_roster_root"
+            groups="duty_roster.duty_roster_psm_role,duty_roster.duty_roster_hr_role"
+            action="action_duty_roster_monitoring_wizard"/>
+</odoo>

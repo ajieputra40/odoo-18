@@ -1,0 +1,95 @@
+<odoo>
+  <!-- LIST -->
+  <record id="view_hr_wf_addendum_list" model="ir.ui.view">
+    <field name="name">hr.workflow.addendum.list</field>
+    <field name="model">hr.workflow.addendum</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="route_type"/>
+        <field name="effective_date"/>
+        <field name="state"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_hr_wf_addendum_form" model="ir.ui.view">
+    <field name="name">hr.workflow.addendum.form</field>
+    <field name="model">hr.workflow.addendum</field>
+    <field name="arch" type="xml">
+      <form string="Addendum">
+        <header>
+          <button name="action_submit_l1" type="object" string="Submit to L1"
+                  class="oe_highlight" invisible="state != 'draft'"/>
+          <button name="action_l1_approve" type="object" string="L1 Approve"
+                  invisible="state != 'l1'"/>
+          <button name="action_l2_approve" type="object" string="L2 Approve"
+                  invisible="state != 'l2'"/>
+          <button name="action_mid_approve" type="object"
+                  string="Approve (IR/Payroll)"
+                  invisible="state != 'ir_or_payroll'"/>
+          <button name="action_hr_approve" type="object"
+                  string="Approve (HR Mgr/HOD)"
+                  invisible="state != 'hr_mgr_or_hod'"/>
+          <button name="action_ir_finalize" type="object" string="IR Finalize"
+                  class="oe_highlight" invisible="state != 'ir_final'"/>
+          <button name="action_print_letter" type="object" string="Print Letter"
+                  invisible="state != 'done'"/>
+          <button name="action_cancel" type="object" string="Cancel"
+                  invisible="state not in ('draft','l1','l2','ir_or_payroll','hr_mgr_or_hod','ir_final')"/>
+          <field name="state" widget="statusbar"
+                 statusbar_visible="draft,l1,l2,ir_or_payroll,hr_mgr_or_hod,ir_final,done"/>
+        </header>
+
+        <sheet>
+          <group>
+            <field name="name" readonly="1"/>
+            <field name="employee_id" required="1"/>
+            <field name="route_type"/>
+            <field name="effective_date" required="1"/>
+            <field name="project_code"/>
+          </group>
+
+          <group string="Approvers (computed)">
+            <field name="l1_user_id" readonly="1"/>
+            <field name="l2_user_id" readonly="1"/>
+            <field name="payroll_group_id"/>
+            <field name="hr_manager_group_id"/>
+            <field name="hr_hod_group_id"/>
+            <field name="ir_group_id"/>
+          </group>
+
+          <group string="Details">
+            <field name="change_summary"/>
+            <field name="salary_change"/>
+          </group>
+
+          <group string="Notes">
+            <field name="l1_note" readonly="state != 'l1'"/>
+            <field name="l2_note" readonly="state != 'l2'"/>
+            <!-- IR/Payroll note depends on branch, but we just open on the combined step -->
+            <field name="mid_note" readonly="state != 'ir_or_payroll'"/>
+            <field name="hr_note" readonly="state != 'hr_mgr_or_hod'"/>
+            <field name="ir_final_note" readonly="state != 'ir_final'"/>
+          </group>
+
+          <group string="Output">
+            <field name="letter_generated" readonly="1"/>
+            <field name="letter_date" readonly="1"/>
+          </group>
+
+          <notebook>
+            <page string="Chatter / Activities">
+              <field name="activity_ids"/>
+              <field name="message_follower_ids"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

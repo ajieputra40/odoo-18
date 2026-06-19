@@ -1,0 +1,16 @@
+<odoo>
+    <data noupdate="1">
+        <!-- User group for Huawei Integration -->
+        <record id="group_huawei_user" model="res.groups">
+            <field name="name">Huawei Integration User</field>
+            <field name="category_id" ref="base.module_category_inventory"/>
+        </record>
+
+        <!-- Manager group -->
+        <record id="group_huawei_manager" model="res.groups">
+            <field name="name">Huawei Integration Manager</field>
+            <field name="implied_ids" eval="[(4, ref('group_huawei_user'))]"/>
+            <field name="category_id" ref="base.module_category_inventory"/>
+        </record>
+    </data>
+</odoo>

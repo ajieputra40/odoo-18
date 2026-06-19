@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_berniaga_tenant_package_list" model="ir.ui.view">
+        <field name="name">berniaga.tenant.package.list</field>
+        <field name="model">berniaga.tenant.package</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="price_monthly"/>
+                <field name="user_limit"/>
+                <field name="outlet_limit"/>
+                <field name="include_delivery"/>
+                <field name="include_customer_portal"/>
+                <field name="include_whatsapp_notification"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_berniaga_tenant_package_form" model="ir.ui.view">
+        <field name="name">berniaga.tenant.package.form</field>
+        <field name="model">berniaga.tenant.package</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="price_monthly"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="user_limit"/>
+                        <field name="outlet_limit"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Features">
+                        <field name="include_delivery"/>
+                        <field name="include_customer_portal"/>
+                        <field name="include_whatsapp_notification"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_berniaga_tenant_package" model="ir.actions.act_window">
+        <field name="name">Packages</field>
+        <field name="res_model">berniaga.tenant.package</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="menu_berniaga_laundry_operations" name="Operations" parent="berniaga_base.menu_berniaga_root" sequence="20"/>
+    <menuitem id="menu_berniaga_laundry_configuration" name="Configuration" parent="berniaga_base.menu_berniaga_root" sequence="30"/>
+    <menuitem id="menu_berniaga_laundry_orders" name="Laundry Orders" parent="menu_berniaga_laundry_operations" action="action_berniaga_laundry_order" sequence="10"/>
+    <menuitem id="menu_berniaga_laundry_services" name="Laundry Services" parent="menu_berniaga_laundry_configuration" action="action_berniaga_laundry_service" sequence="10"/>
+</odoo>
+

@@ -1,0 +1,37 @@
+<odoo>
+
+    <data noupdate="0">
+        <record id="request_approval_account_payment_email_template" model="mail.template">
+            <field name="name">Request Approval : Send by email</field>
+            <field name="model_id" ref="model_account_payment"/>
+            <field name="subject">Approval request on Account Payment (Ref {{ object.payment_reference or 'n/a' }} | {{ object.partner_id.name or 'n/a' }} )</field>
+            <field name="email_from">{{ (object.create_uid.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ False }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Hello,
+                        <br/>
+                        <br/>
+ 
+                        You have requested to giving an approval on Account Payment <a t-att-href="object.sudo().generate_payment_link()" target="_blank">
+                        <t t-esc="object.payment_reference or ''" contenteditable="false" data-oe-t-inline="true"></t>
+                    </a>
+                    <a t-att-href="object.sudo().generate_payment_link()" target="_blank">
+                        <t t-esc="object.partner_id.name or ''" contenteditable="false" data-oe-t-inline="true"></t>
+                    </a>.
+                    <br/>
+                        Please give your response as fast as possible.
+                    <br/>
+                        Thank you.
+                    <br/>
+                    <br/>
+                        ,                    <t t-out="object.create_uid.name or ''"></t>
+                    <br/>
+                </p>
+            </div>
+        </field>
+    </record>
+</data>
+
+</odoo>

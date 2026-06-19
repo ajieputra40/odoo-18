@@ -1,0 +1,21 @@
+<odoo>
+    <record id="module_category_aventis_e_opex" model="ir.module.category">
+        <field name="name">Aventis E-OPEX</field>
+        <field name="sequence">46</field>
+    </record>
+
+    <record id="group_aventis_e_opex_admin" model="res.groups">
+        <field name="name">Aventis E-OPEX Admin / L1</field>
+        <field name="category_id" ref="aventis_e_opex.module_category_aventis_e_opex"/>
+    </record>
+
+    <record id="group_aventis_e_opex_l2" model="res.groups">
+        <field name="name">Aventis E-OPEX L2 Approver</field>
+        <field name="category_id" ref="aventis_e_opex.module_category_aventis_e_opex"/>
+    </record>
+
+    <record id="group_aventis_e_opex_field_team" model="res.groups">
+        <field name="name">Aventis E-OPEX Field Team</field>
+        <field name="category_id" ref="aventis_e_opex.module_category_aventis_e_opex"/>
+    </record>
+</odoo>

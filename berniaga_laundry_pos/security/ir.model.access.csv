@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_order_admin,berniaga.pos.order admin,point_of_sale.model_pos_order,berniaga_base.group_berniaga_admin,1,1,1,1
+access_pos_order_manager,berniaga.pos.order manager,point_of_sale.model_pos_order,berniaga_base.group_laundry_manager,1,1,1,1
+access_pos_order_staff,berniaga.pos.order staff,point_of_sale.model_pos_order,berniaga_base.group_laundry_staff,1,1,1,0
+access_pos_payment_note_admin,berniaga.pos.payment.note admin,model_berniaga_pos_payment_note,berniaga_base.group_berniaga_admin,1,1,1,1
+access_pos_payment_note_manager,berniaga.pos.payment.note manager,model_berniaga_pos_payment_note,berniaga_base.group_laundry_manager,1,1,1,1
+

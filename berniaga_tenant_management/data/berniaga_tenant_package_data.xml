@@ -1,0 +1,24 @@
+<odoo>
+    <data noupdate="1">
+        <record id="package_basic" model="berniaga.tenant.package">
+            <field name="name">Basic</field>
+            <field name="code">BASIC</field>
+            <field name="price_monthly">79000</field>
+            <field name="user_limit">2</field>
+            <field name="outlet_limit">1</field>
+            <field name="include_delivery">0</field>
+            <field name="include_customer_portal">0</field>
+            <field name="include_whatsapp_notification">0</field>
+        </record>
+        <record id="package_pro" model="berniaga.tenant.package">
+            <field name="name">Pro</field>
+            <field name="code">PRO</field>
+            <field name="price_monthly">149000</field>
+            <field name="user_limit">5</field>
+            <field name="outlet_limit">1</field>
+            <field name="include_delivery">1</field>
+            <field name="include_customer_portal">1</field>
+            <field name="include_whatsapp_notification">1</field>
+        </record>
+    </data>
+</odoo>

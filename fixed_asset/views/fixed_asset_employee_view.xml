@@ -1,0 +1,23 @@
+<odoo>
+   <record id="view_employee_form_inherit_assets" model="ir.ui.view">
+        <field name="name">hr.employee.form.fixed.asset.tab</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Fixed Assets">
+                    <field name="asset_line_ids">
+                        <list string="Assets">
+                            <field name="serial_number"/>
+                            <field name="brand"/>
+                            <field name="type"/>
+                            <field name="category"/>
+                            <field name="model"/>
+                            <field name="fa_location"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

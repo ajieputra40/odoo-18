@@ -1,0 +1,56 @@
+<odoo>
+    <template id="external_layout_simple_custom_report">
+        <div class="header" style="font-size: 12px; font-family: sans-serif;">
+            <div class="row">
+                <div class="col-6">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" class="o_company_logo mb-2" alt="Logo"/>
+                </div>
+                <div class="col-6 text-end">
+                    <span t-field="company.name" class="fw-bold"/>
+                    <br/>
+                    <span t-field="company.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;,], &quot;no_marker&quot;: True}"/>
+                    <span t-field="company.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;vat&quot;], &quot;no_marker&quot;: True}"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <hr/>
+                </div>
+            </div>
+        </div>
+
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer o_standard_footer">
+            <div class="text-center">
+                <div class="border-top">
+                    <ul class="list-inline">
+                        <div>
+                            <li t-if="company.mobile" class="list-inline-item">
+                                <span t-field="company.mobile"/>
+                            </li>
+                            <li class="list-inline-item">
+                                <span t-field="company.email"/>
+                            </li>
+                            <li t-if="company.vat" class="list-inline-item">
+                                <span>NPWP</span>
+                                <span/>
+                                <span t-field="company.vat"/>
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+                <t t-if="show_page_number">
+                    <div class="text-center" style="font-size: 10px;">
+                        <span>Page </span>
+                        <span class="page"/>
+                        <span> / </span>
+                        <span class="topage"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </template>
+</odoo>

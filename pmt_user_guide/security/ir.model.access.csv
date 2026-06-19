@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pmt_user_guide_app_user,pmt.user.guide.app user,model_pmt_user_guide_app,base.group_user,1,1,1,1
+access_pmt_user_guide_flow_user,pmt.user.guide.flow user,model_pmt_user_guide_flow,base.group_user,1,1,1,1

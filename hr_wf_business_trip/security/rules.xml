@@ -1,0 +1,34 @@
+<odoo>
+    <record id="rule_hr_wf_business_trip_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned business trip requests</field>
+      <field name="model_id" ref="model_hr_workflow_business_trip"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          ['|',
+              ('employee_id.user_id', '=', user.id),
+              ('l1_user_id', '=', user.id)
+          ]
+      </field>
+    </record>
+
+  <record id="rule_hr_wf_business_trip_hod" model="ir.rule">
+      <field name="name">HOD can see all data on business trip</field>
+      <field name="model_id" ref="model_hr_workflow_business_trip"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hod'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_business_trip_ga" model="ir.rule">
+      <field name="name">GA can see all data on business trip</field>
+      <field name="model_id" ref="model_hr_workflow_business_trip"/>
+      <field name="groups" eval="[(4, ref('hr_wf_reimbursement.group_ga'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_finance_it" model="ir.rule">
+      <field name="name">Finance can see all data on business trip</field>
+      <field name="model_id" ref="model_hr_workflow_business_trip"/>
+      <field name="groups" eval="[(4, ref('hr_wf_reimbursement.group_finance'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+</odoo>

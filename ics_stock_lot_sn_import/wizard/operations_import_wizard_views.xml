@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="form_import_operations_view" model ="ir.ui.view">
+            <field name="name">form.import.operations.view</field>
+           <field name="model">operations.import.wizard</field>
+           <field name="arch" type="xml">
+               <form string="Import Operations">
+                   <group>
+                        <group>
+                            <field name="filename" invisible="1"/>
+                            <field  name="upload_file" filename="filename" required="1"/>
+                        </group>
+                   </group>
+                   <p><b>NOTE : </b> Only .csv, .xls format files are supported to import Operations.</p>
+                   <footer>
+                        <button string="Import Operations" name="import_file" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="btn-default" special="cancel" />
+                   </footer>
+               </form>
+           </field>
+        </record>
+
+        <record id="form_import_serial_number_view" model ="ir.ui.view">
+            <field name="name">form.import.serial.numbers.view</field>
+            <field name="model">operations.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Serial Numbers">
+                    <group>
+                        <group>
+                            <field name="filename" invisible="1"/>
+                            <field name="upload_file" filename="filename" required="1"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <p><b>NOTE : </b> Only .csv, .xls, .xlsx format files are supported to import Serial Numbers.</p>
+                    <footer>
+                        <button string="Import" name="import_serial_numbers" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="btn-default" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+       <record id="action_import_operations" model="ir.actions.act_window">
+           <field name="name">Import Operations</field>
+           <field name="res_model">operations.import.wizard</field>
+           <field name="view_id" ref="form_import_operations_view"/>
+           <field name="view_mode">form</field>
+           <field name="target">new</field>
+       </record>
+
+       <record id="action_import_serial_numbers" model="ir.actions.act_window">
+           <field name="name">Import Serial Numbers</field>
+           <field name="res_model">operations.import.wizard</field>
+           <field name="view_id" ref="form_import_serial_number_view"/>
+           <field name="view_mode">form</field>
+           <field name="target">new</field>
+       </record>
+    </data>
+</odoo>

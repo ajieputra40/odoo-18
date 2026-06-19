@@ -1,0 +1,6 @@
+<odoo>
+    <record id="group_custom_hr_manager" model="res.groups">
+        <field name="name">HR Manager (Custom)</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_wf_addendum_user,hr.workflow.addendum user,model_hr_workflow_addendum,base.group_user,1,1,1,0
+access_hr_wf_addendum_ir,hr.workflow.addendum IR,model_hr_workflow_addendum,hr_wf_kontrak.group_ir,1,1,1,0
+access_hr_wf_addendum_payroll,hr.workflow.addendum Payroll,model_hr_workflow_addendum,hr_wf_exit_clearance.group_payroll,1,1,1,0
+access_hr_wf_addendum_hrmgr,hr.workflow.addendum HR Manager,model_hr_workflow_addendum,hr.group_hr_manager,1,1,1,0
+access_hr_wf_addendum_hrhod,hr.workflow.addendum HR HOD,model_hr_workflow_addendum,hr_wf_kontrak.group_hod,1,1,1,0

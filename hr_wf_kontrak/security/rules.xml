@@ -1,0 +1,63 @@
+<odoo>
+  <record id="rule_hr_wf_kontrak_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned kontrak requests</field>
+      <field name="model_id" ref="model_hr_workflow_kontrak"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          ['|', '|',
+              ('employee_id.user_id', '=', user.id),
+              ('l1_user_id', '=', user.id),
+              ('l2_user_id', '=', user.id)
+          ]
+      </field>
+  </record>
+
+  <record id="rule_hr_wf_kontrak_ir" model="ir.rule">
+      <field name="name">IR can see all stage on kontrak</field>
+      <field name="model_id" ref="model_hr_workflow_kontrak"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_kontrak_hod" model="ir.rule">
+      <field name="name">HOD can see all stage on kontrak</field>
+      <field name="model_id" ref="model_hr_workflow_kontrak"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hod'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_kontrak_admin_project" model="ir.rule">
+      <field name="name">Admin Project can see all kontrak data</field>
+      <field name="model_id" ref="model_hr_workflow_kontrak"/>
+      <field name="groups" eval="[(4, ref('hr_wf_super_admin.group_admin_project'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_region_jabo_access" model="ir.rule">
+    <field name="name">HR Region JABO - Access Kontrak by Project Name</field>
+    <field name="model_id" ref="model_hr_workflow_kontrak"/>
+    <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hr_region_jabo'))]"/>
+    <field name="domain_force">
+      [('employee_id.x_region_id.name', 'ilike', 'jabo')]
+    </field>
+  </record>
+
+  <record id="rule_hr_region_west_java_access" model="ir.rule">
+    <field name="name">HR Region West Java - Access Kontrak by Project Name</field>
+    <field name="model_id" ref="model_hr_workflow_kontrak"/>
+    <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hr_region_west_java'))]"/>
+    <field name="domain_force">
+      [('employee_id.x_region_id.name', 'ilike', 'west java')]
+    </field>
+  </record>
+
+  <record id="rule_hr_region_sumatra_access" model="ir.rule">
+    <field name="name">HR Region Sumatra - Access Kontrak by Project Name</field>
+    <field name="model_id" ref="model_hr_workflow_kontrak"/>
+    <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_hr_region_sumatra'))]"/>
+    <field name="domain_force">
+      [('employee_id.x_region_id.name', 'ilike', 'sumatra')]
+    </field>
+  </record>
+
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wf_super_admin_kontrak,Workflow Super Admin Access (Kontrak),hr_wf_kontrak.model_hr_workflow_kontrak,hr_wf_super_admin.group_wf_super_admin,1,1,1,1
+access_wf_super_admin_reimb,Workflow Super Admin Access (Reimbursement),hr_wf_reimbursement.model_hr_workflow_reimbursement,hr_wf_super_admin.group_wf_super_admin,1,1,1,1
+access_wf_super_admin_resign,Workflow Super Admin Access (Resign),hr_wf_resign.model_hr_workflow_resign,hr_wf_super_admin.group_wf_super_admin,1,1,1,1
+access_wf_super_admin_exit_clearance,Workflow Super Admin Access (Exit Clearance),hr_wf_exit_clearance.model_hr_workflow_exit_clearance,hr_wf_super_admin.group_wf_super_admin,1,1,1,1
+access_wf_super_admin_drug_test,Workflow Super Admin Access (Drug Test),hr_wf_drug_test.model_hr_workflow_drug_test,hr_wf_super_admin.group_wf_super_admin,1,1,1,1

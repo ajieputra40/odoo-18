@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_sp_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">hr.workflow.sp.cancel.wizard.form</field>
+        <field name="model">hr.workflow.sp.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancel SP Workflow">
+                <group>
+                    <field name="cancel_reason" placeholder="State the reason for cancellation..."/>
+                </group>
+                <footer>
+                    <button string="Confirm Cancel" type="object"
+                            name="action_confirm_cancel"
+                            class="btn btn-danger oe_highlight"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

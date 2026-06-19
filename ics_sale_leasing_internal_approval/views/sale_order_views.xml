@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_order_form_confirm_rules" model="ir.ui.view">
+    <field name="name">sale.order.form.confirm.rules</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="priority" eval="300"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//field[@name='state']" position="attributes">
+        <attribute name="widget">badge</attribute>
+        <attribute name="options">{'badge_warning': [('state','=','internal_approved')]}</attribute>
+      </xpath>
+
+      <xpath expr="//header/button[@name='button_to_approve']" position="attributes">
+        <attribute name="invisible">state not in ('draft', 'sent')</attribute>
+        <attribute name="string">Submit</attribute>
+      </xpath>
+
+      <xpath expr="//header/button[@name='action_create_leasing_request']" position="attributes">
+        <attribute name="invisible">
+            order_type == 'repairs' or not (sales_type == 'credit' and state in ('draft','internal_approved','leasing_to_approve'))
+        </attribute>
+      </xpath>
+
+      <xpath expr="//header/button[@id='action_confirm']" position="attributes">
+        <attribute name="invisible">
+          (order_type not in ('repairs', 'sales_order') and (
+            (sales_type == 'cash' and not (
+              state in ('internal_approved', 'leasing_approved')
+              or (state == 'leasing_to_approve' and (has_lr_any_to_approve or has_lr_all_canceled_or_rejected))
+            ))
+            or (sales_type == 'credit' and not (state == 'leasing_approved'))
+            or (sales_type not in ('cash','credit'))
+          )) or (order_type in ('repairs', 'sales_order') and not state in ('internal_approved', 'leasing_approved'))
+        </attribute>
+      </xpath>
+
+    </field>
+  </record>
+
+  <record id="ics_spk_view_order_form_inherit_extra" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.ics_spk.extra</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="ics_surat_pesanan_kendaraan.ics_spk_view_order_form_inherit"/>
+    <field name="priority">10</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='leasing_account_id']" position="attributes">
+        <attribute name="required">0</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

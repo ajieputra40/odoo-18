@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_project_master_form" model="ir.ui.view">
+        <field name="name">project.master.form</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <form string="Project Master">
+                <sheet>
+                    <group>
+                        <field name="project_code"/>
+                        <field name="project_name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_master_tree" model="ir.ui.view">
+        <field name="name">project.master.list</field>
+        <field name="model">project.master</field>
+        <field name="arch" type="xml">
+            <list string="Project Master">
+                <field name="project_code"/>
+                <field name="project_name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_project_master" model="ir.actions.act_window">
+        <field name="name">Project Master</field>
+        <field name="res_model">project.master</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_project_master" name="Project Master" parent="menu_vehicle_root" action="action_project_master"/>
+    <menuitem id="menu_project_master_root" name="Projects" sequence="5" web_icon="vehicle_master_data,static/description/projects.png"/>
+    <menuitem id="menu_project_master_main" name="Project Master"
+            parent="menu_project_master_root"
+            action="action_project_master" sequence="10"/>
+</odoo>

@@ -1,0 +1,23 @@
+<odoo>
+    <record id="mail_template_kontrak_blast" model="mail.template">
+        <field name="name">Kontrak WF Approver Blast</field>
+        <field name="model_id" ref="hr_wf_kontrak.model_hr_workflow_kontrak"/>
+        <field name="email_from">${(user.email_formatted or '')}</field>
+        <field name="email_to">${object.email_to}</field>
+        <field name="subject">Kontrak Approvals Pending for Your Action</field>
+
+        <field name="body_html"><![CDATA[
+            <p>Dear ${object.approver_name},</p>
+
+            <p>Berikut adalah daftar kontrak yang menunggu persetujuan Anda:</p>
+
+            <ul>
+            % for emp in object.pending_list:
+                <li><b>${emp['employee']}</b> – Status: ${emp['state']}</li>
+            % endfor
+            </ul>
+
+            <p>Terima kasih.</p>
+        ]]></field>
+    </record>
+</odoo>

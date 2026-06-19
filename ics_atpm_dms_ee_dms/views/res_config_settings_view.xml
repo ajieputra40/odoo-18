@@ -1,0 +1,36 @@
+<odoo>
+  <record id="view_res_config_settings_ics_atpm_dms" model="ir.ui.view">
+    <field name="name">res.config.settings.ics.atpm.dms</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base.view_res_config_settings"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@id='settings']" position="inside">
+        <div class="app-settings-block" string="DMS Integration">
+          <h2>DMS Integration</h2>
+          <div class="row mt16 o_settings_container">
+            <div class="col-12 col-lg-6 o_setting_box">
+              <div class="o_setting_left_pane"><span class="o_form_label">Base URL</span></div>
+              <div class="o_setting_right_pane">
+                <field name="ics_dms_base_url" placeholder="https://dms.example.com/jsonrpc"/>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6 o_setting_box">
+              <div class="o_setting_left_pane"><span class="o_form_label">API Key</span></div>
+              <div class="o_setting_right_pane">
+                <field name="ics_dms_api_key" password="True"/>
+              </div>
+            </div>
+            <div class="col-12 col-lg-8 o_setting_box">
+              <div class="o_setting_left_pane"><span class="o_form_label">Webhook Secret</span></div>
+              <div class="o_setting_right_pane d-flex align-items-center">
+                <field name="ics_dms_webhook_secret" password="True" placeholder="Click Generate or paste here"/>
+                <button name="action_generate_webhook_secret" type="object" string="Generate" class="btn btn-secondary ms-2"/>
+              </div>
+              <div class="text-muted mt8">Gunakan secret yang sama di ATPM &amp; DMS.</div>
+            </div>
+          </div>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.view.form.inherit.pack.details</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product_combo_pack.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='pack_properties']//group[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='pack_products_ids']/list/field[@name='price']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

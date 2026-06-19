@@ -1,0 +1,124 @@
+<odoo>
+    <record id="view_berniaga_tenant_search" model="ir.ui.view">
+        <field name="name">berniaga.tenant.search</field>
+        <field name="model">berniaga.tenant</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="owner_name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <filter string="Trial" name="trial" domain="[('subscription_status','=','trial')]"/>
+                <filter string="Active" name="active" domain="[('subscription_status','=','active')]"/>
+                <filter string="Expired" name="expired" domain="[('subscription_status','=','expired')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by':'subscription_status'}"/>
+                    <filter string="Package" name="group_package" context="{'group_by':'package_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_berniaga_tenant_list" model="ir.ui.view">
+        <field name="name">berniaga.tenant.list</field>
+        <field name="model">berniaga.tenant</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="owner_name"/>
+                <field name="phone"/>
+                <field name="city"/>
+                <field name="db_name"/>
+                <field name="db_status"/>
+                <field name="subscription_status"/>
+                <field name="package_id"/>
+                <field name="trial_end_date"/>
+                <field name="subscription_end_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_berniaga_tenant_kanban" model="ir.ui.view">
+        <field name="name">berniaga.tenant.kanban</field>
+        <field name="model">berniaga.tenant</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="owner_name"/>
+                <field name="db_status"/>
+                <field name="subscription_status"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_title">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div><field name="owner_name"/></div>
+                            <div><field name="db_status"/></div>
+                            <div><field name="subscription_status"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_berniaga_tenant_form" model="ir.ui.view">
+        <field name="name">berniaga.tenant.form</field>
+        <field name="model">berniaga.tenant</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve_trial" type="object" string="Approve Trial" class="btn-primary"/>
+                    <button name="action_activate_subscription" type="object" string="Activate Subscription" class="btn-primary"/>
+                    <button name="action_mark_expired" type="object" string="Mark Expired"/>
+                    <button name="action_suspend" type="object" string="Suspend"/>
+                    <button name="action_cancel" type="object" string="Cancel"/>
+                    <field name="db_status" widget="statusbar" statusbar_visible="not_created,creating,ready,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="owner_name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="city"/>
+                            <field name="outlet_count"/>
+                            <field name="package_id"/>
+                        </group>
+                        <group>
+                            <field name="db_name"/>
+                            <field name="subscription_status"/>
+                            <field name="trial_start_date"/>
+                            <field name="trial_end_date"/>
+                            <field name="subscription_start_date"/>
+                            <field name="subscription_end_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="company_name"/>
+                        <field name="request_source"/>
+                        <field name="generated_username" readonly="1"/>
+                        <field name="generated_password" readonly="1"/>
+                        <field name="last_notification_date"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_berniaga_tenant" model="ir.actions.act_window">
+        <field name="name">Tenants</field>
+        <field name="res_model">berniaga.tenant</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_berniaga_tenant_search"/>
+    </record>
+</odoo>
+

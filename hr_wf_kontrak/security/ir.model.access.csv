@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_wf_kontrak_hr_user,hr.workflow.kontrak HR user,model_hr_workflow_kontrak,hr.group_hr_user,1,1,1,0
+access_hr_wf_kontrak_hr_manager,hr.workflow.kontrak HR manager,model_hr_workflow_kontrak,hr.group_hr_manager,1,1,1,0
+access_hr_wf_kontrak_admin,hr.workflow.kontrak admin,model_hr_workflow_kontrak,base.group_system,1,1,1,0
+access_hr_wf_kontrak_admin_project,hr.workflow.kontrak admin project,model_hr_workflow_kontrak,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_hr_workflow_kontrak_cancel_wizard,access_hr_workflow_kontrak_cancel_wizard,model_hr_workflow_kontrak_cancel_wizard,base.group_user,1,1,1,1

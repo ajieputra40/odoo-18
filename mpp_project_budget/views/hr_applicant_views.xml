@@ -1,0 +1,31 @@
+<odoo>
+    <record id="hr_applicant_view_form_mpp" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.mpp</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='recruitment_contract']" position="inside">
+                <field name="mpp_show_salary_cost" invisible="1"/>
+                <field name="mpp_project_id" readonly="1"/>
+                <field name="mpp_position_line_id" readonly="1"/>
+                <field name="mpp_gross_budget_per_head" readonly="1" invisible="not mpp_position_line_id"/>
+                <field name="mpp_salary_cost" invisible="not mpp_show_salary_cost"/>
+                <field name="mpp_reserved_amount" invisible="not mpp_position_line_id"/>
+                <field name="mpp_budget_state" readonly="1" invisible="not mpp_position_line_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_job_mpp" model="ir.ui.view">
+        <field name="name">hr.applicant.view.list.mpp</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='salary_proposed']" position="after">
+                <field name="mpp_gross_budget_per_head" optional="hide"/>
+                <field name="mpp_salary_cost" optional="hide"/>
+                <field name="mpp_budget_state" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

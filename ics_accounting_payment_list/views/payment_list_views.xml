@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- define the list (formerly “tree”) view for payment.list -->
+  <record id="view_payment_list_tree" model="ir.ui.view">
+    <field name="name">payment.list.list</field>
+    <field name="model">payment.list</field>
+    <!-- set the view type to “list” -->
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <!-- <list string="Payment List" editable="false"> -->
+      <list string="Payment List">
+        <field name="payment_id"/>
+        <field name="account_id"/>
+        <field name="name"/>
+        <!-- explicitly tell it which currency to use -->
+        <field name="currency_id" invisible="1"/>
+        <field name="amount_currency" widget="monetary"/>
+        <field name="debit"           widget="monetary"/>
+        <field name="credit"          widget="monetary"/>
+        <field name="full_reconcile_name" widget="matching_link_widget"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- inherit account.move form and plug in your one2many -->
+  <record id="view_account_move_form_inherit_payment_list" model="ir.ui.view">
+    <field name="name">account.move.form.payment.list</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Payment List" name="payment_list_page">
+          <field  name="payment_list_ids"
+                  context="{'tree_view_ref': 'ics_accounting_payment_list.view_payment_list_tree'}"
+                  options="{'no_create': True, 'no_edit': True, 'no_delete': True}"
+                  readonly="1"
+                  nolabel="1"/>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

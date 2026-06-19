@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <menuitem id="menu_ics_dms_dealer_root"
+            name="Dealer Companies"
+            parent="ics_atpm_dms_ee.menu_ics_dms_root"
+            action="action_dms_dealer_company"
+            sequence="1" groups="base.group_system"/>
+</odoo>

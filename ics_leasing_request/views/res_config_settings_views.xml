@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="inside">
+                <setting id="default_leasing_request" string="Leasing Request" company_dependent="1" help="Select a Account, Journal and Product for Leasing Request">
+                    <div class="content-group">
+                        <div class="row">
+                            <label for="transfer_journal_id" class="col-lg-4 o_light_label"/>
+                            <field name="transfer_journal_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="invoice_journal_id" class="col-lg-4 o_light_label"/>
+                            <field name="invoice_journal_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="account_leasing_id" class="col-lg-4 o_light_label"/>
+                            <field name="account_leasing_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="leasing_product_id" class="col-lg-4 o_light_label"/>
+                            <field name="leasing_product_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="partner_group_id" class="col-lg-4 o_light_label"/>
+                            <field name="partner_group_id" class="w-50"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

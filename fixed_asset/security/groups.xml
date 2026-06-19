@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="res.groups" id="fixed_asset_admin">
+            <field name="name">Fixed Asset Admin</field>
+        </record>
+
+        <record model="res.groups" id="transition_out_user">
+            <field name="name">Transition Out User</field>
+        </record>
+    </data>
+</odoo>

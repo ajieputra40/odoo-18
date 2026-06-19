@@ -1,0 +1,19 @@
+<odoo>
+  <template id="sp_letter_template">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <div class="page">
+          <h2 style="text-align:center;">SURAT PERINGATAN</h2>
+          <p><strong>Nomor:</strong> <t t-esc="o.name"/></p>
+          <p><strong>Kepada:</strong> <t t-esc="o.employee_id.name"/></p>
+          <p><strong>Tanggal Kejadian:</strong> <t t-esc="o.incident_date"/></p>
+          <p><strong>Tingkat SP:</strong> <t t-esc="o.sp_level and o.sp_level.upper() or ''"/></p>
+          <p><strong>Uraian:</strong></p>
+          <p t-esc="o.reason"/>
+          <br/><p>Harap menjadi perhatian dan perbaikan ke depannya.</p>
+          <br/><br/><p>Hormat kami,</p><p><em>IR Department</em></p>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

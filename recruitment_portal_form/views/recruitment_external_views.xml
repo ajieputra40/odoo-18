@@ -1,0 +1,358 @@
+<odoo>
+  <record id="view_form_hr_recruitment_external" model="ir.ui.view">
+    <field name="name">hr.recruitment.external.form</field>
+    <field name="model">hr.recruitment.external</field>
+    <field name="arch" type="xml">
+      <form string="Recruitment Form">
+        <sheet>
+          <group string="Basic Info">
+            <field name="name" placeholder="Masukkan nama lengkap sesuai KTP"/>
+            <field name="email" placeholder="contoh@email.com"/>
+            <field name="phone" placeholder="0812xxxxxxx"/>
+            <field name="stage"/>
+          </group>
+
+          <group string="User Submitted Info">
+            <field name="birth_place" placeholder="Kota/Kabupaten tempat lahir"/>
+            <field name="birth_date" placeholder="YYYY-MM-DD"/>
+            <field name="gender"/>
+            <field name="nik_ktp" placeholder="16 digit nomor KTP"/>
+            <field name="ibu_kandung" placeholder="Nama ibu kandung"/>
+            <field name="religion" widget="selection"
+              placeholder="Select Religion"
+              options="{'no_create': True}"/>
+            <field name="marital_status" placeholder="Status perkawinan"/>
+            <field name="join_date" placeholder="YYYY-MM-DD"/>
+            <field name="region" placeholder="Wilayah/Region"/>
+            <field name="npwp" placeholder="Nomor NPWP"/>
+            <field name="bpjs_kesehatan" placeholder="Nomor BPJS Kesehatan"/>
+            <field name="bpjs_ketenagakerjaan" placeholder="Nomor BPJS Ketenagakerjaan"/>
+            <field name="posisi"/>
+            <!-- replaced: project -> project_code_id -->
+            <field name="project_code_id"
+                   options="{'no_create': True}"
+                   placeholder="Pilih proyek (Assigned Project)"/>
+            <field name="cost_center"/>
+            <field name="address_ktp" placeholder="Alamat sesuai KTP"/>
+            <field name="kelurahan_ktp" placeholder="Nama kelurahan"/>
+            <field name="kecamatan_ktp" placeholder="Nama kecamatan"/>
+            <field name="kabupaten_ktp" placeholder="Nama kabupaten"/>
+            <field name="provinsi_ktp" placeholder="Nama provinsi"/>
+            <field name="kode_pos" placeholder="Kode pos"/>
+            <field name="emergency_contact" placeholder="Nomor telepon darurat"/>
+            <field name="emergency_name" placeholder="Nama kontak darurat"/>
+            <field name="emergency_relation" placeholder="Hubungan dengan kontak darurat"/>
+            <field name="bank_account" placeholder="Nomor rekening bank"/>
+            <field name="bank_name" placeholder="Nama bank"/>
+            <field name="account_holder" placeholder="Nama pemilik rekening"/>
+            <field name="kk_number" placeholder="Nomor Kartu Keluarga"/>
+            <field name="skck_number" placeholder="Nomor SKCK"/>
+            <field name="skck_valid_date" placeholder="YYYY-MM-DD"/>
+            <field name="education" placeholder="Pendidikan terakhir"/>
+            <field name="recruiter_id"/>
+          </group>
+
+          <group string="HR Details">
+            <field name="employee_type"/>
+            <field name="employee_sub_type"/>
+            <!-- replaced: free text job_level_code with selector + readonly mirror -->
+            <field name="job_level_id"
+                   options="{'no_create': True}"
+                   placeholder="Pilih job level"/>
+            <field name="job_level_code" readonly="1" placeholder="Kode level jabatan (auto)"/>
+            <field name="area" placeholder="Area kerja"/>
+            <field name="company" widget="selection" options="{'no_create': True}" placeholder="Nama Perusahaan"/>
+            <field name="contract_duration" placeholder="Durasi kontrak"/>
+            <field name="department" placeholder="Departemen"/>
+            <field name="designation_id" options="{'no_create': True}" placeholder="Designation"/>
+            <field name="position" options="{'no_create': True}" placeholder="Jabatan/posisi"/>
+            <field name="end_date" placeholder="YYYY-MM-DD"/>
+            <field name="gaji_pokok" placeholder="Gaji pokok"/>
+            <field name="insentif_laptop" placeholder="Insentif/sewa laptop"/>
+            <field name="ket_rekening" placeholder="Keterangan rekening"/>
+            <field name="kompensasi" placeholder="Kompensasi"/>
+            <field name="kontrak" placeholder="Nomor kontrak"/>
+            <field name="kontrak_kerja" placeholder="Nomor kontrak kerja"/>
+            <field name="manager_report_id" options="{'no_create': True}" placeholder="Pilih atasan langsung"/>
+            <field name="move_from_other_pt" placeholder="New/Move dari PT lain"/>
+            <field name="nik_employee" placeholder="Nomor Induk Karyawan"/>
+            <field name="nomor_cl" placeholder="Nomor CL"/>
+            <field name="nomor_kontrak" placeholder="Nomor kontrak"/>
+            <field name="overtime_all" placeholder="Total lembur"/>
+            <field name="periode" placeholder="Periode kerja"/>
+            <field name="pic" placeholder="PIC"/>
+            <field name="pph21" placeholder="PPH21"/>
+            <field name="replace_additional" placeholder="Replace/Additional"/>
+            <field name="replacement" placeholder="Nama pengganti"/>
+            <field name="rumus_npwp2" placeholder="Rumus NPWP2"/>
+            <field name="salary_replacement" placeholder="Gaji pengganti"/>
+            <field name="shift_allowance2" placeholder="Tunjangan shift"/>
+            <field name="t_jabatan" placeholder="Tunjangan jabatan"/>
+            <field name="t_lain" placeholder="Tunjangan lain"/>
+            <field name="t_opex_motor" placeholder="Tunjangan OPEX and Motor"/>
+            <field name="t_pulsa" placeholder="Tunjangan pulsa"/>
+            <field name="t_transport" placeholder="Tunjangan transport"/>
+            <field name="t_bpjs" placeholder="Tunjangan BPJS"/>
+            <field name="tax_status2" placeholder="Status pajak"/>
+            <field name="total" placeholder="Total gaji dan tunjangan"/>
+            <field name="nomor_kontrak"/>
+            <field name="offer_letter_number" placeholder="e.g. OL/PMT/2025/001"/>
+          </group>
+
+          <group string="Attachments">
+            <field name="ktp_attachment" filename="ktp_attachment" widget="image"/>
+            <field name="kk_attachment" filename="kk_attachment" widget="image"/>
+            <field name="photo_passport" filename="photo_passport" widget="image"/>
+            <field name="bank_book_attachment" filename="bank_book_attachment" widget="image"/>
+            <field name="commitment_letter" filename="commitment_letter" widget="image"/>
+            <field name="cv_file" filename="cv_file" widget="image"/>
+            <field name="npwp_file" filename="npwp_file" widget="image"/>
+            <field name="skck_file" filename="skck_file" widget="image"/>
+            <field name="sim_a_b1_file" filename="sim_a_b1_file" widget="image"/>
+            <field name="sim_c_file" filename="sim_c_file" widget="image"/>
+            <field name="health_certificate" filename="health_certificate" widget="image"/>
+            <field name="drug_free_letter" filename="drug_free_letter" widget="image"/>
+            <field name="bpjs_kesehatan_card" filename="bpjs_kesehatan_card" widget="image"/>
+            <field name="bpjs_ketenagakerjaan_card" filename="bpjs_ketenagakerjaan_card" widget="image"/>
+          </group>
+
+          <group string="Rehire Check">
+            <field name="is_rehire" widget="boolean_toggle" readonly="1"
+                  invisible="False"/>
+            <field name="rehire_match_employee_id"
+                  options="{'no_create': True}"
+                  invisible="rehire_match_employee_id != False"/>
+            <field name="rehire_status" />
+            <field name="rehire_note" placeholder="Alasan / catatan rehire (diisi HR)"/>
+          </group>
+
+          <header>
+            <button name="action_send_to_gd"
+              type="object"
+              string="Send to Great Day"
+              class="btn-primary"
+              invisible="stage == 'cancel_join'"/>
+            <button name="action_create_employee_odoo"
+              type="object"
+              string="Add Employee on Odoo"
+              class="btn-secondary"
+              invisible="stage == 'cancel_join'"/>
+            <button name="action_cancel_join"
+              type="object"
+              string="Cancel Join"
+              class="btn-secondary"
+              invisible="stage == 'cancel_join'"/>
+            <button name="%(hr.open_view_employee_list)d"
+              type="action"
+              string="Open Employee"
+              class="oe_stat_button"
+              icon="fa-user"
+              invisible="rehire_match_employee_id == False">
+            <field name="rehire_match_employee_id" widget="statinfo"/>
+          </button>
+          <button name="%(hr.open_view_employee_list)d"
+              type="action"
+              string="Odoo Employee"
+              class="oe_stat_button"
+              icon="fa-id-card"
+              invisible="odoo_employee_id == False">
+            <field name="odoo_employee_id" widget="statinfo"/>
+          </button>
+          </header>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- treeeeee -->
+
+  <record id="view_hr_designation_tree" model="ir.ui.view">
+    <field name="name">hr.designation.tree</field>
+    <field name="model">hr.designation</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="department_code"/>
+        <field name="company"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_tree_hr_recruitment_external" model="ir.ui.view">
+    <field name="name">hr.recruitment.external.tree</field>
+    <field name="model">hr.recruitment.external</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="nik_employee"/>
+        <field name="recruiter_id"/>
+        <field name="designation_id"/>
+        <field name="position"/>
+        <field name="job_level_id"/>
+        <field name="project_code_id"/>
+        <field name="offer_letter_number"/>
+        <field name="nomor_kontrak"/>
+        <field name="stage"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_job_level_tree" model="ir.ui.view">
+    <field name="name">hr.job.level.tree</field>
+    <field name="model">hr.job.level</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="sequence" />
+        <field name="name"/>
+        <field name="code"/>
+        <field name="grade"/>
+        <field name="status"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_project_code_tree" model="ir.ui.view">
+    <field name="name">hr.project.code.tree</field>
+    <field name="model">hr.project.code</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="assignment_two_group_head"/>
+        <field name="assignment_two_head"/>
+        <field name="assignment_two_lead"/>
+        <field name="cost_center"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- form list -->
+
+  <record id="view_hr_designation_form" model="ir.ui.view">
+    <field name="name">hr.designation.form</field>
+    <field name="model">hr.designation</field>
+    <field name="arch" type="xml">
+      <form string="Designation">
+        <sheet>
+          <group>
+            <field name="name" placeholder="e.g. Account Manager" required="1"/>
+            <field name="code" placeholder="e.g. AccM" required="1"/>
+            <field name="department_code" placeholder="e.g. OP_MSHW_NOC_IOH.OS"/>
+            <field name="company" placeholder="e.g. PT. Putra Mulia Telecommunication"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_hr_job_level_form" model="ir.ui.view">
+    <field name="name">hr.job.level.form</field>
+    <field name="model">hr.job.level</field>
+    <field name="arch" type="xml">
+      <form string="Job Level">
+        <sheet>
+          <group>
+            <field name="name" placeholder="e.g. Manager"/>
+            <field name="code" placeholder="e.g. JL_04"/>
+            <field name="grade" placeholder="e.g. L3"/>
+            <field name="status"/>
+            <field name="sequence"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_hr_project_code_form" model="ir.ui.view">
+    <field name="name">hr.project.code.form</field>
+    <field name="model">hr.project.code</field>
+    <field name="arch" type="xml">
+      <form string="Project Code">
+        <sheet>
+          <group>
+            <field name="name" placeholder="e.g. COGS - TIS MS XL SMART OSP SOUTH SUMATERA" required="1"/>
+            <field name="code" placeholder="e.g. HP 00244 / PP 00200" required="1"/>
+            <field name="assignment_two_group_head" placeholder="Nama Group Head"/>
+            <field name="assignment_two_head" placeholder="Nama Head"/>
+            <field name="assignment_two_lead" placeholder="Nama Lead"/>
+            <field name="cost_center" placeholder="e.g. Huawei MS XL PM West Java (PP 00198)"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- list form -->
+
+  <record id="action_hr_recruitment_external" model="ir.actions.act_window">
+    <field name="name">Recruitment Applicants</field>
+    <field name="res_model">hr.recruitment.external</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="action_hr_designation" model="ir.actions.act_window">
+    <field name="name">Designations</field>
+    <field name="res_model">hr.designation</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p>Create and manage Designation master data used in Recruitment.</p>
+    </field>
+  </record>
+
+  <record id="action_hr_job_level" model="ir.actions.act_window">
+    <field name="name">Job Levels</field>
+    <field name="res_model">hr.job.level</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="action_hr_project_code" model="ir.actions.act_window">
+    <field name="name">Project Codes</field>
+    <field name="res_model">hr.project.code</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p>Create and manage the Assigned Project and Assigned Project Code master data.</p>
+    </field>
+  </record>
+
+  <record id="view_hr_recruitment_stage_form_inherit_commitment" model="ir.ui.view">
+    <field name="name">hr.recruitment.stage.form.inherit.commitment</field>
+    <field name="model">hr.recruitment.stage</field>
+    <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@name='tooltips']" position="after">
+        <group string="Commitment">
+          <field name="commitment_letter" filename="commitment_letter_filename"/>
+          <field name="sign_field" filename="sign_field_filename" widget="image"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_hr_recruitment_stage_tree_inherit_commitment" model="ir.ui.view">
+    <field name="name">hr.recruitment.stage.tree.inherit.commitment</field>
+    <field name="model">hr.recruitment.stage</field>
+    <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list" position="inside">
+        <field name="commitment_letter_filename" optional="hide"/>
+        <field name="sign_field_filename" optional="hide"/>
+      </xpath>
+    </field>
+  </record>
+
+  <menuitem id="menu_hr_recruitment_external_root" name="Recruitment Portal"/>
+  <menuitem id="menu_hr_recruitment_external" name="Applicants"
+            parent="menu_hr_recruitment_external_root" action="action_hr_recruitment_external"/>
+  <menuitem id="menu_hr_designation" name="Designations"
+            parent="menu_hr_recruitment_external_root" action="action_hr_designation"/>
+  <menuitem id="menu_hr_job_level" name="Job Levels"
+            parent="menu_hr_recruitment_external_root" action="action_hr_job_level"/>
+  <menuitem id="menu_hr_project_code" name="Project Codes"
+            parent="menu_hr_recruitment_external_root" action="action_hr_project_code"/>
+</odoo>

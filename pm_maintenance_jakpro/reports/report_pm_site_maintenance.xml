@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_pm_site_maintenance_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" 
+                    t-att-style="'
+                        padding:30px;
+                        font-family: Arial, sans-serif; color: black; 
+                        position: relative; 
+                        text-align: center;
+                        background-position: top center;'">
+                    <div class="row">
+                        <div class="col-12">
+                            <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/pm_maintenance_jakpro/static/src/img/jakpro.png'" style="height: 150px;" />
+                            <h2>SITE MAINTENANCE DOCUMENT</h2>
+
+                            <h2><strong>Site Name:</strong> <t t-esc="doc.site_name"/></h2>
+                            <h2><strong>Address:</strong> <t t-esc="doc.site_address"/></h2>
+                            <h2><strong>Type:</strong> <t t-esc="doc.type_id.display_name if doc.type_id else ''"/></h2>
+                            <t t-if="doc.main_picture">
+                                <img t-att-src="'data:image/png;base64,%s' % (doc.main_picture.decode())" style="max-width:500px;"/>
+                            </t><br/>
+                            <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/pm_maintenance_jakpro/static/src/img/hup.png'" style="width: 300px;" />
+                            <h2><strong>Operasional Office:</strong> <t t-esc="doc.site_location_name"/></h2>
+                            
+                            
+                            <!-- <p><strong>Task:</strong> <t t-esc="doc.name"/></p>
+                            <p><strong>Customer:</strong> <t t-esc="doc.customer_id.display_name"/></p>
+                            <p><strong>Project:</strong> <t t-esc="doc.project_id.display_name or ''"/></p>
+                            <p><strong>Date:</strong> <t t-esc="doc.date_work"/></p> -->
+                            
+                        </div>
+                    </div>
+                    <hr/>
+                    <h4>Site Info</h4>
+                    <table class="table table-sm o_main_table">
+                        <tr><td>Nama Site</td><td><t t-esc="doc.site_name"/></td></tr>
+                        <tr><td>Site ID</td><td><t t-esc="doc.site_code"/></td></tr>
+                        <tr><td>Pekerjaan</td><td><t t-esc="dict(doc._fields['work_selection'].selection).get(doc.work_selection, '')"/></td></tr>
+                        <tr><td>Lat/Long</td><td><t t-esc="(str(doc.lat or ''), str(doc.long or ''))"/></td></tr>
+                        <tr><td>Date</td><td><t t-esc="doc.date_work"/></td></tr>
+                        <tr><td>Contractor</td><td><t t-esc="doc.contractor_id.display_name if doc.contractor_id else ''"/></td></tr>
+                        <tr><td>Operator</td><td><t t-esc="doc.operator_id.display_name if doc.operator_id else ''"/></td></tr>
+
+
+                        <!-- <tr><td>Location</td><td><t t-esc="doc.site_location_name"/></td></tr>
+                        <tr><td>No. SPK</td><td><t t-esc="doc.no_spk or ''"/></td></tr>
+                        <tr><td>Pekerjaan</td><td><t t-esc="dict(doc._fields['pekerjaan_selection'].selection).get(doc.pekerjaan_selection, '')"/></td></tr> -->
+                    </table>
+
+                    <h4 style="margin-top:16px;">Foto Dokumentasi</h4>
+                    <t t-set="photos" t-value="doc.image_ids"/>
+                    <t t-if="photos">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Remark</th>
+                                    <th>Photo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="photos" t-as="p">
+                                    <tr>
+                                        <td><t t-esc="dict(p._fields['category'].selection).get(p.category)"/></td>
+                                        <td><t t-esc="p.remark or ''"/></td>
+                                        <td>
+                                            <img t-att-src="'data:image/png;base64,%s' % (p.image.decode())" style="max-height:150px;"/>
+                                            <div style="font-size:10px;color:#555;">
+                                                <t t-if="p.geo_lat and p.geo_long">Geo: <t t-esc="p.geo_lat"/> , <t t-esc="p.geo_long"/></t>
+                                                <t t-if="p.capture_time"> | Time: <t t-esc="p.capture_time"/></t>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <p>No photos attached.</p>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

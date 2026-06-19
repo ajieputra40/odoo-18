@@ -1,0 +1,15 @@
+<odoo>
+    <menuitem id="menu_aventis_e_opex_admin_root" name="Aventis E-OPEX" sequence="89" groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2"/>
+    <menuitem id="menu_aventis_e_opex_field_root" name="Aventis E-OPEX Field Team" sequence="90" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+
+    <menuitem id="menu_aventis_e_opex_admin_queue" name="L1 / Settlement Queue" parent="menu_aventis_e_opex_admin_root" action="action_aventis_opex_request_admin" sequence="10" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+    <menuitem id="menu_aventis_e_opex_l2_queue" name="L2 Queue" parent="menu_aventis_e_opex_admin_root" action="action_aventis_opex_request_l2" sequence="20" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
+    <menuitem id="menu_aventis_e_opex_all_requests" name="All Requests" parent="menu_aventis_e_opex_admin_root" action="action_aventis_opex_request_history_admin" sequence="30" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+    <menuitem id="menu_aventis_e_opex_master" name="Master Data" parent="menu_aventis_e_opex_admin_root" sequence="40" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+    <menuitem id="menu_aventis_e_opex_master_pm" name="PM Master" parent="menu_aventis_e_opex_master" action="action_aventis_opex_pm" sequence="41" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+    <menuitem id="menu_aventis_e_opex_master_police" name="Police Number Master" parent="menu_aventis_e_opex_master" action="action_aventis_opex_police_number" sequence="42" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+
+    <menuitem id="menu_aventis_e_opex_field_request" name="Request Menu" parent="menu_aventis_e_opex_field_root" action="action_aventis_opex_field_request" sequence="10" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+    <menuitem id="menu_aventis_e_opex_field_settlement" name="Settlement Menu" parent="menu_aventis_e_opex_field_root" action="action_aventis_opex_field_settlement" sequence="20" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+    <menuitem id="menu_aventis_e_opex_field_notification" name="Notification" parent="menu_aventis_e_opex_field_root" action="action_aventis_opex_field_notification" sequence="30" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+</odoo>

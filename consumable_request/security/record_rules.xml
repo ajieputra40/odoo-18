@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+        <!-- <record id="consumable_request_rule_project_controller" model="ir.rule">
+            <field name="name">Consumable Request - Project Controller</field>
+            <field name="model_id" ref="model_consumable_request"/>
+            <field name="domain_force">[('state', 'in', ['submitted', 'project_controlled'])]</field>
+            <field name="groups" eval="[(4, ref('group_project_controller'))]"/>
+        </record>
+
+        <record id="consumable_request_rule_scm" model="ir.rule">
+            <field name="name">Consumable Request - SCM</field>
+            <field name="model_id" ref="model_consumable_request"/>
+            <field name="domain_force">[('state', 'in', ['logistics_done', 'scm_reviewed'])]</field>
+            <field name="groups" eval="[(4, ref('group_scm'))]"/>
+        </record>
+
+        <record id="consumable_request_rule_logistics" model="ir.rule">
+            <field name="name">Consumable Request - Logistics</field>
+            <field name="model_id" ref="model_consumable_request"/>
+            <field name="domain_force">[('state', 'in', ['scm_reviewed', 'logistics_done'])]</field>
+            <field name="groups" eval="[(4, ref('group_logistics'))]"/>
+        </record> -->
+    </data>
+</odoo>

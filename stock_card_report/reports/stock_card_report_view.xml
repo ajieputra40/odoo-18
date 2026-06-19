@@ -1,0 +1,13 @@
+<odoo>
+
+    <template id="stock_card_report.report_stock_card_report_view_html">
+        <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="stock_card_report.internal_layout">
+                    <t t-call="stock_card_report.report_stock_card_report_base" />
+                </t>
+                </t>
+            </t>
+    </template>
+
+</odoo>

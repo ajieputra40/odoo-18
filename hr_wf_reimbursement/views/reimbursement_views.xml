@@ -1,0 +1,87 @@
+<odoo>
+  <!-- <menuitem id="menu_workflows_root" name="Workflows" sequence="10" groups="base.group_user"/> -->
+
+  <record id="action_hr_wf_reimbursement" model="ir.actions.act_window">
+    <field name="name">Reimbursement</field>
+    <field name="res_model">hr.workflow.reimbursement</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="action_reimbursement_cancel_wizard" model="ir.actions.act_window">
+    <field name="name">Cancel Reimbursement</field>
+    <field name="res_model">hr.workflow.reimbursement.cancel.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <!-- <menuitem id="menu_hr_wf_reimbursement"
+            name="Reimbursement"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_wf_reimbursement"
+            sequence="40"
+            groups="base.group_user"/> -->
+
+  <!-- Form View -->
+  <record id="view_hr_wf_reimbursement_form" model="ir.ui.view">
+    <field name="name">hr.workflow.reimbursement.form</field>
+    <field name="model">hr.workflow.reimbursement</field>
+    <field name="arch" type="xml">
+      <form string="Reimbursement Request">
+        <header>
+          <button name="action_submit_l1" type="object" string="Submit to L1" class="oe_highlight" invisible="state != 'draft'"/>
+          <button name="action_l1_approve" type="object" string="L1 Approve" invisible="state != 'l1'"/>
+          <button name="action_ga_approve" type="object" string="GA Approve" groups="hr_wf_reimbursement.group_ga" invisible="state != 'ga'"/>
+          <button name="action_finance_approve" type="object" string="Finance Approve" groups="hr_wf_reimbursement.group_finance" invisible="state != 'finance'"/>
+          <!-- <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done','cancel')"/> -->
+          <button string="Cancel"
+            type="action"
+            name="%(action_reimbursement_cancel_wizard)d"
+            class="btn btn-danger"
+            invisible="state in ('done','cancel', 'paid')"/>
+          <button name="action_confirm_transfer"
+            string="Confirm Transfer"
+            type="object"
+            class="oe_highlight"
+            groups="hr_wf_reimbursement.group_finance"
+            invisible="state != 'done'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,l1,ga,finance,done"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="employee_id" readonly="1"/>
+            <field name="project_type" readonly="state != 'draft'"/>
+            <field name="project_code" readonly="state != 'ga'"/>
+            <field name="amount" readonly="state != 'draft'"/>
+            <field name="description" readonly="state != 'draft'"/>
+            <field name="evidence" filename="evidence_filename" readonly="state != 'draft'" widget="image"/>
+            <field name="transfer_evidence" filename="transfer_filename" invisible="state != 'paid'" widget="image"/>
+            <field name="finance_remark" invisible="state != 'paid'"/>
+          </group>
+          <group string="Finance Confirmation" groups="hr_wf_reimbursement.group_finance">
+              <field name="transfer_evidence" filename="transfer_filename"/>
+              <field name="finance_remark"/>
+              <field name="transfer_confirmed_date" readonly="1"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- List View -->
+  <record id="view_hr_wf_reimbursement_list" model="ir.ui.view">
+    <field name="name">hr.workflow.reimbursement.list</field>
+    <field name="model">hr.workflow.reimbursement</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="project_type"/>
+        <field name="amount"/>
+        <field name="state"/>
+        <field name="create_date"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+</odoo>

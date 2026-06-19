@@ -1,0 +1,20 @@
+{
+    "name": "HR SP Workflow",
+    "summary": "Surat Peringatan / Warning Letter workflow (L1 → IR), history, PDF letter",
+    "version": "18.0.1.0.0",
+    "author": "Your Team",
+    "license": "LGPL-3",
+    "category": "Human Resources",
+    "depends": ["base", "mail", "hr", "employee_duty_roaster", "hr_greatday_connector", "hr_wf_super_admin"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "data/data.xml",
+        "views/menu.xml",
+        "views/sp_views.xml",
+        "reports/sp_report_templates.xml",
+        "reports/sp_report_actions.xml",
+        "wizard/sp_cancel_wizard_view.xml",
+    ],
+    "installable": True,
+}

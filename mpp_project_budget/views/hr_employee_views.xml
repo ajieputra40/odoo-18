@@ -1,0 +1,137 @@
+<odoo>
+    <record id="view_employee_form_mpp_budget" model="ir.ui.view">
+        <field name="name">hr.employee.form.mpp.budget</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="MPP Budget" groups="mpp_project_budget.group_mpp_user,base.group_system,mpp_project_budget.group_mpp_hr_manager,hr_wf_kontrak.group_ir" invisible="not mpp_project_id">
+                    <group>
+                        <group string="MPP Reference">
+                            <field name="mpp_project_id" readonly="1"/>
+                            <field name="mpp_position_line_id" readonly="1"/>
+                            <field name="mpp_budget_source" readonly="1"/>
+                            <field name="mpp_is_active" readonly="1"/>
+                        </group>
+                        <group string="MPP Budget Detail">
+                            <field name="mpp_currency_id" readonly="1"/>
+                            <field name="mpp_budget_per_head" readonly="1"/>
+                            <field name="mpp_salary_budget" readonly="1"/>
+                            <field name="mpp_exit_clearance_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mpp_employee_monitor_tree" model="ir.ui.view">
+        <field name="name">mpp.employee.monitor.tree</field>
+        <field name="model">mpp.employee.monitor</field>
+        <field name="arch" type="xml">
+            <list string="MPP Employee Monitoring" default_order="mpp_project_code,name">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="mpp_project_code"/>
+                <field name="mpp_project_name"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="mpp_is_active"/>
+                <field name="mpp_budget_source"/>
+                <field name="mpp_salary_budget" sum="Total Employee Salary"/>
+                <field name="mpp_budget_per_head" sum="Total Budget Per Head"/>
+                <field name="mpp_project_total_budget"/>
+                <field name="mpp_project_consumed_budget"/>
+                <field name="mpp_project_available_budget"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mpp_employee_monitor_search" model="ir.ui.view">
+        <field name="name">mpp.employee.monitor.search</field>
+        <field name="model">mpp.employee.monitor</field>
+        <field name="arch" type="xml">
+            <search string="MPP Employee Monitoring">
+                <field name="name"/>
+                <field name="mpp_project_id"/>
+                <field name="mpp_project_code"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <filter string="Active MPP" name="active_mpp" domain="[('mpp_is_active', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Project Code" name="group_project_code" context="{'group_by': 'mpp_project_code'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'mpp_project_id'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Job" name="group_job" context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_mpp_employee_monitor_pivot" model="ir.ui.view">
+        <field name="name">mpp.employee.monitor.pivot</field>
+        <field name="model">mpp.employee.monitor</field>
+        <field name="arch" type="xml">
+            <pivot string="MPP Employee Budget by Project">
+                <field name="company_id" type="row"/>
+                <field name="mpp_project_code" type="row"/>
+                <field name="mpp_project_name" type="row"/>
+                <field name="department_id" type="row"/>
+                <field name="job_id" type="row"/>
+                <field name="mpp_salary_budget" type="measure"/>
+                <field name="mpp_budget_per_head" type="measure"/>
+                <field name="mpp_project_total_budget" type="measure"/>
+                <field name="mpp_project_consumed_budget" type="measure"/>
+                <field name="mpp_project_available_budget" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_mpp_employee_monitor_form" model="ir.ui.view">
+        <field name="name">mpp.employee.monitor.form</field>
+        <field name="model">mpp.employee.monitor</field>
+        <field name="arch" type="xml">
+            <form string="MPP Employee Monitoring">
+                <sheet>
+                    <group>
+                        <group string="Employee">
+                            <field name="employee_id" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="job_id" readonly="1"/>
+                            <field name="work_email" readonly="1"/>
+                        </group>
+                        <group string="MPP Information">
+                            <field name="mpp_project_id" readonly="1"/>
+                            <field name="mpp_position_line_id" readonly="1"/>
+                            <field name="mpp_project_code" readonly="1"/>
+                            <field name="mpp_project_name" readonly="1"/>
+                            <field name="mpp_budget_source" readonly="1"/>
+                            <field name="mpp_is_active" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Budget">
+                        <field name="mpp_currency_id" readonly="1"/>
+                        <field name="mpp_budget_per_head" readonly="1"/>
+                        <field name="mpp_salary_budget" readonly="1"/>
+                        <field name="mpp_project_total_budget" readonly="1"/>
+                        <field name="mpp_project_consumed_budget" readonly="1"/>
+                        <field name="mpp_project_available_budget" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mpp_employee_project_monitor" model="ir.actions.act_window">
+        <field name="name">MPP Employee Monitoring</field>
+        <field name="res_model">mpp.employee.monitor</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="view_id" ref="view_mpp_employee_monitor_tree"/>
+        <field name="search_view_id" ref="view_mpp_employee_monitor_search"/>
+        <field name="context">{'group_by': ['mpp_project_code']}</field>
+        <field name="groups_id" eval="[(6, 0, [ref('mpp_project_budget.group_mpp_user')])]"/>
+    </record>
+</odoo>

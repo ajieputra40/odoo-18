@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_hr_job_form_mpp_simple" model="ir.ui.view">
+        <field name="name">hr.job.form.mpp.simple</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_survey"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="mpp_is_simple_job" invisible="1"/>
+                <group string="MPP Recruitment Setup" invisible="not mpp_is_simple_job">
+                    <group>
+                        <field name="mpp_project_id" readonly="1"/>
+                        <field name="mpp_position_line_id" readonly="1"/>
+                        <field name="department_id"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="no_of_recruitment"/>
+                        <field name="contract_type_id"/>
+                        <field name="address_id" context="{'show_address': 1}" placeholder="Remote"/>
+                        <field name="date_from" widget="daterange" string="Mission Dates" options="{'end_date_field': 'date_to'}"/>
+                        <field name="date_to" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="mpp_budget_per_head" readonly="1"/>
+                        <field name="mpp_monthly_budget" readonly="1"/>
+                        <field name="mpp_total_budget" readonly="1"/>
+                    </group>
+                    <group string="Job Summary">
+                        <field name="description" options="{'collaborative': true}"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="attributes">
+                <attribute name="invisible">mpp_is_simple_job</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="invisible">mpp_is_simple_job</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

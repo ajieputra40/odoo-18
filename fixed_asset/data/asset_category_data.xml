@@ -1,0 +1,38 @@
+<odoo>
+
+    <record id="cat_apd" model="asset.category">
+        <field name="name">APD</field>
+        <field name="code">APD</field>
+    </record>
+
+    <record id="cat_basic_tools" model="asset.category">
+        <field name="name">Basic Tools</field>
+        <field name="code">BASIC_TOOLS</field>
+    </record>
+
+    <record id="cat_vehicle" model="asset.category">
+        <field name="name">Vehicle</field>
+        <field name="code">VEHICLE</field>
+    </record>
+
+    <record id="cat_it_tools" model="asset.category">
+        <field name="name">IT Tools</field>
+        <field name="code">IT_TOOLS</field>
+    </record>
+
+    <record id="cat_cme_pm" model="asset.category">
+        <field name="name">CME-PM Tools</field>
+        <field name="code">CME_PM</field>
+    </record>
+
+    <record id="cat_te_cm" model="asset.category">
+        <field name="name">TE-CM Tools</field>
+        <field name="code">TE_CM</field>
+    </record>
+
+    <record id="cat_supporting" model="asset.category">
+        <field name="name">Supporting Tools</field>
+        <field name="code">SUPPORTING</field>
+    </record>
+
+</odoo>

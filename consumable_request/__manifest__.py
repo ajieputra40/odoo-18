@@ -1,0 +1,21 @@
+{
+    "name": "Consumable Request",
+    "version": "1.0",
+    "category": "Inventory",
+    "summary": "Module to request consumable items and send email notifications",
+    "depends": ["base", "mail", "hr"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/consumable_request_views.xml",
+        "views/consumable_request_admin_views.xml",
+        "views/consumable_request_jbp_admin_views.xml",
+        "views/consumable_item_views.xml",
+        "views/project_area_views.xml",
+        "data/email_template.xml",
+        "views/hr_employee_project_type.xml",
+        'data/ir_sequence_data.xml',
+        'security/groups.xml',
+        'security/record_rules.xml',
+    ],
+    "application": True,
+}

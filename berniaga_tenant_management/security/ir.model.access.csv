@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_berniaga_tenant_admin,berniaga.tenant admin,model_berniaga_tenant,berniaga_base.group_berniaga_admin,1,1,1,1
+access_berniaga_tenant_manager,berniaga.tenant manager,model_berniaga_tenant,berniaga_base.group_laundry_manager,1,1,1,1
+access_berniaga_tenant_staff,berniaga.tenant staff,model_berniaga_tenant,berniaga_base.group_laundry_staff,1,0,0,0
+access_berniaga_package_admin,berniaga.package admin,model_berniaga_tenant_package,berniaga_base.group_berniaga_admin,1,1,1,1
+access_berniaga_package_manager,berniaga.package manager,model_berniaga_tenant_package,berniaga_base.group_laundry_manager,1,1,1,1
+

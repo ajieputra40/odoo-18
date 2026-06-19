@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_lot_form_inherit_serial_relation" model="ir.ui.view">
+        <field name="name">stock.lot.form.serial.relation.inherit</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="ics_surat_pesanan_kendaraan.ics_spk_view_production_lot_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='engine_number']" position="after">
+                <field name="parent_serial_id" options="{'no_create': True}" domain="[('id', '!=', id)]"/>
+            </xpath>
+            <xpath expr="//field[@name='production_year']" position="after">
+                <field name="child_serial_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

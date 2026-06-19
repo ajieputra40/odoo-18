@@ -1,0 +1,37 @@
+<odoo>
+    <record id="email_template_consumable_request" model="mail.template">
+        <field name="name">Consumable Request Notification</field>
+        <field name="model_id" ref="model_consumable_request"/>
+        <field name="subject">[Consumable Request] {{object.name}}</field>
+        <field name="email_to">ajie.putra.perdana@pmt.co.id</field>
+        <field name="email_from">odoo@pmt.co.id</field> <!-- ✅ static sender -->
+        <field name="body_html"><![CDATA[
+            <p>Halo Bu Latifa,</p>
+            <p>Ada permintaan consumable baru dengan detail berikut:</p>
+
+            <h4>Requester Information</h4>
+            <ul>
+                <li><b>Nama:</b> <t t-out="object.employee_id.name"/></li>
+                <li><b>Email:</b> <t t-out="object.email"/></li>
+                <li><b>Company:</b> <t t-out="object.company_id.name"/></li>
+                <li><b>Department:</b> <t t-out="object.department_id.name"/></li>
+                <li><b>Project:</b> <t t-out="object.project_type"/></li>
+            </ul>
+
+            <h4>Requested Items</h4>
+            <ul>
+                <t t-foreach="object.item_ids" t-as="line">
+                    <li><t t-out="line.item_id.name"/> — <t t-out="line.quantity"/></li>
+                </t>
+            </ul>
+
+            <h4>Reason & Urgency</h4>
+            <ul>
+                <li><b>Reason Type:</b> <t t-out="object.reason_type"/></li>
+                <li><b>Keterangan:</b> <t t-out="object.description"/></li>
+            </ul>
+
+            <p>Terima kasih.</p>
+        ]]></field>
+    </record>
+</odoo>

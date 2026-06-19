@@ -1,0 +1,276 @@
+<odoo>
+  <!-- Root “Workflows” menu (use your existing root if present) -->
+  <menuitem 
+    id="menu_workflows_root" 
+    name="Workflows" 
+    sequence="10" 
+    groups="base.group_user"/>
+
+  <record id="action_hr_wf_kontrak" model="ir.actions.act_window">
+    <field name="name">Kontrak</field>
+    <field name="res_model">hr.workflow.kontrak</field>
+    <field name="view_mode">list,form,kanban</field>
+    <field name="domain">[('employee_id.active', '=', True)]</field>
+    <field name="context">{}</field>
+    <field name="groups_id" eval="[(6,0,[ref('hr.group_hr_user'), ref('hr.group_hr_manager'), ref('base.group_system')])]"/>
+  </record>
+
+  <menuitem id="menu_hr_wf_kontrak"
+      name="Kontrak"
+      parent="menu_workflows_root"
+      action="action_hr_wf_kontrak"
+      sequence="20"
+      groups="base.group_user"/>
+
+  <!-- Form -->
+  <record id="view_hr_wf_kontrak_form" model="ir.ui.view">
+    <field name="name">hr.workflow.kontrak.form</field>
+    <field name="model">hr.workflow.kontrak</field>
+    <field name="arch" type="xml">
+      <form string="Kontrak Workflow">
+        <header>
+          <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'" class="oe_highlight"/>
+          <button name="action_l1_approve" type="object" string="L1 Approve" invisible="state != 'l1'"/>
+          <button name="action_l2_approve" type="object" string="L2 Approve" invisible="state != 'l2'"/>
+          <button name="action_hod_approve" type="object" string="HOD Approve"
+                  invisible="state != 'hod'" groups="hr_wf_kontrak.group_hod"/>
+          <button name="action_ir_finalize" type="object" string="IR Finalize"
+                  invisible="state != 'ir'" groups="hr_wf_kontrak.group_ir" class="oe_highlight"/>
+          <button name="action_open_cancel_wizard"
+            type="object"
+            string="Cancel"
+            class="oe_highlight"
+            invisible="state not in ('draft','l1','l2','hod','ir')"/>
+          <button name="action_generate_pkwt_letter_gd"
+            type="object"
+            string="Generate PKWT Letter on GD"
+            class="oe_highlight"
+            invisible="state != 'done'"/>
+          <button name="action_check_upcoming_contracts"
+            type="object"
+            class="btn-primary"
+            groups="hr_wf_super_admin.group_wf_super_admin"
+            string="Check Upcoming (0-37 days)"/>
+          <button name="action_check_past_contracts"
+            type="object"
+            class="btn-secondary"
+            groups="hr_wf_super_admin.group_wf_super_admin"
+            string="Check Past (-37 days)"/>
+          <button name="action_blast_approver_email"
+            type="object"
+            string="Blast Email to Approvers"
+            class="btn-primary"
+            groups="hr_wf_super_admin.group_wf_super_admin"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,l1,l2,hod,ir,done"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="contract_number_gd" required="1" invisible="state not in ('ir','done')"/>
+            <field name="name" readonly="1"/>
+            <field name="employee_id" required="1"/>
+            <field name="employment_end_date" readonly="1"/>
+            <field name="route_type"/>
+            <field name="pkwt_template_id"
+              invisible="state not in ('ir','done')"/>
+          </group>
+          <group string="Approvers (computed)">
+            <field name="l1_user_id" readonly="1"/>
+            <field name="l2_user_id" readonly="1"/>
+            <field name="hod_group_id"/>
+            <field name="ir_group_id"/>
+          </group>
+          <group string="Next Period (L1)">
+            <field name="next_start"/>
+            <field name="next_end"/>
+            <field name="behaviour_ok"/>
+            <field name="l1_note"/>
+          </group>
+          <group string="Notes">
+            <field name="l2_note" 
+                readonly="state not in ('l2','ir','hod')"/>
+            <field name="ir_note" 
+                readonly="state != 'ir'"/>
+          </group>
+
+          <notebook>
+            <!-- =================== PENILAIAN L1 =================== -->
+            <page string="Penilaian L1"
+                  invisible="state != 'l1'">
+
+                <!-- KEDISIPLINAN -->
+                <group string="KEDISIPLINAN">
+
+                    <group>
+                        <label for="l1_disc_attendance" string="Mohon isi Skor : 1 ≤70%, 2 = 70%-79%, 3 = 80%-89%, 4 = ≥90%"/>
+                        <field name="l1_disc_attendance"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_disc_lateness" string="Mohon isi Skor : 1 ≥30%, 2 = 21%-30%, 3 = 11%-20%, 4 = ≤10%"/>
+                        <field name="l1_disc_lateness"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_disc_rules" string="Mohon isi Skor : 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Sangat Baik"/>
+                        <field name="l1_disc_rules"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <field name="l1_disc_total" readonly="1"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                </group>
+
+                <!-- HASIL KERJA -->
+                <group string="HASIL KERJA">
+
+                    <group>
+                        <label for="l1_res_task_completion" string="Mohon isi Skor : 1≤70%, 2=70%-79%, 3=80%-89%, 4≥90%"/>
+                        <field name="l1_res_task_completion"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_res_work_quality" string="Skor: 1=Kurang, 2=Cukup, 3=Baik, 4=Sangat Baik"/>
+                        <field name="l1_res_work_quality"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_res_job_knowledge" string="Skor: 1=Kurang, 2=Cukup, 3=Baik, 4=Sangat Baik"/>
+                        <field name="l1_res_job_knowledge"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_res_creativity" string="Skor: 1=Kurang, 2=Cukup, 3=Baik, 4=Sangat Baik"/>
+                        <field name="l1_res_creativity"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                    <group>
+                        <field name="l1_res_total" readonly="1"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                </group>
+
+                <!-- SIKAP KERJA -->
+                <group string="SIKAP KERJA">
+
+                    <group>
+                        <label for="l1_att_communication" string="Keterampilan Berkomunikasi"/>
+                        <field name="l1_att_communication"
+                              invisible="state != 'l1'"/>
+                        <field name="l1_att_communication_note"
+                              invisible="state != 'l1'"
+                              placeholder="Penilaian atasan keterampilan berkomunikasi"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_att_social" string="Keterampilan Sosial"/>
+                        <field name="l1_att_social"
+                              invisible="state != 'l1'"/>
+                        <field name="l1_att_social_note"
+                              invisible="state != 'l1'"
+                              placeholder="Penilaian atasan terhadap keterampilan sosial"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_att_teamwork" string="Kerjasama"/>
+                        <field name="l1_att_teamwork"
+                              invisible="state != 'l1'"/>
+                        <field name="l1_att_teamwork_note"
+                              invisible="state != 'l1'"
+                              placeholder="Penilaian atasan terhadap kerjasama"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_att_emotion" string="Stabilitas Emosi"/>
+                        <field name="l1_att_emotion"
+                              invisible="state != 'l1'"/>
+                        <field name="l1_att_emotion_note"
+                              invisible="state != 'l1'"
+                              placeholder="Penilaian atasan terhadap stabilitas emosi"/>
+                    </group>
+
+                    <group>
+                        <label for="l1_att_ethic" string="Etika dan Sopan Santun"/>
+                        <field name="l1_att_ethic"
+                              invisible="state != 'l1'"/>
+                        <field name="l1_att_ethic_note"
+                              invisible="state != 'l1'"
+                              placeholder="Penilaian atasan terhadap etika dan sopan santun"/>
+                    </group>
+
+                    <group>
+                        <field name="l1_att_total" readonly="1"
+                              invisible="state != 'l1'"/>
+                    </group>
+
+                </group>
+
+                <!-- TOTAL & NILAI AKHIR -->
+                <group string="Rekapitulasi">
+                    <field name="l1_eval_total" readonly="1"
+                          invisible="state != 'l1'"/>
+                    <field name="l1_eval_grade" readonly="1"
+                          invisible="state != 'l1'"/>
+                </group>
+
+            </page>
+
+            <!-- existing chatter page -->
+            <page string="Activities / Chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="activity_ids" widget="mail_activity"/>
+                <field name="message_ids" widget="mail_thread"/>
+            </page>
+
+        </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- list -->
+  <record id="view_hr_wf_kontrak_list" model="ir.ui.view">
+    <field name="name">hr.workflow.kontrak.list</field>
+    <field name="model">hr.workflow.kontrak</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="contract_number_gd"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="employment_end_date" readonly="1"/>
+        <field name="route_type"/>
+        <field name="next_start"/>
+        <field name="next_end"/>
+        <field name="state"/>
+        <field name="current_approver_id" string="Current Approver"/>
+        <field name="current_approver_phone" string="Approver Phone"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Manual trigger button on Employee -->
+  <record id="hr_employee_form_inherit_kontrak" model="ir.ui.view">
+    <field name="name">hr.employee.form.kontrak.trigger</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="after">
+        <button name="%(action_hr_wf_kontrak)d" type="action" class="oe_stat_button"
+                string="Kontrak Request"
+                groups="hr.group_hr_user,hr.group_hr_manager,base.group_system"
+                icon="fa-file-text-o"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

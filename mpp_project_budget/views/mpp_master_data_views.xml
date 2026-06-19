@@ -1,0 +1,157 @@
+<odoo>
+    <record id="view_mpp_business_unit_tree" model="ir.ui.view">
+        <field name="name">mpp.business.unit.tree</field>
+        <field name="model">mpp.business.unit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="dimension_value_type"/>
+                <field name="totaling"/>
+                <field name="cost_center_code"/>
+                <field name="blocked"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mpp_business_unit_form" model="ir.ui.view">
+        <field name="name">mpp.business.unit.form</field>
+        <field name="model">mpp.business.unit</field>
+        <field name="arch" type="xml">
+            <form string="Business Unit">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="manager_id"/>
+                        </group>
+                        <group>
+                            <field name="dimension_value_type"/>
+                            <field name="totaling"/>
+                            <field name="cost_center_code"/>
+                            <field name="blocked"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" placeholder="Additional detail for this business unit master."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mpp_customer_tree" model="ir.ui.view">
+        <field name="name">mpp.customer.tree</field>
+        <field name="model">mpp.customer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="dimension_value_type"/>
+                <field name="totaling"/>
+                <field name="blocked"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mpp_customer_form" model="ir.ui.view">
+        <field name="name">mpp.customer.form</field>
+        <field name="model">mpp.customer</field>
+        <field name="arch" type="xml">
+            <form string="Customer">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="account_manager_id"/>
+                        </group>
+                        <group>
+                            <field name="dimension_value_type"/>
+                            <field name="totaling"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="blocked"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" placeholder="Additional detail for this customer master."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mpp_region_tree" model="ir.ui.view">
+        <field name="name">mpp.region.tree</field>
+        <field name="model">mpp.region</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="dimension_value_type"/>
+                <field name="totaling"/>
+                <field name="coverage_area"/>
+                <field name="blocked"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mpp_region_form" model="ir.ui.view">
+        <field name="name">mpp.region.form</field>
+        <field name="model">mpp.region</field>
+        <field name="arch" type="xml">
+            <form string="Region">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="country_id"/>
+                            <field name="region_manager_id"/>
+                        </group>
+                        <group>
+                            <field name="dimension_value_type"/>
+                            <field name="totaling"/>
+                            <field name="coverage_area"/>
+                            <field name="blocked"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" placeholder="Additional detail for this region master."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mpp_business_unit" model="ir.actions.act_window">
+        <field name="name">Business Unit</field>
+        <field name="res_model">mpp.business.unit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_mpp_customer" model="ir.actions.act_window">
+        <field name="name">Customer</field>
+        <field name="res_model">mpp.customer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_mpp_region" model="ir.actions.act_window">
+        <field name="name">Region</field>
+        <field name="res_model">mpp.region</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,105 @@
+<odoo>
+    <record id="view_idp_opex_activity_tree" model="ir.ui.view">
+        <field name="name">idp.opex.activity.tree</field>
+        <field name="model">idp.opex.activity</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_opex_activity_form" model="ir.ui.view">
+        <field name="name">idp.opex.activity.form</field>
+        <field name="model">idp.opex.activity</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_idp_opex_activity" model="ir.actions.act_window">
+        <field name="name">Activity</field>
+        <field name="res_model">idp.opex.activity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_idp_opex_expense_type_tree" model="ir.ui.view">
+        <field name="name">idp.opex.expense.type.tree</field>
+        <field name="model">idp.opex.expense.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_opex_expense_type_form" model="ir.ui.view">
+        <field name="name">idp.opex.expense.type.form</field>
+        <field name="model">idp.opex.expense.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_idp_opex_expense_type" model="ir.actions.act_window">
+        <field name="name">Expense Type</field>
+        <field name="res_model">idp.opex.expense.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_idp_opex_period_tree" model="ir.ui.view">
+        <field name="name">idp.opex.period.tree</field>
+        <field name="model">idp.opex.period</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_idp_opex_period_form" model="ir.ui.view">
+        <field name="name">idp.opex.period.form</field>
+        <field name="model">idp.opex.period</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_idp_opex_period" model="ir.actions.act_window">
+        <field name="name">Period</field>
+        <field name="res_model">idp.opex.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

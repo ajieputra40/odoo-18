@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_duty_roster_user,duty.roster,model_duty_roster,base.group_user,1,1,1,1
+access_duty_roster_line_user,duty.roster.line,model_duty_roster_line,base.group_user,1,1,1,1
+access_duty_roster_warning,duty.roster.warning,model_duty_roster_warning,base.group_user,1,1,1,1
+access_duty_roster_line_whitelist,duty.roster.line.whitelist,model_duty_roster_line_whitelist,base.group_user,1,0,0,0
+access_duty_roster_blacklist,duty.roster.blacklist,model_duty_roster_blacklist,base.group_user,1,1,1,1
+access_duty_roster_monitoring,duty.roster.monitoring,model_duty_roster_monitoring,,1,0,0,0
+access_duty_roster_monitoring_wizard,duty.roster.monitoring.wizard,model_duty_roster_monitoring_wizard,,1,0,0,0
+access_blacklist_reason_wizard,access_blacklist_reason_wizard,model_blacklist_reason_wizard,base.group_user,1,1,1,0

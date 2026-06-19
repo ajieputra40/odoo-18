@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gd_letter_template_user,access.gd.letter.template.user,model_gd_letter_template,base.group_user,1,1,1,0
+access_gd_letter_template_manager,access.gd.letter.template.manager,model_gd_letter_template,base.group_system,1,1,1,1

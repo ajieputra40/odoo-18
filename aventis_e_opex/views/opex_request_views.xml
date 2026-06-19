@@ -1,0 +1,181 @@
+<odoo>
+    <record id="view_aventis_opex_request_tree" model="ir.ui.view">
+        <field name="name">aventis.opex.request.tree</field>
+        <field name="model">aventis.opex.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="requester_user_id"/>
+                <field name="project_name"/>
+                <field name="pm_id"/>
+                <field name="request_type"/>
+                <field name="request_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_aventis_opex_request_search" model="ir.ui.view">
+        <field name="name">aventis.opex.request.search</field>
+        <field name="model">aventis.opex.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="requester_user_id"/>
+                <field name="project_name"/>
+                <field name="pm_id"/>
+                <field name="request_type"/>
+                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="L1 Approved" name="l1_approved" domain="[('state', '=', 'l1_approved')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Settlement Submitted" name="settlement_submitted" domain="[('state', '=', 'settlement_submitted')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Requester" name="group_requester" context="{'group_by': 'requester_user_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_name'}"/>
+                    <filter string="PM" name="group_pm" context="{'group_by': 'pm_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_aventis_opex_request_form" model="ir.ui.view">
+        <field name="name">aventis.opex.request.form</field>
+        <field name="model">aventis.opex.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_request" string="Submit Request" type="object" class="btn-primary" invisible="state != 'draft'" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+                    <button name="action_l1_approve" string="L1 Approve" type="object" class="btn-primary" invisible="state != 'submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_reject" string="Reject" type="object" class="btn-secondary" invisible="state not in ['submitted','settlement_submitted']" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_l2_approve" string="L2 Approve" type="object" class="btn-primary" invisible="state != 'l1_approved' or request_type != 'special_request'" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
+                    <button name="action_reject" string="Reject" type="object" class="btn-secondary" invisible="state != 'l1_approved' or request_type != 'special_request'" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
+                    <button name="action_submit_settlement" string="Submit Settlement" type="object" class="btn-primary" invisible="state not in ['approved','settlement_returned']" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
+                    <button name="action_admin_complete" string="Complete" type="object" class="btn-primary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_reject" string="Return Settlement" type="object" class="btn-secondary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,l1_approved,approved,settlement_submitted,completed,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Request Information">
+                            <field name="name" readonly="1"/>
+                            <field name="requester_user_id" readonly="1"/>
+                            <field name="requester_employee_id" readonly="1"/>
+                            <field name="project_name" readonly="state != 'draft'"/>
+                            <field name="pm_id" readonly="state != 'draft'"/>
+                            <field name="request_type" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Request Details">
+                            <field name="request_amount" readonly="state != 'draft'"/>
+                            <field name="activity" readonly="state != 'draft'"/>
+                            <field name="period" readonly="state != 'draft'"/>
+                            <field name="police_number_id" readonly="state != 'draft'"/>
+                            <field name="request_description" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Approval">
+                            <group>
+                                <field name="admin_note" groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2"/>
+                                <field name="rejection_reason" groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2"/>
+                                <field name="l1_approved_by" readonly="1"/>
+                                <field name="l1_approved_date" readonly="1"/>
+                                <field name="l2_approved_by" readonly="1"/>
+                                <field name="l2_approved_date" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Settlement">
+                            <group>
+                                <field name="kilometer_before" readonly="state not in ['approved','settlement_returned']"/>
+                                <field name="kilometer_after" readonly="state not in ['approved','settlement_returned']"/>
+                                <field name="settlement_note" readonly="state not in ['approved','settlement_returned']"/>
+                                <field name="settlement_submitted_date" readonly="1"/>
+                                <field name="settlement_review_note" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                            </group>
+                            <field name="settlement_line_ids" readonly="state not in ['approved','settlement_returned']">
+                                <list editable="bottom">
+                                    <field name="site_id"/>
+                                    <field name="tt_wo"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                            <group>
+                                <div class="o_form_label">Settlement evidence can be more than one attachment, but at least one file is required.</div>
+                                <field name="settlement_evidence_attachment_ids" widget="many2many_binary" readonly="state not in ['approved','settlement_returned']"/>
+                            </group>
+                        </page>
+
+                        <page string="Summary">
+                            <group>
+                                <field name="total_settlement_lines" readonly="1"/>
+                                <field name="total_site_count" readonly="1"/>
+                                <field name="reviewed_by" readonly="1"/>
+                                <field name="reviewed_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aventis_opex_request_admin" model="ir.actions.act_window">
+        <field name="name">Approval Queue</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="domain">[('state','in',['submitted','settlement_submitted'])]</field>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_aventis_opex_request_l2" model="ir.actions.act_window">
+        <field name="name">L2 Approval Queue</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="domain">[('state','=','l1_approved'), ('request_type','=','special_request')]</field>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_l2')])]"/>
+    </record>
+
+    <record id="action_aventis_opex_request_history_admin" model="ir.actions.act_window">
+        <field name="name">All Requests</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_admin')])]"/>
+    </record>
+
+    <record id="action_aventis_opex_field_request" model="ir.actions.act_window">
+        <field name="name">My OPEX Requests</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid)]</field>
+        <field name="context">{'default_requester_user_id': uid}</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_field_team')])]"/>
+    </record>
+
+    <record id="action_aventis_opex_field_settlement" model="ir.actions.act_window">
+        <field name="name">Settlement Menu</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid), ('state','in',['approved','settlement_returned','settlement_submitted'])]</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_field_team')])]"/>
+    </record>
+
+    <record id="action_aventis_opex_field_notification" model="ir.actions.act_window">
+        <field name="name">Notification</field>
+        <field name="res_model">aventis.opex.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('requester_user_id','=',uid), ('state','in',['approved','rejected','settlement_returned','completed'])]</field>
+        <field name="search_view_id" ref="aventis_e_opex.view_aventis_opex_request_search"/>
+        <field name="groups_id" eval="[(6, 0, [ref('aventis_e_opex.group_aventis_e_opex_field_team')])]"/>
+    </record>
+</odoo>

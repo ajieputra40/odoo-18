@@ -1,0 +1,7 @@
+<odoo>
+    <data>
+        <record id="default_duty_roster_config" model="duty.roster.config">
+            <field name="notify_day">17</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_huawei_po_user,huawei.purchase.order user,model_huawei_purchase_order,pmt_huawei_sync.group_huawei_user,1,0,0,0
+access_huawei_po_manager,huawei.purchase.order manager,model_huawei_purchase_order,pmt_huawei_sync.group_huawei_manager,1,1,1,1

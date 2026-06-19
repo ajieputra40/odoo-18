@@ -1,0 +1,29 @@
+<odoo>
+    <menuitem id="menu_mpp_root" name="MPP" groups="mpp_project_budget.group_mpp_user" sequence="80"/>
+    <record id="action_project_master_mpp" model="ir.actions.act_window">
+        <field name="name">MPP Project Budget</field>
+        <field name="res_model">project.master</field>
+        <field name="view_mode">list,form,kanban,graph,pivot</field>
+        <field name="search_view_id" ref="mpp_project_budget.view_project_master_search_mpp"/>
+    </record>
+    <record id="action_project_master_mpp_dashboard" model="ir.actions.act_window">
+        <field name="name">MPP Dashboard</field>
+        <field name="res_model">project.master</field>
+        <field name="view_mode">graph,list,kanban,pivot,form</field>
+        <field name="search_view_id" ref="mpp_project_budget.view_project_master_search_mpp"/>
+        <field name="context">{
+            'graph_mode': 'bar',
+            'group_by': ['project_code']
+        }</field>
+    </record>
+    <menuitem id="menu_mpp_master_data" name="Master Data" parent="menu_mpp_root" groups="hr_wf_mpd.group_it" sequence="30"/>
+    <menuitem id="menu_mpp_business_unit" name="Business Unit" parent="menu_mpp_master_data" action="action_mpp_business_unit" groups="hr_wf_mpd.group_it" sequence="31"/>
+    <menuitem id="menu_mpp_customer" name="Customer" parent="menu_mpp_master_data" action="action_mpp_customer" groups="hr_wf_mpd.group_it" sequence="32"/>
+    <menuitem id="menu_mpp_region" name="Region" parent="menu_mpp_master_data" action="action_mpp_region" groups="hr_wf_mpd.group_it" sequence="33"/>
+    <menuitem id="menu_mpp_dashboard" name="Dashboard" parent="menu_mpp_root" action="action_project_master_mpp_dashboard" groups="mpp_project_budget.group_mpp_user" sequence="5"/>
+    <menuitem id="menu_mpp_project_budget" name="Project Budget" parent="menu_mpp_root" action="action_project_master_mpp" groups="mpp_project_budget.group_mpp_user" sequence="10"/>
+    <menuitem id="menu_mpp_position_line" name="Position Lines" parent="menu_mpp_root" action="action_project_master_position_line_mpp" groups="mpp_project_budget.group_mpp_user" sequence="15"/>
+    <menuitem id="menu_mpp_employee_project_monitor" name="Employee Monitoring" parent="menu_mpp_root" action="action_mpp_employee_project_monitor" groups="mpp_project_budget.group_mpp_user" sequence="20"/>
+    <menuitem id="menu_mpp_employee_reconciliation" name="Employee Reconciliation" parent="menu_mpp_root" action="action_mpp_employee_reconciliation_wizard" groups="mpp_project_budget.group_mpp_user" sequence="22"/>
+    <menuitem id="menu_mpp_overbudget_request" name="Over Budget Approvals" parent="menu_mpp_root" action="action_mpp_overbudget_request" groups="mpp_project_budget.group_mpp_pmo,mpp_project_budget.group_mpp_hr_manager" sequence="25"/>
+</odoo>

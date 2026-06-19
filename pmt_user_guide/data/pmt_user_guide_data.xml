@@ -1,0 +1,673 @@
+<odoo>
+    <record id="pmt_user_guide_app_mpp" model="pmt.user.guide.app">
+        <field name="sequence">10</field>
+        <field name="name">MPP</field>
+        <field name="code">MPP</field>
+        <field name="module_name">mpp_project_budget</field>
+        <field name="menu_root">MPP</field>
+        <field name="audience">PMO Requester, PMO Approver, HR Manager, Recruiter, HR Operations</field>
+        <field name="summary">Panduan cara memakai addon MPP per role, dengan langkah kerja yang mengikuti tombol, status, dan menu yang ada di sistem.</field>
+        <field name="key_group_ids" eval="[
+            (4, ref('mpp_project_budget.group_mpp_user')),
+            (4, ref('mpp_project_budget.group_mpp_pmo_requester')),
+            (4, ref('mpp_project_budget.group_mpp_pmo')),
+            (4, ref('mpp_project_budget.group_mpp_hr_manager')),
+            (4, ref('hr_wf_mpd.group_it'))
+        ]"/>
+        <field name="overview_html" type="html">
+            <div>
+                <p><strong>Tujuan panduan</strong></p>
+                <p>Panduan ini dibuat supaya user langsung paham cara memakai addon <strong>MPP</strong> dari sisi pekerjaan sehari-hari, bukan hanya tahu field atau menu yang tersedia.</p>
+                <p><strong>Cara membaca panduan</strong></p>
+                <ul>
+                    <li>Pilih aplikasi <strong>MPP</strong> dari menu <strong>PMT User Guide</strong>.</li>
+                    <li>Buka panduan sesuai role, misalnya <strong>HR Manager</strong>, <strong>PMO Requester</strong>, <strong>PMO Approver</strong>, atau <strong>Recruiter</strong>.</li>
+                    <li>Ikuti langkahnya sesuai status data di sistem, tombol yang harus diklik, dan hasil yang diharapkan.</li>
+                </ul>
+                <p><strong>Role utama di MPP berdasarkan kode addon</strong></p>
+                <ul>
+                    <li><strong>MPP PMO Requester</strong>: membuat MPP, isi manpower plan, lalu submit.</li>
+                    <li><strong>MPP PMO Approver</strong>: review MPP berstatus Submitted dan approve over budget project.</li>
+                    <li><strong>MPP HR Manager</strong>: memulai recruitment, review kebutuhan recruiter, dan approve gross budget.</li>
+                    <li><strong>Recruiter / tim recruitment</strong>: proses kandidat sampai form recruitment dan create employee.</li>
+                </ul>
+                <p>Panduan pertama difokuskan ke cara pakai <strong>MPP</strong> dengan bahasa operasional.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_01" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">10</field>
+        <field name="name">Panduan HR Manager - Mulai Recruitment dari MPP</field>
+        <field name="menu_path">MPP / Project Budget</field>
+        <field name="access_note">Role: HR Manager. Group yang dipakai di kode: MPP HR Manager.</field>
+        <field name="trigger_note">Dipakai saat ada ticket MPP yang sudah disetujui PMO dan siap diproses recruitment.</field>
+        <field name="objective">Membantu HR Manager mengetahui ticket mana yang harus diproses, apa yang harus dicek, lalu tombol apa yang harus dijalankan.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Langkah kerja HR Manager</strong></p>
+                <ol>
+                    <li>Buka menu <strong>MPP &gt; Project Budget</strong>.</li>
+                    <li>Cari ticket yang statusnya <strong>Approved</strong>. Dari kode addon, hanya ticket status ini yang bisa dilanjutkan ke recruitment oleh HR Manager.</li>
+                    <li>Buka detail MPP tersebut, lalu cek informasi header seperti <strong>Project Code</strong>, <strong>Project Name</strong>, <strong>MPP Start Date</strong>, <strong>MPP End Date</strong>, dan <strong>Total Project Budget</strong>.</li>
+                    <li>Masuk ke bagian <strong>MPP Position Line</strong> dan cek setiap kebutuhan manpower.</li>
+                    <li>Pastikan setiap position line sudah memiliki <strong>Recruiter</strong>. Jika recruiter masih kosong, isi recruiter terlebih dahulu pada masing-masing position line.</li>
+                    <li>Cek juga <strong>Requested Qty</strong>, <strong>Budget per Head</strong>, dan kebutuhan posisi yang masih harus dicari.</li>
+                    <li>Jika semua line sudah siap, klik tombol <strong>Start Recruitment</strong>.</li>
+                    <li>Setelah tombol dijalankan, sistem akan mengubah status MPP menjadi <strong>In Recruitment</strong> dan mengisi <strong>Recruitment Start Date</strong> jika sebelumnya masih kosong.</li>
+                </ol>
+                <p><strong>Hasil yang diharapkan</strong></p>
+                <ul>
+                    <li>Ticket MPP resmi masuk proses recruitment.</li>
+                    <li>Setiap position line siap dipakai recruiter untuk proses kandidat.</li>
+                    <li>SLA recruitment mulai berjalan dari tanggal recruitment start.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_02" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">20</field>
+        <field name="name">Panduan HR Manager - Review Over Budget Gross</field>
+        <field name="menu_path">MPP / Over Budget Approvals</field>
+        <field name="access_note">Role: HR Manager. Approval ini khusus request gross budget, bukan project budget.</field>
+        <field name="trigger_note">Dipakai saat kandidat melewati gross budget per head dan sistem membuat approval gross budget.</field>
+        <field name="objective">Menentukan apakah kandidat boleh lanjut walaupun salary cost melebihi gross budget per head.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka menu <strong>MPP &gt; Over Budget Approvals</strong>.</li>
+                    <li>Filter data yang statusnya <strong>Pending HR Manager Approval</strong> atau request scope <strong>Gross Budget / Head</strong>.</li>
+                    <li>Buka request yang ingin direview.</li>
+                    <li>Cek nama applicant, project, position line, requested cost, overbudget amount, dan alasan request.</li>
+                    <li>Jika disetujui, klik <strong>Approve Gross Budget</strong>.</li>
+                    <li>Jika tidak disetujui, klik <strong>Reject Gross Budget</strong>.</li>
+                </ol>
+                <p><strong>Dampak approval</strong></p>
+                <ul>
+                    <li>Jika approve dan budget project masih cukup, applicant bisa lanjut ke tahap <strong>Contract Proposal</strong>.</li>
+                    <li>Jika approve tapi total budget project masih tidak cukup, sistem bisa otomatis membuat request approval ke PMO untuk over budget project.</li>
+                    <li>Jika reject, proses kandidat tidak bisa lanjut pada skenario budget tersebut.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_03" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">30</field>
+        <field name="name">Panduan PMO Requester - Buat dan Submit Ticket MPP</field>
+        <field name="menu_path">MPP / Project Budget</field>
+        <field name="access_note">Role: PMO Requester. Group utama di kode: MPP PMO Requester.</field>
+        <field name="trigger_note">Dipakai saat user ingin membuat kebutuhan manpower baru untuk sebuah project.</field>
+        <field name="objective">Membuat ticket MPP sampai siap disubmit ke PMO Approver.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka <strong>MPP &gt; Project Budget</strong>, lalu create data baru.</li>
+                    <li>Isi data header seperti requester, company, business unit, customer, region, department, project manager, tanggal mulai dan selesai, lalu isi <strong>Total Project Budget</strong>.</li>
+                    <li>Masuk ke <strong>MPP Position Line</strong> dan tambahkan posisi yang dibutuhkan.</li>
+                    <li>Isi setiap line minimal dengan department, position, recruiter bila sudah tahu, employment type, requested qty, dan budget per head.</li>
+                    <li>Pastikan line budget dan project budget sudah sesuai.</li>
+                    <li>Jika semua sudah benar, klik <strong>Submit MPP</strong>.</li>
+                </ol>
+                <p><strong>Syarat submit dari kode</strong></p>
+                <ul>
+                    <li>Status masih <strong>Draft</strong>.</li>
+                    <li>Minimal ada satu position line.</li>
+                    <li>Total project budget lebih besar dari nol.</li>
+                    <li>Durasi project minimal satu bulan.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_04" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">40</field>
+        <field name="name">Panduan PMO Approver - Approve Ticket MPP</field>
+        <field name="menu_path">MPP / Project Budget</field>
+        <field name="access_note">Role: PMO Approver. Group di kode: MPP PMO Approver.</field>
+        <field name="trigger_note">Dipakai saat ada ticket dari PMO Requester yang sudah berstatus Submitted.</field>
+        <field name="objective">Mereview ticket MPP yang masuk lalu memutuskan approve atau cancel balik.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka <strong>MPP &gt; Project Budget</strong>.</li>
+                    <li>Filter data dengan status <strong>Submitted</strong>.</li>
+                    <li>Buka ticket yang ingin direview.</li>
+                    <li>Cek header project, total budget, dan isi <strong>MPP Position Line</strong>.</li>
+                    <li>Pastikan kebutuhan manpower, qty, dan budget sudah sesuai.</li>
+                    <li>Jika sesuai, klik <strong>Approve MPP</strong>.</li>
+                    <li>Jika belum sesuai, user bisa menggunakan alur pembatalan supaya data kembali ke Draft untuk diperbaiki.</li>
+                </ol>
+                <p>Setelah approval PMO selesai, ticket akan siap diproses oleh HR Manager.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_05" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">50</field>
+        <field name="name">Panduan Recruiter - Proses Kandidat dari MPP</field>
+        <field name="menu_path">Recruitment / Applicants dari job post MPP</field>
+        <field name="access_note">Role: Recruiter / tim recruitment yang menangani posisi dari MPP.</field>
+        <field name="trigger_note">Dipakai setelah HR Manager memulai recruitment dan posisi sudah punya recruiter.</field>
+        <field name="objective">Menjelaskan kapan budget mulai dicek dan apa yang harus dilakukan recruiter saat kandidat lanjut proses.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka kandidat yang masuk dari posisi MPP.</li>
+                    <li>Saat kandidat sudah sampai tahap <strong>Second Interview</strong>, isi atau cek <strong>Applicant Cost</strong>.</li>
+                    <li>Jika kandidat dipindah ke tahap <strong>Contract Proposal</strong>, sistem akan cek budget MPP secara otomatis.</li>
+                    <li>Jika gross budget per head terlewati, sistem akan meminta approval gross budget.</li>
+                    <li>Jika available budget project atau position line tidak cukup, sistem akan meminta approval over budget.</li>
+                    <li>Jika lolos, recruiter bisa lanjut siapkan <strong>Recruitment Form</strong> dari tahap Contract Proposal.</li>
+                    <li>Recruitment form bisa dikirim lewat email atau WhatsApp ke kandidat.</li>
+                </ol>
+                <p>Intinya, recruiter tidak perlu hitung budget manual karena validasi utama sudah dijaga oleh sistem.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_mpp_06" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_mpp"/>
+        <field name="sequence">60</field>
+        <field name="name">Panduan HR Operations - Monitoring dan Rekonsiliasi</field>
+        <field name="menu_path">MPP / Employee Monitoring dan MPP / Employee Reconciliation</field>
+        <field name="access_note">Role: user operasional MPP atau HR yang perlu memastikan employee sudah terhubung ke posisi MPP yang benar.</field>
+        <field name="trigger_note">Dipakai setelah employee berhasil dibuat atau saat ada mismatch data manpower dengan employee aktual.</field>
+        <field name="objective">Memastikan posisi MPP sudah terisi oleh employee yang benar dan budget tetap sinkron.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka <strong>MPP &gt; Employee Monitoring</strong> untuk melihat employee yang sudah menempati posisi MPP.</li>
+                    <li>Cek apakah employee sudah masuk ke project dan position line yang benar.</li>
+                    <li>Jika ada data yang belum sesuai, buka <strong>MPP &gt; Employee Reconciliation</strong>.</li>
+                    <li>Load data match, review hasilnya, lalu apply match jika sudah benar.</li>
+                    <li>Gunakan monitoring ini juga saat ada resign atau perpindahan employee ke project lain.</li>
+                </ol>
+                <p>Pada tahap ini, tujuan utamanya adalah menjaga data manpower plan tetap sama dengan kondisi employee aktual di lapangan.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_app_workflow" model="pmt.user.guide.app">
+        <field name="sequence">20</field>
+        <field name="name">Workflow HR</field>
+        <field name="code">WORKFLOW</field>
+        <field name="module_name">hr_wf_kontrak, hr_wf_mpd, hr_wf_resign, hr_wf_exit_clearance</field>
+        <field name="menu_root">Workflows</field>
+        <field name="audience">Requester, L1, L2, HOD, HR Region, PMO, Logistics, IT, SCM, Asset, GA, Opex, IR</field>
+        <field name="summary">Panduan penggunaan workflow Kontrak, MPD, Resign, dan Exit Clearance berdasarkan status dokumen, role approver, dan tombol yang tersedia di form.</field>
+        <field name="overview_html" type="html">
+            <div>
+                <p><strong>Tujuan panduan</strong></p>
+                <p>Panduan ini membantu user memahami cara memakai menu <strong>Workflows</strong> untuk proses <strong>Kontrak</strong>, <strong>MPD</strong>, <strong>Resign</strong>, dan <strong>Exit Clearance</strong>.</p>
+                <p><strong>Prinsip pakai</strong></p>
+                <ul>
+                    <li>Buka menu workflow yang sesuai.</li>
+                    <li>Lihat <strong>status</strong> dokumen pada form atau list.</li>
+                    <li>Kalau status sudah masuk ke role Anda, tombol aksi akan muncul di header.</li>
+                    <li>Lakukan pengecekan isi form terlebih dahulu, lalu klik tombol approval atau final sesuai step.</li>
+                </ul>
+                <p>Setiap panduan di bawah dibuat berdasarkan model dan tombol yang benar-benar ada di addon.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_workflow_01" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_workflow"/>
+        <field name="sequence">10</field>
+        <field name="name">Panduan Kontrak - Pengaju, L1, L2, HOD, dan IR</field>
+        <field name="menu_path">Workflows / Kontrak</field>
+        <field name="access_note">Role utama: HR user/requester, L1, L2, HOD, dan IR.</field>
+        <field name="trigger_note">Dipakai saat proses perpanjangan kontrak atau evaluasi kontrak karyawan berjalan.</field>
+        <field name="objective">Menjelaskan urutan approval kontrak dari submit sampai final IR.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → L1 → L2 → HOD atau IR → Done.</p>
+                <p><strong>Cara pakai oleh pengaju / HR</strong></p>
+                <ol>
+                    <li>Buka <strong>Workflows &gt; Kontrak</strong>.</li>
+                    <li>Buat atau buka dokumen kontrak yang masih <strong>Draft</strong>.</li>
+                    <li>Cek employee, employment end date, route type, dan approver yang sudah dihitung sistem.</li>
+                    <li>Klik <strong>Submit</strong> untuk mengirim ke <strong>L1 Review</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L1</strong></p>
+                <ol>
+                    <li>Buka data yang statusnya <strong>L1</strong>.</li>
+                    <li>Isi bagian <strong>Penilaian L1</strong> sampai lengkap, termasuk skor dan catatan sikap kerja.</li>
+                    <li>Isi juga periode kontrak berikutnya jika diperlukan pada bagian <strong>Next Period (L1)</strong>.</li>
+                    <li>Klik <strong>L1 Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L2</strong></p>
+                <ol>
+                    <li>Buka data status <strong>L2</strong>.</li>
+                    <li>Review hasil penilaian L1 dan catatan kontrak.</li>
+                    <li>Klik <strong>L2 Approve</strong>.</li>
+                    <li>Jika route type adalah <strong>SG&amp;A</strong>, dokumen akan lanjut ke <strong>HOD</strong>.</li>
+                    <li>Jika route type adalah <strong>COGS</strong>, dokumen akan langsung lanjut ke <strong>IR</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh HOD</strong></p>
+                <ol>
+                    <li>Buka data status <strong>HOD</strong>.</li>
+                    <li>Review hasil sebelumnya.</li>
+                    <li>Klik <strong>HOD Approve</strong> agar dokumen pindah ke <strong>IR Final</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh IR</strong></p>
+                <ol>
+                    <li>Buka data status <strong>IR</strong>.</li>
+                    <li>Lengkapi field yang dibutuhkan IR seperti <strong>contract_number_gd</strong>, template PKWT bila diperlukan, dan catatan IR.</li>
+                    <li>Klik <strong>IR Finalize</strong> untuk menyelesaikan workflow.</li>
+                    <li>Setelah status <strong>Done</strong>, bila diperlukan klik <strong>Generate PKWT Letter on GD</strong>.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_workflow_02" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_workflow"/>
+        <field name="sequence">20</field>
+        <field name="name">Panduan MPD - Requester sampai IR</field>
+        <field name="menu_path">Workflows / MPD</field>
+        <field name="access_note">Role utama: requester/L1, L2, HR Region, PMO, employee, Logistics/IT, dan IR.</field>
+        <field name="trigger_note">Dipakai saat proses mutasi, promosi, atau demosi karyawan berjalan.</field>
+        <field name="objective">Menjelaskan cara memproses MPD dari draft sampai final IR.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → L2 → HR Region → PMO → Employee Clearance → Ops Verify → IR → Done.</p>
+                <p><strong>Cara pakai oleh requester / L1</strong></p>
+                <ol>
+                    <li>Buka menu <strong>Workflows &gt; MPD</strong>.</li>
+                    <li>Buat atau buka data status <strong>Draft</strong>.</li>
+                    <li>Isi employee, move type, effective date, target department, target job, dan target company bila diperlukan.</li>
+                    <li>Cek approver yang dihitung sistem.</li>
+                    <li>Klik <strong>Submit to L2</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L2</strong></p>
+                <ol>
+                    <li>Buka data status <strong>L2</strong>.</li>
+                    <li>Review target perpindahan dan catatan dari requester/L1.</li>
+                    <li>Klik <strong>L2 Approve</strong> untuk kirim ke <strong>HR Region</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh HR Region</strong></p>
+                <ol>
+                    <li>Buka data status <strong>HR Region</strong>.</li>
+                    <li>Isi atau review <strong>HR Region Notes</strong>.</li>
+                    <li>Klik <strong>HR Region Complete</strong> untuk mengirim ke <strong>PMO</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh PMO</strong></p>
+                <ol>
+                    <li>Buka data status <strong>PMO</strong>.</li>
+                    <li>Review dampak project dan kebutuhan manpower bila terkait.</li>
+                    <li>Klik <strong>PMO Approve</strong> agar lanjut ke <strong>Employee Clearance</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh employee</strong></p>
+                <ol>
+                    <li>Jika status sudah <strong>Employee Clearance</strong>, employee terkait atau HR Region dapat membuka dokumen.</li>
+                    <li>Pastikan clearance pribadi sudah dipahami.</li>
+                    <li>Klik <strong>Employee Confirm Clearance</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh Logistics / IT</strong></p>
+                <ol>
+                    <li>Buka data status <strong>Ops Verify</strong>.</li>
+                    <li>Jika clearance logistics dibutuhkan, pastikan <strong>clearance_done_logistics</strong> sudah benar.</li>
+                    <li>Jika clearance IT dibutuhkan, pastikan <strong>clearance_done_it</strong> sudah benar.</li>
+                    <li>Klik <strong>Logistics/IT Verify</strong> setelah semua clearance operasional selesai.</li>
+                </ol>
+                <p><strong>Cara pakai oleh IR</strong></p>
+                <ol>
+                    <li>Buka data status <strong>IR</strong>.</li>
+                    <li>Isi <strong>IR Notes</strong> bila diperlukan dan cek nomor SK GreatDay bila sudah tersedia.</li>
+                    <li>Klik <strong>IR Finalize</strong>.</li>
+                    <li>Setelah status <strong>Done</strong>, bila perlu klik <strong>Generate addendum on GD</strong>.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_workflow_03" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_workflow"/>
+        <field name="sequence">30</field>
+        <field name="name">Panduan Resign - Employee, Approver, dan IR</field>
+        <field name="menu_path">Workflows / Resign</field>
+        <field name="access_note">Role utama: employee/pengaju, L1, L2, IR, dan admin project/super admin bila submit on behalf.</field>
+        <field name="trigger_note">Dipakai saat karyawan mengajukan resign sampai proses resign selesai dan siap dibuat Exit Clearance.</field>
+        <field name="objective">Menjelaskan langkah user dari submit resign sampai approval IR.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → L1 → L2 → IR → Done.</p>
+                <p><strong>Cara pakai oleh employee / pengaju</strong></p>
+                <ol>
+                    <li>Buka <strong>Workflows &gt; Resign</strong>.</li>
+                    <li>Buat data baru atau buka data draft.</li>
+                    <li>Isi employee, last date, reason type, reason detail, dan upload attachment wajib.</li>
+                    <li>Jika ada pertanyaan exit interview, isi dan klik <strong>Submit Exit Interview</strong>.</li>
+                    <li>Klik <strong>Submit</strong> untuk kirim ke <strong>L1</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L1</strong></p>
+                <ol>
+                    <li>Buka data status <strong>L1</strong>.</li>
+                    <li>Review data pengajuan resign dan lampiran.</li>
+                    <li>Klik <strong>L1 Approve</strong>.</li>
+                    <li>Jika tidak ada tindakan selama 2 hari, sistem akan auto-approve ke tahap <strong>L2</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L2</strong></p>
+                <ol>
+                    <li>Buka data status <strong>L2</strong>.</li>
+                    <li>Review pengajuan resign.</li>
+                    <li>Klik <strong>L2 Approve</strong> agar masuk ke <strong>IR</strong>.</li>
+                    <li>Jika tidak ada tindakan selama 2 hari, sistem akan auto-approve ke tahap <strong>IR</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh IR</strong></p>
+                <ol>
+                    <li>Buka data status <strong>IR</strong>.</li>
+                    <li>Review semua approval sebelumnya dan data resign.</li>
+                    <li>Klik <strong>IR Approve</strong> untuk menyelesaikan workflow resign.</li>
+                    <li>Setelah status <strong>Done</strong>, jika perlu klik <strong>Sync to GreatDayHR</strong>.</li>
+                    <li>Setelah status <strong>Done</strong>, klik <strong>Create Exit Clearance</strong> untuk membuat proses clearance keluar.</li>
+                </ol>
+                <p><strong>Catatan</strong></p>
+                <ul>
+                    <li>User IR, admin project, atau super admin bisa membuat resign <strong>on behalf</strong> jika diperlukan.</li>
+                    <li>Exit interview dapat diisi dan dikirim lewat tombol <strong>Submit Exit Interview</strong>.</li>
+                    <li>Cancel dilakukan lewat tombol <strong>Cancel</strong> yang membuka wizard pembatalan selama dokumen belum <strong>Done</strong>.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_workflow_04" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_workflow"/>
+        <field name="sequence">40</field>
+        <field name="name">Panduan Exit Clearance - User Pengaju sampai IR</field>
+        <field name="menu_path">Workflows / Exit Clearance</field>
+        <field name="access_note">Role utama: user pembuat, Logistics, IT, SCM, Asset, Admin Operation/Opex, GA, Payroll, dan IR.</field>
+        <field name="trigger_note">Dipakai setelah resign selesai atau saat perusahaan perlu menjalankan proses clearance keluar karyawan.</field>
+        <field name="objective">Menjelaskan approval exit clearance lintas departemen sampai final IR.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → Logistics → IT → SCM → Asset → Admin Operation/Opex → GA → Payroll → IR → Done.</p>
+                <p><strong>Cara pakai oleh user pembuat</strong></p>
+                <ol>
+                    <li>Buka <strong>Workflows &gt; Exit Clearance</strong>.</li>
+                    <li>Buat data baru atau buka draft.</li>
+                    <li>Isi employee, resignation date, clearance date, lalu submit.</li>
+                    <li>Saat submit, sistem akan membuat item clearance otomatis untuk logistics, IT, dan GA.</li>
+                    <li>Jika yang submit adalah IR atau super admin terkait, sistem dapat auto-clear tahapan awal dan langsung kirim ke tahap <strong>IR</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh Logistics</strong></p>
+                <ol>
+                    <li>Buka data status <strong>Logistics</strong>.</li>
+                    <li>Upload <strong>logistics attachment</strong>.</li>
+                    <li>Pastikan semua item di tab <strong>Logistics Items</strong> sudah ditandai clear.</li>
+                    <li>Klik <strong>Logistics Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh IT</strong></p>
+                <ol>
+                    <li>Buka data status <strong>IT</strong>.</li>
+                    <li>Pastikan semua item di tab <strong>IT Items</strong> sudah clear.</li>
+                    <li>Klik <strong>IT Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh SCM</strong></p>
+                <ol>
+                    <li>Buka data status <strong>SCM</strong>.</li>
+                    <li>Review hasil clearance sebelumnya.</li>
+                    <li>Klik <strong>SCM Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh Asset</strong></p>
+                <ol>
+                    <li>Buka data status <strong>Asset</strong>.</li>
+                    <li>Review asset terkait employee.</li>
+                    <li>Isi <strong>Asset Deduction Amount</strong> dan <strong>Asset Deduction Remarks</strong> jika ada potongan asset.</li>
+                    <li>Klik <strong>Asset Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh Admin Operation/Opex</strong></p>
+                <ol>
+                    <li>Buka data status <strong>Admin Operation/Opex</strong>.</li>
+                    <li>Isi <strong>Admin Operation/Opex Deduction</strong> dan <strong>Remarks</strong> bila ada potongan.</li>
+                    <li>Jika employee perlu diingatkan, kirim notifikasi pending deduction ke employee terkait.</li>
+                    <li>Klik <strong>Admin Operation/Opex Approve</strong> untuk lanjut ke <strong>GA</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh GA</strong></p>
+                <ol>
+                    <li>Buka data status <strong>GA</strong>.</li>
+                    <li>Pastikan item pada tab <strong>GA Items</strong> sudah clear.</li>
+                    <li>Jika ada potongan dari GA, isi <strong>GA Deduction Amount</strong> dan <strong>GA Deduction Remarks</strong>.</li>
+                    <li>Klik <strong>GA Approve</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh Payroll</strong></p>
+                <ol>
+                    <li>Buka data status <strong>Payroll</strong>.</li>
+                    <li>Review <strong>Payroll Base Deduction</strong> yang merupakan akumulasi potongan dari Asset, Admin Operation/Opex, dan GA.</li>
+                    <li>Sesuaikan <strong>Payroll Final Deduction Amount</strong> bila diperlukan dan isi <strong>Payroll Deduction Remarks</strong> jika nominal final lebih dari nol.</li>
+                    <li>Klik <strong>Payroll Approve</strong> agar lanjut ke <strong>IR</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh IR</strong></p>
+                <ol>
+                    <li>Buka data status <strong>IR</strong>.</li>
+                    <li>Review seluruh summary approval dan total deduction final.</li>
+                    <li>Klik <strong>IR Finalize</strong>.</li>
+                    <li>Setelah status <strong>IR</strong> atau <strong>Done</strong>, pilih template lalu klik <strong>Generate and Send Paklaring</strong> bila surat diperlukan.</li>
+                </ol>
+                <p><strong>Catatan</strong></p>
+                <ul>
+                    <li>Dokumen bisa dibatalkan sebelum final menggunakan tombol <strong>Cancel</strong>.</li>
+                    <li>Paklaring disiapkan dari workflow exit clearance, bukan dari workflow resign.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_app_recruitment" model="pmt.user.guide.app">
+        <field name="sequence">30</field>
+        <field name="name">Recruitment</field>
+        <field name="code">RECRUITMENT</field>
+        <field name="module_name">recruitment_portal_form</field>
+        <field name="menu_root">Recruitment Portal</field>
+        <field name="audience">Recruiter, HR Recruitment, HR Operations</field>
+        <field name="summary">Panduan penggunaan Recruitment Portal mulai dari isi form kandidat, review HR, kirim ke GreatDay, sampai create employee di Odoo.</field>
+        <field name="overview_html" type="html">
+            <div>
+                <p><strong>Tujuan panduan</strong></p>
+                <p>Panduan ini menjelaskan cara memakai addon <strong>Recruitment Portal</strong> dari sisi recruiter atau tim HR.</p>
+                <ul>
+                    <li>Gunakan menu <strong>Applicants</strong> untuk proses kandidat.</li>
+                    <li>Gunakan menu master seperti <strong>Designations</strong>, <strong>Job Levels</strong>, dan <strong>Project Codes</strong> bila data referensi belum tersedia.</li>
+                    <li>Status utama kandidat di addon ini adalah <strong>Draft</strong>, <strong>Under HR Review</strong>, <strong>Completed</strong>, <strong>Sent to Darwinbox/GreatDay</strong>, <strong>Send Failed</strong>, dan <strong>Cancel Join</strong>.</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_recruitment_01" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_recruitment"/>
+        <field name="sequence">10</field>
+        <field name="name">Panduan Recruitment - Input dan Review Kandidat</field>
+        <field name="menu_path">Recruitment Portal / Applicants</field>
+        <field name="access_note">Role utama: recruiter dan tim HR recruitment.</field>
+        <field name="trigger_note">Dipakai saat data kandidat baru masuk dan perlu diproses sampai siap dibuat employee.</field>
+        <field name="objective">Membantu recruiter mengisi form kandidat dengan benar dan tahu tombol apa yang dipakai setelah data lengkap.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka menu <strong>Recruitment Portal &gt; Applicants</strong>.</li>
+                    <li>Buat data kandidat baru atau buka data kandidat yang sudah masuk dari form portal.</li>
+                    <li>Lengkapi bagian <strong>Basic Info</strong> seperti nama, email, phone, dan stage.</li>
+                    <li>Lengkapi bagian <strong>User Submitted Info</strong> seperti NIK KTP, alamat, BPJS, project, dan kontak darurat.</li>
+                    <li>Lengkapi bagian <strong>HR Details</strong> seperti recruiter, employee type, employee sub type, job level, company, cost center, designation, position, join date, end date, gaji pokok, dan total.</li>
+                    <li>Upload lampiran yang dibutuhkan pada bagian <strong>Attachments</strong>.</li>
+                    <li>Cek bagian <strong>Rehire Check</strong>. Jika sistem mendeteksi kandidat pernah menjadi employee, review status rehire terlebih dahulu.</li>
+                    <li>Jika kandidat batal masuk, klik <strong>Cancel Join</strong>.</li>
+                </ol>
+                <p>Pastikan NIK KTP valid 16 digit dan data penting seperti designation, position, recruiter, serta project code sudah benar sebelum lanjut ke tahap berikutnya.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_recruitment_02" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_recruitment"/>
+        <field name="sequence">20</field>
+        <field name="name">Panduan Recruitment - Kirim ke GreatDay dan Create Employee Odoo</field>
+        <field name="menu_path">Recruitment Portal / Applicants / Form kandidat</field>
+        <field name="access_note">Role utama: recruiter atau HR operations yang berwenang membuat employee.</field>
+        <field name="trigger_note">Dipakai saat seluruh data kandidat sudah final dan siap diproses ke sistem HR inti.</field>
+        <field name="objective">Menjelaskan kapan memakai tombol kirim ke GreatDay dan kapan membuat employee Odoo.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka form kandidat yang sudah lengkap.</li>
+                    <li>Pastikan project, designation, position, join date, end date, company, cost center, dan kontak kandidat sudah benar.</li>
+                    <li>Klik <strong>Send to Great Day</strong> untuk mengirim data kandidat ke GreatDayHR.</li>
+                    <li>Jika pengiriman berhasil, status kandidat akan berubah ke <strong>Sent</strong>. Jika gagal, status menjadi <strong>Error</strong> dan pesan error akan tersimpan di field <strong>Last Error</strong>.</li>
+                    <li>Setelah data siap dibuat sebagai user internal, klik <strong>Add Employee on Odoo</strong>.</li>
+                    <li>Sistem akan menyiapkan user Odoo dan employee Odoo berdasarkan data kandidat.</li>
+                    <li>Jika employee Odoo sudah terbentuk, gunakan tombol stat <strong>Odoo Employee</strong> untuk membuka data employee.</li>
+                </ol>
+                <p>Kalau kandidat terdeteksi blacklist duty roster, sistem akan menolak proses kirim ke GreatDay sampai isu blacklist diselesaikan.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_app_atk" model="pmt.user.guide.app">
+        <field name="sequence">40</field>
+        <field name="name">ATK</field>
+        <field name="code">ATK</field>
+        <field name="module_name">hr_wf_atk</field>
+        <field name="menu_root">ATK</field>
+        <field name="audience">Requester, L1 Approver, GA</field>
+        <field name="summary">Panduan penggunaan workflow permintaan ATK dari submit permintaan, approval L1, approval GA, sampai release stock.</field>
+        <field name="overview_html" type="html">
+            <div>
+                <p>Workflow ATK dipakai untuk pengajuan alat tulis kantor dengan alur sederhana: <strong>Draft → Submitted → L1 → Approved → Released</strong>.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_atk_01" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_atk"/>
+        <field name="sequence">10</field>
+        <field name="name">Panduan ATK - Requester dan L1 Approver</field>
+        <field name="menu_path">ATK / ATK Requests</field>
+        <field name="access_note">Role utama: requester dan atasan langsung / L1.</field>
+        <field name="trigger_note">Dipakai saat user ingin meminta stok ATK dari kantor.</field>
+        <field name="objective">Menjelaskan cara submit request ATK dan langkah approval L1.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → Submitted → L1 Approved.</p>
+                <p><strong>Cara pakai oleh requester</strong></p>
+                <ol>
+                    <li>Buka menu <strong>ATK &gt; ATK Requests</strong>.</li>
+                    <li>Buat data baru. Requester akan otomatis terisi dengan user yang login.</li>
+                    <li>Tambahkan item pada bagian <strong>ATK Items</strong>.</li>
+                    <li>Isi item ATK, cek <strong>available qty</strong>, lalu isi quantity yang diminta.</li>
+                    <li>Pastikan quantity lebih besar dari 0 dan tidak melebihi stok yang tersedia.</li>
+                    <li>Klik <strong>Submit</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai oleh L1</strong></p>
+                <ol>
+                    <li>Buka data yang statusnya <strong>Submitted</strong>.</li>
+                    <li>Review item ATK yang diminta oleh bawahan.</li>
+                    <li>Klik <strong>L1 Approve</strong>.</li>
+                </ol>
+                <p>Sistem hanya mengizinkan L1 yang memang terdaftar sebagai manager user dari requester untuk melakukan approval tahap ini.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_atk_02" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_atk"/>
+        <field name="sequence">20</field>
+        <field name="name">Panduan ATK - GA Approve dan Release Stock</field>
+        <field name="menu_path">ATK / ATK Requests</field>
+        <field name="access_note">Role utama: GA.</field>
+        <field name="trigger_note">Dipakai setelah request ATK lolos approval L1.</field>
+        <field name="objective">Menjelaskan langkah GA saat approve permintaan dan mengurangi stok ATK.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: L1 Approved → GA Approved → Released.</p>
+                <ol>
+                    <li>Buka data yang statusnya <strong>L1</strong>.</li>
+                    <li>Review item yang diminta dan pastikan permintaan wajar.</li>
+                    <li>Klik <strong>GA Approve</strong> untuk mengubah status ke <strong>Approved</strong>.</li>
+                    <li>Setelah barang benar-benar dikeluarkan, buka lagi data status <strong>Approved</strong>.</li>
+                    <li>Klik <strong>Release ATK Stock</strong>.</li>
+                    <li>Sistem akan memeriksa ulang stok per item lalu otomatis mengurangi qty_on_hand pada stok ATK.</li>
+                </ol>
+                <p>Setelah release berhasil, status dokumen menjadi <strong>Released</strong>.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_app_duty_roster" model="pmt.user.guide.app">
+        <field name="sequence">50</field>
+        <field name="name">Duty Roaster</field>
+        <field name="code">DUTY_ROSTER</field>
+        <field name="module_name">duty_roster, employee_duty_roaster</field>
+        <field name="menu_root">Duty Roster</field>
+        <field name="audience">Service Manager, Manager, PSM, HR</field>
+        <field name="summary">Panduan penggunaan Duty Roster dari pembuatan roster, submit ke PSM, approval PSM, duplicate roster, sampai review warning employee.</field>
+        <field name="overview_html" type="html">
+            <div>
+                <p>Duty Roster dipakai untuk menyusun roster anggota tim dan memeriksa warning seperti kontrak yang hampir habis atau data employee yang berubah setelah sync.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_duty_roster_01" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_duty_roster"/>
+        <field name="sequence">10</field>
+        <field name="name">Panduan Duty Roster - Service Manager / Manager</field>
+        <field name="menu_path">Duty Roster / Duty Entries</field>
+        <field name="access_note">Role utama: Service Manager Duty Roster dan Manager Duty Roster.</field>
+        <field name="trigger_note">Dipakai saat atasan menyusun roster tim bulanan.</field>
+        <field name="objective">Menjelaskan cara membuat dan submit duty roster sampai masuk ke PSM.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Alur umum status</strong>: Draft → Submitted to PSM.</p>
+                <ol>
+                    <li>Buka menu <strong>Duty Roster &gt; Duty Entries</strong>.</li>
+                    <li>Buat data roster baru.</li>
+                    <li>Isi <strong>Submit Month</strong> dan <strong>Remarks / Task Description</strong>.</li>
+                    <li>Tambahkan anggota tim pada baris <strong>line_ids</strong>.</li>
+                    <li>Cek data seperti NIK, project code, region code, cluster code, phone, status employee, dan kelengkapan profile.</li>
+                    <li>Kalau ada perubahan data tertentu pada line, sistem bisa menuliskan kembali perubahan ke master employee saat submit.</li>
+                    <li>Klik <strong>Submit</strong>.</li>
+                </ol>
+                <p>Saat submit, sistem juga akan memeriksa employee yang kontraknya akan habis kurang dari 14 hari atau employee yang punya perubahan belum sinkron, lalu membuat warning.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="pmt_user_guide_flow_duty_roster_02" model="pmt.user.guide.flow">
+        <field name="app_id" ref="pmt_user_guide_app_duty_roster"/>
+        <field name="sequence">20</field>
+        <field name="name">Panduan Duty Roster - PSM Approver dan Duplicate Roster</field>
+        <field name="menu_path">Duty Roster / My PSM View atau Duty Entries</field>
+        <field name="access_note">Role utama: PSM Duty Roster. Fitur duplicate dipakai oleh Service Manager Duty Roster.</field>
+        <field name="trigger_note">Dipakai saat roster sudah diajukan ke PSM atau saat user ingin menyalin roster lama ke draft baru.</field>
+        <field name="objective">Menjelaskan approval PSM dan penggunaan duplicate roster.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Cara pakai oleh PSM</strong></p>
+                <ol>
+                    <li>Buka menu <strong>Duty Roster &gt; My PSM View</strong>.</li>
+                    <li>Cari data yang statusnya <strong>Submitted to PSM</strong>.</li>
+                    <li>Review submit month, service manager, dan daftar employee pada roster.</li>
+                    <li>Jika sudah sesuai, klik <strong>Approve Duty Roster</strong>.</li>
+                    <li>Status akan berubah menjadi <strong>Approved by PSM</strong>.</li>
+                </ol>
+                <p><strong>Cara pakai duplicate roster</strong></p>
+                <ol>
+                    <li>Buka roster lama yang ingin dijadikan template.</li>
+                    <li>Klik <strong>Duplicate</strong>.</li>
+                    <li>Sistem akan membuat salinan roster dengan status <strong>Draft</strong> beserta seluruh line employee.</li>
+                    <li>Edit submit month atau anggota tim bila ada perubahan, lalu submit kembali.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+</odoo>

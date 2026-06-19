@@ -1,0 +1,16 @@
+<odoo>
+    <record id="ics_stock_lot_sn_import_view_stock_move_operations_inherit" model="ir.ui.view">
+        <field name="name">ics_stock_lot_sn_import_view_stock_move_operations_inherit</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_stock_move_operations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <group string="Import Lot/SN">
+                    <div class="o_row">
+                        <button name="%(ics_stock_lot_sn_import.action_import_serial_numbers)d" string="Import" class="oe_highlight" type="action"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

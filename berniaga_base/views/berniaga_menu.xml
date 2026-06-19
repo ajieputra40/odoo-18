@@ -1,0 +1,4 @@
+<odoo>
+    <menuitem id="menu_berniaga_root" name="Berniaga Laundry" sequence="10"/>
+</odoo>
+

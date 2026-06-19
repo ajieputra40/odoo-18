@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="warranty_sync_queue_form_view" model="ir.ui.view">
+            <field name="name">warranty.sync.queue.form</field>
+            <field name="model">warranty.sync.queue</field>
+            <field name="arch" type="xml">
+                <form string="Warranty Sync Queue">
+                    <header>
+                        <button name="cron_dispatch_queue" string="Retry" type="object"/>
+                        <field name="state" widget="statusbar" statusbar_visible="pending,processing,done,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="customer_warranty_id"/>
+                            <field name="state"/>
+                            <field name="retry_count"/>
+                            <field name="last_error"/>
+                            <field name="next_run"/>
+                            <field name="atpm_warranty_id"/>
+                        </group>
+                        <group string="Payload">
+                            <field name="payload_json" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="warranty_sync_queue_tree_view" model="ir.ui.view">
+            <field name="name">warranty.sync.queue.tree</field>
+            <field name="model">warranty.sync.queue</field>
+            <field name="arch" type="xml">
+                <list string="Warranty Sync Queue" decoration-danger="state == 'failed'" decoration-muted="state == 'done'">
+                    <field name="customer_warranty_id"/>
+                    <field name="state"/>
+                    <field name="retry_count"/>
+                    <field name="next_run"/>
+                    <field name="atpm_warranty_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="warranty_sync_queue_action" model="ir.actions.act_window">
+            <field name="name">Warranty Sync Queue</field>
+            <field name="res_model">warranty.sync.queue</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="warranty_sync_queue_menu" name="Warranty Sync Queue" parent="menu_warranty_master_root" action="warranty_sync_queue_action" sequence="20"/>
+
+    </data>
+</odoo>

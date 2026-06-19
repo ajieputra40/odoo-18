@@ -1,0 +1,47 @@
+<odoo>
+  <!-- Tree view for Inactive Employees -->
+  <record id="view_inactive_employees_tree" model="ir.ui.view">
+    <field name="name">hr.employee.inactive.tree</field>
+    <field name="model">hr.employee</field>
+    <field name="arch" type="xml">
+      <list string="Inactive Employees">
+        <field name="name"/>
+        <field name="x_nik_karyawan"/>
+        <field name="x_project_code"/>
+        <field name="x_employee_status_actual"/>
+        <field name="work_email"/>
+        <field name="work_phone"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Search view for optional filtering (optional, but good to have) -->
+  <record id="view_inactive_employees_search" model="ir.ui.view">
+    <field name="name">hr.employee.inactive.search</field>
+    <field name="model">hr.employee</field>
+    <field name="arch" type="xml">
+      <search string="Search Inactive Employees">
+        <field name="name"/>
+        <field name="x_nik_karyawan"/>
+        <filter name="inactive" string="Inactive" domain="[('x_employee_status_actual', '=', 'Inactive')]"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_inactive_employees" model="ir.actions.act_window">
+    <field name="name">Inactive Employees</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('x_employee_status_actual', '=', 'Inactive')]</field>
+    <field name="view_id" ref="view_inactive_employees_tree"/>
+    <field name="search_view_id" ref="view_inactive_employees_search"/>
+  </record>
+
+  <!-- Menu item under the same parent -->
+  <menuitem id="menu_inactive_employees"
+            name="Inactive Employees"
+            parent="menu_duty_roster_root"
+            action="action_inactive_employees"
+            groups="duty_roster.duty_roster_psm_role,duty_roster.duty_roster_manager_role,duty_roster.duty_roster_sm_role"/>
+</odoo>

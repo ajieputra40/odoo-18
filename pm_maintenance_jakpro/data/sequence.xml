@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_pm_task" model="ir.sequence">
+        <field name="name">PM Task</field>
+        <field name="code">pm.task</field>
+        <field name="prefix">PM%(y)s%(month)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

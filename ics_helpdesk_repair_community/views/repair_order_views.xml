@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_repair_order_form_helpdesk" model="ir.ui.view">
+        <field name="name">repair.order.form.helpdesk.link</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button type="object"
+                        name="action_view_helpdesk_ticket"
+                        class="oe_stat_button"
+                        icon="fa-ticket"
+                        invisible="ticket_id == False">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Ticket</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="ticket_id" readonly="1" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_repair_order_tree_helpdesk" model="ir.ui.view">
+        <field name="name">repair.order.tree.helpdesk.link</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='schedule_date']" position="replace">
+                <field name="schedule_date" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_repair_order_history_tree" model="ir.ui.view">
+        <field name="name">repair.order.history.tree</field>
+        <field name="model">repair.order.history</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="schedule_date"/>
+                <field name="start_repair_date"/>
+                <field name="end_repair_date"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="lot_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+
+</odoo>

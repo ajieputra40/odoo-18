@@ -1,0 +1,21 @@
+{
+    'name': 'Duty Roster',
+    'version': '1.0',
+    'summary': 'Duty assignment and validation workflow for employees, managers, and PSM',
+    'category': 'Human Resources',
+    'depends': ['hr', 'mail', 'project', 'base', 'employee_duty_roaster', 'web'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'views/duty_roster_views.xml',
+        'views/duty_roster_warning_views.xml',
+        'views/duty_roster_line_whitelist_views.xml',
+        'views/duty_roster_blacklist_views.xml',
+        'views/duty_roster_inactive_employess_views.xml',
+        'views/duty_roster_monitoring_views.xml',
+        'views/duty_roster_psm_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

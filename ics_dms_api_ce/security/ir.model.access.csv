@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dms_api_company_user,dms_api_company_user,base.model_res_company,base.group_user,1,0,0,0
+access_dms_api_account_user,dms_api_account_user,account.model_account_account,base.group_user,1,0,0,0

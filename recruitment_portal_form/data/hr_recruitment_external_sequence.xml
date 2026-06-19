@@ -1,0 +1,11 @@
+<odoo>
+    <record id="seq_hr_recruitment_external" model="ir.sequence">
+        <field name="name">NIK Employee Sequence</field>
+        <field name="code">hr.recruitment.external.nik</field>
+        <field name="prefix"></field> <!-- no prefix -->
+        <field name="padding">0</field> <!-- no leading zeros -->
+        <field name="number_next">1328889</field> <!-- starting number -->
+        <field name="number_increment">1</field>
+        <field name="implementation">no_gap</field>
+    </record>
+</odoo>

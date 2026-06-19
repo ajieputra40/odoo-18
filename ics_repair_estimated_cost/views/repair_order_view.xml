@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_repair_order_form_estimated_cost" model="ir.ui.view">
+            <field name="name">repair.order.form.estimated.cost</field>
+            <field name="model">repair.order</field>
+            <field name="inherit_id" ref="repair.view_repair_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/group/group/field[@name='schedule_date']" position="after">
+                    <field name="start_repair_date" readonly="1"/>
+                    <field name="end_repair_date" readonly="1"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Estimated Cost">
+                        <field name="estimated_cost_ids" force_save="1" readonly="1">
+                            <list editable="bottom">
+                                <field name="product_id" force_save="1" readonly="1"/>
+                                <field name="demand" force_save="1" readonly="1"/>
+                                <field name="uom_id" force_save="1" readonly="1"/>
+                                <field name="is_warranty" force_save="1" readonly="1"/>
+                                <field name="unit_price" force_save="1" readonly="1"/>
+                                <field name="tax_ids" widget="many2many_tags" force_save="1" readonly="1"/>
+                                <field name="amount" force_save="1" readonly="1"/>
+                            </list>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="amount_untaxed_estimated"/>
+                            <field name="amount_tax_estimated"/>
+                            <field name="amount_total_estimated" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_repair_order_tree" model="ir.ui.view">
+            <field name="name">repair.order.tree.helpdesk.link</field>
+            <field name="model">repair.order</field>
+            <field name="inherit_id" ref="repair.view_repair_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='schedule_date']" position="after">
+                    <field name="start_repair_date"/>
+                    <field name="end_repair_date"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,52 @@
+<odoo>
+  <record id="rule_hr_wf_mpd_employee_own_and_reviewer" model="ir.rule">
+      <field name="name">Users see own and assigned MPD requests</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+          ['|', '|',
+              ('employee_id.user_id', '=', user.id),
+              ('l1_user_id', '=', user.id),
+              ('l2_user_id', '=', user.id)
+          ]
+      </field>
+  </record>
+
+  <record id="rule_hr_wf_mpd_hr_region" model="ir.rule">
+      <field name="name">HR Region can see all data on MPD</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('hr_wf_mpd.group_hr_region'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_mpd_logistics" model="ir.rule">
+      <field name="name">Logistics can see all data on MPD</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('hr_wf_mpd.group_logistics'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_mpd_it" model="ir.rule">
+      <field name="name">IT can see all data on MPD</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('hr_wf_mpd.group_it'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_mpd_ir" model="ir.rule">
+      <field name="name">IR can see all stage on kontrak</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  <record id="rule_hr_wf_mpd_admin_project" model="ir.rule">
+      <field name="name">Admin Project can see all data on MPD</field>
+      <field name="model_id" ref="model_hr_workflow_mpd"/>
+      <field name="groups" eval="[(4, ref('hr_wf_super_admin.group_admin_project'))]"/>
+      <field name="domain_force">[(1,'=',1)]</field>
+  </record>
+
+  
+
+</odoo>

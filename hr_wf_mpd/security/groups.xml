@@ -1,0 +1,14 @@
+<odoo>
+  <record id="group_hr_region" model="res.groups">
+    <field name="name">HR Region</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+  <record id="group_logistics" model="res.groups">
+    <field name="name">Logistics</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+  <record id="group_it" model="res.groups">
+    <field name="name">IT</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+</odoo>

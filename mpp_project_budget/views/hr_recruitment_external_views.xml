@@ -1,0 +1,33 @@
+<odoo>
+    <record id="view_form_hr_recruitment_external_mpp" model="ir.ui.view">
+        <field name="name">hr.recruitment.external.form.mpp</field>
+        <field name="model">hr.recruitment.external</field>
+        <field name="inherit_id" ref="recruitment_portal_form.view_form_hr_recruitment_external"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[field[@name='offer_letter_number']]" position="after">
+                <group string="MPP Budget Control">
+                    <field name="mpp_project_id" options="{'no_create': True}"/>
+                    <field name="mpp_position_line_id" options="{'no_create': True}"/>
+                    <field name="mpp_gross_budget_per_head" readonly="1"/>
+                    <field name="mpp_salary_offer"/>
+                    <field name="mpp_reserved_amount"/>
+                    <field name="mpp_budget_state" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tree_hr_recruitment_external_mpp" model="ir.ui.view">
+        <field name="name">hr.recruitment.external.tree.mpp</field>
+        <field name="model">hr.recruitment.external</field>
+        <field name="inherit_id" ref="recruitment_portal_form.view_tree_hr_recruitment_external"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_code_id']" position="after">
+                <field name="mpp_project_id" optional="show"/>
+                <field name="mpp_position_line_id" optional="show"/>
+                <field name="mpp_gross_budget_per_head" optional="show"/>
+                <field name="mpp_budget_state" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

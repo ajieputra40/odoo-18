@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pm_site_maintenance" model="ir.actions.report">
+        <field name="name">SITE MAINTENANCE DOCUMENT</field>
+        <field name="model">pm.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pm_maintenance_jakpro.report_pm_site_maintenance_doc</field>
+        <field name="print_report_name">'SITE_MAINTENANCE_%s' % (object.name)</field>
+        <field name="paperformat_id" ref="pm_maintenance_jakpro.paperformat_pm_task_portrait"/>
+    </record>
+
+    <record id="action_report_pm_lampiran_telkom" model="ir.actions.report">
+        <field name="name">LAMPIRAN DOKUMENTASI PEKERJAAN TELKOM</field>
+        <field name="model">pm.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pm_maintenance_jakpro.report_pm_lampiran_telkom_doc</field>
+        <field name="print_report_name">'LAMPIRAN_TELKOM_%s' % (object.name)</field>
+        <field name="paperformat_id" ref="pm_maintenance_jakpro.paperformat_pm_task_portrait"/>
+    </record>
+</odoo>
+

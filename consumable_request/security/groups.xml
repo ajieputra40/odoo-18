@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+        <!-- <record model="res.groups" id="group_requester">
+           <field name="name">Requester</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       <record model="res.groups" id="group_project_controller">
+           <field name="name">Project Controller</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       <record model="res.groups" id="group_procurement">
+           <field name="name">Procurement</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       <record model="res.groups" id="group_logistic">
+           <field name="name">Logistic</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record> -->
+
+       <record model="res.groups" id="group_consumable_request_user">
+           <field name="name">Consumable Request User</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       <record model="res.groups" id="group_consumable_request_admin">
+           <field name="name">Consumable Request Admin</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       <record model="res.groups" id="group_consumable_request_jbp_admin">
+           <field name="name">Consumable Request JBP Admin</field>
+           <field name="category_id" ref="base.module_category_hidden"/>
+       </record>
+
+       
+   </data>
+</odoo>

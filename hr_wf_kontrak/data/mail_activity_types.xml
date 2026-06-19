@@ -1,0 +1,7 @@
+<odoo>
+  <!-- Example custom activity type if you want -->
+  <!-- <record id="mail_activity_type_kontrak" model="mail.activity.type">
+    <field name="name">Kontrak Task</field>
+    <field name="category">todo</field>
+  </record> -->
+</odoo>

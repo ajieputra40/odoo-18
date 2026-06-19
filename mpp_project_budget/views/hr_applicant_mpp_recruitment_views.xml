@@ -1,0 +1,36 @@
+<odoo>
+    <record id="hr_applicant_view_form_mpp_recruitment" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.mpp.recruitment</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="mpp_can_prepare_recruitment_form" invisible="1"/>
+                <button
+                    name="action_prepare_recruitment_form"
+                    type="object"
+                    string="Send Recruitment Form"
+                    class="btn-primary"
+                    invisible="not mpp_can_prepare_recruitment_form"/>
+                <button
+                    name="action_send_recruitment_form_email"
+                    type="object"
+                    string="Email Link"
+                    class="btn-secondary"
+                    invisible="not mpp_can_prepare_recruitment_form"/>
+                <button
+                    name="action_send_recruitment_form_whatsapp"
+                    type="object"
+                    string="WhatsApp Link"
+                    class="btn-secondary"
+                    invisible="not mpp_can_prepare_recruitment_form"/>
+            </xpath>
+            <xpath expr="//div[@class='oe_title pe-0']" position="after">
+                <group invisible="not recruitment_external_id">
+                    <field name="recruitment_external_id" readonly="1"/>
+                    <field name="recruitment_form_url" widget="url" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

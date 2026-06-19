@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="menu_berniaga_tenant_management" name="Tenant Management" parent="berniaga_base.menu_berniaga_root" sequence="10"/>
+    <menuitem id="menu_berniaga_tenants" name="Tenants" parent="menu_berniaga_tenant_management" action="action_berniaga_tenant" sequence="10"/>
+    <menuitem id="menu_berniaga_packages" name="Packages" parent="menu_berniaga_tenant_management" action="action_berniaga_tenant_package" sequence="20"/>
+</odoo>
+

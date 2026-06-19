@@ -1,0 +1,156 @@
+MAN POWER PLANNING (MPP) END-TO-END FLOW
+
+1. Master Data Setup
+- Admin or authorized MPP user opens MPP > Master Data.
+- User creates Business Unit records.
+- User creates Customer records.
+- User creates Region records.
+- Each master data contains code, name, dimension value type, totaling, blocked flag, and additional details.
+- Blocked master data is not used for new project planning.
+
+2. PMO Creates MPP Project
+- PMO opens MPP > Project Budget.
+- PMO creates a project.master record.
+- PMO fills company, business unit, customer, region, project code, project name, requester, department, manager, dates, SLA days, and total project budget.
+- Department can auto-fill from PMO requester employee department.
+- System calculates project duration in months.
+- PMO saves the project as Draft.
+
+3. PMO Adds Position Plan
+- PMO adds position plan lines manually, or clicks Import Position Plan.
+- If importing, PMO downloads CSV template, fills the data, uploads CSV, and imports.
+- Each position line defines department, designation, position, employment type, recruiter, requested quantity, budget per head, SLA days, and notes.
+- System calculates monthly budget and total line budget.
+- System validates requested quantity and budget values.
+
+4. Budget Validation Before Submission
+- System compares total position line budget against total project budget.
+- If line budget is over project budget, PMO must adjust lines or total project budget.
+- PMO cannot submit invalid planning.
+
+5. PMO Submits MPP
+- PMO clicks Submit MPP.
+- Status changes from Draft to Submitted.
+- Submitted MPP waits for approval.
+
+6. MPP Approval
+- Approver reviews project, position plan, total budget, budget availability, SLA, and notes.
+- Approver clicks Approve MPP.
+- Status changes from Submitted to Approved.
+
+7. Start Recruitment
+- PMO or authorized user clicks Start Recruitment.
+- System sets recruitment start date if it is empty.
+- System calculates project SLA deadline.
+- System syncs SLA start date and SLA days to each position line.
+- System creates or updates hr.job postings from MPP position lines.
+- Status changes to In Recruitment.
+
+8. Job Posting and Applicant Flow
+- HR/recruiter uses the generated hr.job.
+- Applicant enters recruitment pipeline.
+- Applicant is linked to MPP project and MPP position line through the generated job.
+- HR processes applicant through recruitment stages.
+
+9. Second Interview Stage
+- Applicant reaches Second Interview.
+- HR fills applicant cost / salary cost.
+- This value is used for MPP budget checking.
+
+10. Contract Proposal Stage and Budget Reservation
+- HR moves applicant from Second Interview to Contract Proposal.
+- System checks project available budget and position line available budget.
+- If budget is enough:
+  system reserves applicant budget.
+  applicant can continue.
+- If budget is not enough:
+  system shows over-budget warning.
+  HR can return applicant to Second Interview and adjust.
+  HR can request over-budget approval from PMO.
+
+11. Over-Budget Approval
+- HR submits over-budget request.
+- PMO Approver opens MPP > Over Budget Approvals.
+- PMO Approver reviews request, applicant cost, current budget, and over-budget amount.
+- If approved:
+  project total budget increases.
+  available budget recomputes.
+  HR can continue applicant.
+- If rejected:
+  HR must stop or adjust the candidate/process.
+
+12. Send Recruitment Form
+- At Contract Proposal stage, HR clicks Send Recruitment Form.
+- System creates or updates hr.recruitment.external.
+- System generates tokenized recruitment form URL.
+- HR can send the URL by email or WhatsApp.
+- Applicant fills personal data and required recruitment information in the public portal.
+
+13. HR Creates Odoo User and Employee
+- HR reviews completed recruitment form.
+- HR clicks Add Employee on Odoo.
+- System creates or updates res.users using NIK as login.
+- System creates or updates hr.employee.
+- System links employee to MPP project and MPP position line.
+- System stores MPP budget/salary information on employee.
+- System marks recruitment budget as consumed.
+- Position line hired quantity increases.
+- Still searching quantity decreases.
+
+14. MPP Fulfillment Monitoring
+- PMO and HR monitor MPP Dashboard.
+- Dashboard shows budget, SLA status, hired quantity, remaining positions, and fulfillment status.
+- User can group dashboard by company, business unit, customer, region, and project code.
+- If all position lines are fully hired:
+  project SLA status becomes Fulfilled.
+  position fulfillment status becomes Fulfilled.
+
+15. Employee Resignation and Exit Clearance
+- Employee resigns and enters exit clearance workflow.
+- Exit clearance follows Logistics, IT, GA, Payroll if needed, and IR final process.
+- IR generates/syncs Paklaring to GreatDay.
+
+16. MPP Budget Release on Exit
+- After GreatDay Paklaring sync succeeds, system releases the employee from MPP.
+- Employee mpp_is_active becomes False.
+- Employee no longer counts as hired on the MPP position line.
+- Linked MPP recruitment budget is released.
+- Project available budget increases again based on the employee MPP budget.
+- Position line becomes open again.
+
+17. Replacement SLA
+- When resigned employee is released from MPP, system starts replacement SLA on the affected position line.
+- Project original SLA is not reset.
+- Replacement SLA is tracked separately on the position line.
+- HR must hire replacement within replacement SLA deadline.
+- Dashboard and position line show replacement SLA status and overdue days.
+
+18. Replacement Hiring
+- HR continues recruitment for the reopened position.
+- New applicant follows the same flow:
+  recruitment stages,
+  budget check,
+  recruitment form,
+  employee creation.
+- When replacement employee is created:
+  position line hired quantity increases again.
+  replacement SLA becomes Fulfilled if requested quantity is fully filled.
+  available budget and consumed budget update again.
+
+19. MPP Closure
+- When project manpower is fulfilled and no further hiring/replacement is required, PMO can close the MPP project.
+- Closed project can reopen to In Recruitment if an employee resigns and replacement is required.
+
+20. Management Dashboard Review
+- Management opens MPP Dashboard.
+- Default drilldown is:
+  Company > Business Unit > Customer > Region > Project Code
+- Management reviews:
+  total budget,
+  consumed budget,
+  available budget,
+  over-budget amount,
+  SLA status,
+  SLA overdue days,
+  fulfillment status.
+- Budget and SLA colors help management identify issues quickly.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_certificate_basic_electrical" model="ir.actions.report">
+        <field name="name">Basic Electrical Certificate</field>
+        <field name="model">training.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">training_certificate.report_certificate_basic_electrical</field>
+        <field name="report_file">training_certificate.report_certificate_basic_electrical</field>
+        <field name="binding_model_id" ref="model_training_certificate"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'BE-%s' % (object.certificate_number)</field>
+        <field name="paperformat_id" ref="training_certificate.paperformat_certificate_landscape"/>
+    </record>
+</odoo>

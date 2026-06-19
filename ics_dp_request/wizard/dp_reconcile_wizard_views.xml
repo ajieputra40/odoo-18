@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_dp_reconcile_wizard_form" model="ir.ui.view">
+    <field name="name">dp.reconcile.wizard.form</field>
+    <field name="model">dp.reconcile.wizard</field>
+    <field name="arch" type="xml">
+      <form string="DP Reconcile">
+        <group>
+          <field name="sale_ids" widget="many2many_tags" invisible="1"/>
+        </group>
+        <field name="line_ids">
+          <list editable="bottom" create="true" delete="true" edit="true">
+            <field name="so_downpayment_id"
+                   domain="[('partner_id', '=', parent.partner_id),
+                            ('is_reconcile', '=', False),
+                            ('sale_order_id', 'in', parent.sale_ids),
+                          ]"
+                   options="{'no_open': True, 'no_create': True}"/>
+            <field name="sale_order_id" readonly="1"/>
+            <field name="partner_id" readonly="1"/>
+            <field name="amount" widget="monetary" readonly="1"/>
+            <field name="currency_id" invisible="1" readonly="1"/>
+            <field name="invoice_id" invisible="1" readonly="1"/>
+          </list>
+        </field>
+
+        <group class="oe_subtotal_footer oe_right">
+          <field name="currency_id" invisible="1"/>
+          <div class="oe_subtotal_footer_separator oe_inline">
+            <label for="total_amount"/>
+          </div>
+          <field name="total_amount"
+                 nolabel="1"
+                 class="oe_subtotal_footer_separator"
+                 widget="monetary"
+                 options="{'currency_field': 'currency_id'}"
+                 readonly="1"/>
+        </group>
+
+        <field name="invoice_id" options="{'no_create': True}" invisible="1"/>
+
+        <footer>
+          <button string="Reconcile" type="object" name="action_reconcile" class="btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

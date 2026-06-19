@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_wf_sp_user,hr.workflow.sp user,model_hr_workflow_sp,base.group_user,1,1,1,1
+access_hr_wf_sp_ir,hr.workflow.sp IR,model_hr_workflow_sp,hr_wf_kontrak.group_ir,1,1,1,1
+access_hr_wf_sp_admin_project,hr.workflow.sp Admin Project,model_hr_workflow_sp,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_sp_cancel_wizard,access_sp_cancel_wizard,model_hr_workflow_sp_cancel_wizard,base.group_user,1,1,1,1

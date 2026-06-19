@@ -1,0 +1,18 @@
+<odoo>
+    <menuitem id="menu_idp_e_opex_admin_root" name="Continental Power E-OPEX" sequence="87" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_field_root" name="Continental Power E-OPEX Field Team" sequence="88" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+
+    <menuitem id="menu_idp_e_opex_user_request" name="User Request" parent="menu_idp_e_opex_admin_root" action="action_idp_opex_request_user_request" sequence="10" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_transfer" name="Transfer" parent="menu_idp_e_opex_admin_root" action="action_idp_opex_request_transfer" sequence="20" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_expense" name="Expense" parent="menu_idp_e_opex_admin_root" action="action_idp_opex_request_expense" sequence="30" groups="idp_e_opex.group_idp_e_opex_admin"/>
+
+    <menuitem id="menu_idp_e_opex_master" name="Master Data" parent="menu_idp_e_opex_admin_root" sequence="40" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_master_activity" name="Activity" parent="menu_idp_e_opex_master" action="action_idp_opex_activity" sequence="41" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_master_expense_type" name="Expense Type" parent="menu_idp_e_opex_master" action="action_idp_opex_expense_type" sequence="42" groups="idp_e_opex.group_idp_e_opex_admin"/>
+    <menuitem id="menu_idp_e_opex_master_period" name="Period" parent="menu_idp_e_opex_master" action="action_idp_opex_period" sequence="43" groups="idp_e_opex.group_idp_e_opex_admin"/>
+
+    <menuitem id="menu_idp_e_opex_field_request" name="Request Menu" parent="menu_idp_e_opex_field_root" action="action_idp_opex_field_request" sequence="10" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+    <menuitem id="menu_idp_e_opex_field_settlement" name="Settlement Menu" parent="menu_idp_e_opex_field_root" action="action_idp_opex_field_settlement" sequence="20" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+    <menuitem id="menu_idp_e_opex_field_history" name="History" parent="menu_idp_e_opex_field_root" action="action_idp_opex_field_history" sequence="30" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+    <menuitem id="menu_idp_e_opex_field_notification" name="Notification" parent="menu_idp_e_opex_field_root" action="action_idp_opex_field_notification" sequence="40" groups="idp_e_opex.group_idp_e_opex_field_team"/>
+</odoo>

@@ -1,0 +1,42 @@
+<odoo>
+  <record id="view_hr_greatday_company_list" model="ir.ui.view">
+    <field name="name">hr.greatday.company.list</field>
+    <field name="model">hr.greatday.company</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_hr_greatday_company_form" model="ir.ui.view">
+    <field name="name">hr.greatday.company.form</field>
+    <field name="model">hr.greatday.company</field>
+    <field name="arch" type="xml">
+      <form string="GreatDay Company">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_hr_greatday_company" model="ir.actions.act_window">
+    <field name="name">GreatDay Companies</field>
+    <field name="res_model">hr.greatday.company</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_hr_greatday_company"
+            name="GreatDay Companies"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_greatday_company"
+            sequence="95"
+            groups="hr_wf_mpd.group_hr_region,hr_wf_kontrak.group_ir,base.group_system"/>
+</odoo>

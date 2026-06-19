@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="warranty_claim_odometer_wizard_form_view" model="ir.ui.view">
+            <field name="name">warranty.claim.odometer.wizard.form</field>
+            <field name="model">warranty.claim.odometer.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Odometer Check">
+                    <group>
+                        <field name="claim_ids" invisible="1"/>
+                        <field name="odometer_actual_km"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_warranty_claim_odometer_wizard" model="ir.actions.act_window">
+            <field name="name">Odometer Check</field>
+            <field name="res_model">warranty.claim.odometer.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="ics_warranty_management.model_warranty_claim_request"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+    </data>
+</odoo>

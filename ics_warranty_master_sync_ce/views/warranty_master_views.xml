@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_warranty_master_root" name="Warranty Master" parent="ics_atpm_dms_ee_dms.menu_ics_dms_root" sequence="1"/>
+    </data>
+</odoo>

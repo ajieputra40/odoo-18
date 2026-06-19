@@ -1,0 +1,34 @@
+<odoo>
+  <record id="view_greatday_log_list" model="ir.ui.view">
+    <field name="name">hr.greatday.log.list</field>
+    <field name="model">hr.greatday.log</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="create_date"/>
+        <field name="transaction_type"/>
+        <field name="employee_id"/>
+        <field name="status_state"/>
+        <field name="duration_seconds"/>
+        <button name="action_retry"
+                type="object"
+                string="Retry"
+                invisible="status_state != 'failed'"
+                class="btn-primary"/>
+      </list>
+    </field>
+  </record>
+  
+  <record id="action_hr_greatday_log" model="ir.actions.act_window">
+    <field name="name">GreatDay API Logs</field>
+    <field name="res_model">hr.greatday.log</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_hr_greatday_log"
+            name="API Logs"
+            parent="menu_hr_gdh_dashboard_root"
+            action="action_hr_greatday_log"
+            sequence="10"
+            groups="base.group_system"/>
+            
+</odoo>

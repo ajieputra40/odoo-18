@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_wf_atk_user,atk user,model_hr_wf_atk_request,base.group_user,1,1,1,0
+access_hr_wf_atk_l1,atk l1,model_hr_wf_atk_request,base.group_user,1,1,0,0
+access_hr_wf_atk_ga,atk ga,model_hr_wf_atk_request,hr_wf_reimbursement.group_ga,1,1,1,0
+access_hr_wf_atk_admin_project,atk admin project,model_hr_wf_atk_request,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_hr_wf_atk_stock_user,atk stock user,model_hr_wf_atk_stock,base.group_user,1,0,0,0
+access_hr_wf_atk_stock_ga,atk stock ga,model_hr_wf_atk_stock,hr_wf_reimbursement.group_ga,1,1,1,1
+access_hr_wf_atk_line_user,atk line user,model_hr_wf_atk_request_line,base.group_user,1,1,1,0
+access_hr_wf_atk_line_ga,atk line ga,model_hr_wf_atk_request_line,hr_wf_reimbursement.group_ga,1,1,1,0

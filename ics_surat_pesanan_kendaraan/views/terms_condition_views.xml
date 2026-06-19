@@ -1,0 +1,46 @@
+<odoo>
+
+    <record model="ir.ui.view" id="ics_spk_terms_condition_list">
+        <field name="name">ics.spk.group.view.list</field>
+        <field name="model">terms.condition</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" string="Name"/>
+                <field name="type" string="Type"/>
+                <field name="company_id" string="Company" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ics_spk_terms_condition_form">
+        <field name="name">ics.spk.group.view.form</field>
+        <field name="model">terms.condition</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" required="1" string="Name"/>
+                    <field name="type" required="1" string="Type"/>
+                    <field name="company_id" string="Company" groups="base.group_multi_company"/>
+                </group>
+                <notebook>
+                    <page name="content" string="Content">
+                        <field name="content" required="1"/>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="ics_spk_terms_condition_action_window">
+        <field name="name">Terms &amp; Condition Description</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">terms.condition</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem name="Terms &amp; Condition Description"
+              id="menu_terms_condition"
+              parent="sale.menu_sale_config"
+              action="ics_spk_terms_condition_action_window"
+              sequence="25"/>
+</odoo>

@@ -1,0 +1,16 @@
+<odoo>
+    <record id="module_category_idp_e_opex" model="ir.module.category">
+        <field name="name">Continental Power E-OPEX</field>
+        <field name="sequence">46</field>
+    </record>
+
+    <record id="group_idp_e_opex_admin" model="res.groups">
+        <field name="name">Continental Power E-OPEX Admin</field>
+        <field name="category_id" ref="idp_e_opex.module_category_idp_e_opex"/>
+    </record>
+
+    <record id="group_idp_e_opex_field_team" model="res.groups">
+        <field name="name">Continental Power E-OPEX Field Team</field>
+        <field name="category_id" ref="idp_e_opex.module_category_idp_e_opex"/>
+    </record>
+</odoo>

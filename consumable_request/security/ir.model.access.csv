@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_consumable_request_user,access.consumable.request,model_consumable_request,,1,1,1,0
+access_consumable_request_line_user,access.consumable.request.line,model_consumable_request_line,,1,1,1,0
+access_consumable_item_user,access_consumable_item_user,model_consumable_item,base.group_user,1,1,1,1
+access_consumable_request_line_user,access_consumable_request_line_user,model_consumable_request_line,base.group_user,1,1,1,1
+access_consumable_request_admin,access_consumable_request_admin,model_consumable_request_admin,base.group_user,1,1,0,0
+access_consumable_request_jbp_admin,access_consumable_request_jbp_admin,model_consumable_request_jbp_admin,base.group_user,1,1,0,0
+access_project_area_user,access_project_area_user,model_project_area,base.group_user,1,1,1,1

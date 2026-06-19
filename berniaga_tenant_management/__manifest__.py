@@ -1,0 +1,21 @@
+{
+    "name": "Berniaga Laundry Tenant Management",
+    "version": "18.0.1.0.0",
+    "category": "Services/Laundry",
+    "summary": "Master database tenant and subscription management for Berniaga Laundry",
+    "license": "LGPL-3",
+    "depends": ["berniaga_base", "mail", "website"],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/berniaga_tenant_sequence.xml",
+        "data/berniaga_tenant_package_data.xml",
+        "data/website_menu.xml",
+        "data/ir_cron.xml",
+        "views/berniaga_tenant_package_views.xml",
+        "views/berniaga_tenant_views.xml",
+        "views/website_trial_templates.xml",
+        "views/berniaga_tenant_menus.xml",
+    ],
+    "application": False,
+    "installable": True,
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="action_dms_dealer_company" model="ir.actions.act_window">
+    <field name="name">Dealer Companies</field>
+    <field name="res_model">dms.dealer.company</field>
+    <field name="view_mode">list,form</field>
+    <field name="views" eval="[(ref('ics_dms_dealer_ee.view_dms_dealer_company_list'),'list'),
+                               (ref('ics_dms_dealer_ee.view_dms_dealer_company_form'),'form')]"/>
+  </record>
+</odoo>

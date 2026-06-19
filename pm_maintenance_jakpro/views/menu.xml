@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="pm_menu_root" name="PM Maintenance" sequence="10" groups="base.group_user"/>
+
+    <menuitem id="pm_menu_config" name="Configuration" parent="pm_menu_root" sequence="90"/>
+
+    <menuitem id="pm_menu_task" name="Tasks" parent="pm_menu_root" action="action_pm_task" sequence="10"/>
+    <menuitem id="pm_menu_site" name="Sites" parent="pm_menu_root" action="action_pm_site" sequence="20"/>
+    <menuitem id="pm_menu_type" name="Types" parent="pm_menu_config" action="action_pm_type" sequence="10"/>
+    <menuitem id="pm_menu_operator" name="Operators" parent="pm_menu_config" action="action_pm_operator" sequence="20"/>
+    <menuitem id="pm_menu_lampiran" name="Lampiran Groups" parent="pm_menu_root" action="action_pm_lampiran_group" sequence="30"/>
+</odoo>

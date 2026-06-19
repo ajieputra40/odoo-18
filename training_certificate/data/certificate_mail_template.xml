@@ -1,0 +1,41 @@
+<odoo>
+    <record id="mail_template_certificate" model="mail.template">
+        <field name="name">Training Certificate Email</field>
+        <field name="model_id" ref="model_training_certificate"/>
+        <field name="subject">Your Certificate</field>
+        <field name="email_from">"Training Team" &lt;no-reply@pmt.co.id&gt;</field>
+        <field name="email_to">{{object.participant_email}}</field>
+        <field name="body_html">
+            <![CDATA[
+            <p>Dear <strong><t t-out="object.participant_name"/></strong>,</p>
+
+            <p>Congratulations on completing the training. Below are your certificate details:</p>
+
+            <table border="0" cellpadding="2" cellspacing="0">
+                <tr><td><strong>Nama Lengkap:</strong></td><td><t t-out="object.participant_name"/></td></tr>
+                <tr><td><strong>No. Sertifikat:</strong></td><td><t t-out="object.certificate_number"/></td></tr>
+                <tr><td><strong>Perusahaan:</strong></td><td><t t-out="object.training_company"/></td></tr>
+                <tr><td><strong>Periode:</strong></td><td><t t-out="object.training_date_start"/> s.d. <t t-out="object.training_date_end"/></td></tr>
+                <tr><td><strong>Nilai:</strong></td><td><t t-out="object.training_score"/></td></tr>
+                <tr><td><strong>Hasil:</strong></td><td><t t-out="object.training_result"/></td></tr>
+            </table>
+
+            <p>
+                You can validate and view your certificate via the link below:<br/>
+                <a t-att-href="object.qr_code_url" target="_blank"><t t-out="object.qr_code_url"/></a>
+            </p>
+
+            <p>
+                Or scan the QR code below:
+            </p>
+
+            <p>
+                <img t-if="object.qr_image" t-att-src="'data:image/png;base64,%s' % object.qr_image.decode('utf-8')" width="150"/>
+            </p>
+
+            <p>Best regards,<br/><strong>Training Team</strong></p>
+            ]]>
+        </field>
+
+    </record>
+</odoo>

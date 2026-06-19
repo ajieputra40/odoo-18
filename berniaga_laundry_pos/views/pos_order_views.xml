@@ -1,0 +1,26 @@
+<odoo>
+    <record id="pos_order_view_form_inherit_berniaga" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.berniaga</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group" position="inside">
+                <field name="laundry_order_id"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_create_laundry_order" type="object" string="Create Laundry Order" class="btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_order_view_tree_inherit_berniaga" model="ir.ui.view">
+        <field name="name">pos.order.list.inherit.berniaga</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree | //list" position="inside">
+                <field name="laundry_order_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

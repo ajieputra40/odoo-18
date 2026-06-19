@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_customer_warranty" model="ir.sequence">
+        <field name="name">Customer Warranty</field>
+        <field name="code">customer.warranty</field>
+        <field name="prefix">CW%(y)s</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_warranty_claim_request" model="ir.sequence">
+        <field name="name">Warranty Claim Request</field>
+        <field name="code">warranty.claim.request</field>
+        <field name="prefix">WCR%(y)s</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

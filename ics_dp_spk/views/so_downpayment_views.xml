@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_so_downpayment_form_inherit" model="ir.ui.view">
+        <field name="name">so.downpayment.form.inherit</field>
+        <field name="model">so.downpayment</field>
+        <field name="inherit_id" ref="ics_dp_request.view_so_downpayment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_id']" position="after">
+                <field name="spk_no" force_save="1" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_so_downpayment_form_pop_up_inherit" model="ir.ui.view">
+        <field name="name">so.downpayment.form.pop.up.inherit</field>
+        <field name="model">so.downpayment</field>
+        <field name="inherit_id" ref="ics_dp_request.view_so_downpayment_form_pop_up"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_id']" position="after">
+                <field name="spk_no" force_save="1" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_so_downpayment_form_pop_up_inherit_btns" model="ir.ui.view">
+        <field name="name">so.downpayment.form.pop.up.inherit.buttons</field>
+        <field name="model">so.downpayment</field>
+        <field name="inherit_id" ref="ics_dp_request.view_so_downpayment_form_pop_up"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <footer>
+                    <button string="Save"
+                            class="btn-primary"
+                            special="save"/>
+
+                    <button name="button_to_approve"
+                            type="object"
+                            string="Submit"
+                            class="oe_highlight"
+                            />
+
+                    <button string="Discard"
+                            special="cancel"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+</odoo>

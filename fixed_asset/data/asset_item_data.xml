@@ -1,0 +1,326 @@
+<odoo>
+
+    <!-- ========================= -->
+    <!-- APD -->
+    <!-- ========================= -->
+    <record id="item_apd_first_aid_kit" model="asset.item">
+        <field name="name">First Aid Kit</field>
+        <field name="code">FIRST_AID_KIT</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_first_aid_cert" model="asset.item">
+        <field name="name">First Aid Certificate</field>
+        <field name="code">FIRST_AID_CERT</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_wah_cert" model="asset.item">
+        <field name="name">WAH Certificate</field>
+        <field name="code">WAH_CERT</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_electrical_cert" model="asset.item">
+        <field name="name">Electrical Certificate</field>
+        <field name="code">ELECTRICAL_CERT</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_hw_pass_id" model="asset.item">
+        <field name="name">HW PASS ID</field>
+        <field name="code">HW_PASS_ID</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_safety_shoes" model="asset.item">
+        <field name="name">Safety Shoes (SNI)</field>
+        <field name="code">SAFETY_SHOES</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_ground_helmet" model="asset.item">
+        <field name="name">Safety Ground Helmet</field>
+        <field name="code">SAFETY_GROUND_HELMET</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_climbing_helmet" model="asset.item">
+        <field name="name">Safety Climbing Helmet</field>
+        <field name="code">SAFETY_CLIMBING_HELMET</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_safety_vest" model="asset.item">
+        <field name="name">Safety Vest</field>
+        <field name="code">SAFETY_VEST</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_leather_gloves" model="asset.item">
+        <field name="name">Leather Gloves (Climbing Gloves Rubber)</field>
+        <field name="code">LEATHER_GLOVES</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_carabiner" model="asset.item">
+        <field name="name">Carabiner (Attached on Lanyard)</field>
+        <field name="code">CARABINER</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_webbing_rope" model="asset.item">
+        <field name="name">Webbing Rope (3 Meter)</field>
+        <field name="code">WEBBING_ROPE</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_goggle" model="asset.item">
+        <field name="name">Goggle Safety</field>
+        <field name="code">GOGGLE_SAFETY</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_head_lamp" model="asset.item">
+        <field name="name">Head Lamp</field>
+        <field name="code">HEAD_LAMP</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_tarpaulin" model="asset.item">
+        <field name="name">Tarpaulin</field>
+        <field name="code">TARPAULIN</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_single_lanyard" model="asset.item">
+        <field name="name">Single Positioning Lanyard</field>
+        <field name="code">SINGLE_POSITIONING_LANYARD</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_site_sign" model="asset.item">
+        <field name="name">Site Sign / Banner / Barricade Line</field>
+        <field name="code">SITE_SIGN</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_police_line" model="asset.item">
+        <field name="name">Police Line (@50 Meter)</field>
+        <field name="code">POLICE_LINE</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_full_body" model="asset.item">
+        <field name="name">Full Body Harness</field>
+        <field name="code">FULL_BODY_HARNESS</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <record id="item_apd_double_shock" model="asset.item">
+        <field name="name">Double Shock Absorbing Lanyard</field>
+        <field name="code">DOUBLE_SHOCK_LANYARD</field>
+        <field name="category_id" ref="fixed_asset.cat_apd"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- BASIC TOOLS -->
+    <!-- ========================= -->
+    <record id="item_basic_tools_box" model="asset.item">
+        <field name="name">Tools Box</field>
+        <field name="code">TOOLS_BOX</field>
+        <field name="category_id" ref="fixed_asset.cat_basic_tools"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- VEHICLE -->
+    <!-- ========================= -->
+    <record id="item_vehicle_mobil" model="asset.item">
+        <field name="name">Mobil</field>
+        <field name="code">MOBIL</field>
+        <field name="category_id" ref="fixed_asset.cat_vehicle"/>
+    </record>
+
+    <record id="item_vehicle_motor" model="asset.item">
+        <field name="name">Motor</field>
+        <field name="code">MOTOR</field>
+        <field name="category_id" ref="fixed_asset.cat_vehicle"/>
+    </record>
+
+    <record id="item_vehicle_mobil_sim" model="asset.item">
+        <field name="name">SIM A/C</field>
+        <field name="code">MOBIL_SIM</field>
+        <field name="category_id" ref="fixed_asset.cat_vehicle"/>
+    </record>
+
+    <record id="item_vehicle_stnk" model="asset.item">
+        <field name="name">STNK</field>
+        <field name="code">STNK</field>
+        <field name="category_id" ref="fixed_asset.cat_vehicle"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- IT TOOLS -->
+    <!-- ========================= -->
+    <record id="item_it_computer" model="asset.item">
+        <field name="name">Computer</field>
+        <field name="code">COMPUTER</field>
+        <field name="category_id" ref="fixed_asset.cat_it_tools"/>
+    </record>
+
+    <record id="item_it_perangkat" model="asset.item">
+        <field name="name">Perangkat Computer</field>
+        <field name="code">PERANGKAT_COMPUTER</field>
+        <field name="category_id" ref="fixed_asset.cat_it_tools"/>
+    </record>
+
+    <record id="item_it_laptop" model="asset.item">
+        <field name="name">Laptop</field>
+        <field name="code">LAPTOP</field>
+        <field name="category_id" ref="fixed_asset.cat_it_tools"/>
+    </record>
+
+    <record id="item_it_perangkat_laptop" model="asset.item">
+        <field name="name">Perangkat Laptop</field>
+        <field name="code">PERANGKAT_LAPTOP</field>
+        <field name="category_id" ref="fixed_asset.cat_it_tools"/>
+    </record>
+
+    <record id="item_it_handphone" model="asset.item">
+        <field name="name">Handphone</field>
+        <field name="code">HANDPHONE</field>
+        <field name="category_id" ref="fixed_asset.cat_it_tools"/>
+    </record>
+
+    
+
+    <!-- ========================= -->
+    <!-- CME-PM TOOLS -->
+    <!-- ========================= -->
+    <record id="item_cme_pm_clamp_meter" model="asset.item">
+        <field name="name">Digital Clamp Meter AC-DC</field>
+        <field name="code">CLAMP_METER_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_genset" model="asset.item">
+        <field name="name">Genset</field>
+        <field name="code">GENSET_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_earth_meter" model="asset.item">
+        <field name="name">Digital Earth Meter</field>
+        <field name="code">EARTH_METER_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_battery_tester" model="asset.item">
+        <field name="name">Battery Tester</field>
+        <field name="code">BATTERY_TESTER_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_tools" model="asset.item">
+        <field name="name">CME &amp; PM Tools</field>
+        <field name="code">CME_PM_TOOLS_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_grounding" model="asset.item">
+        <field name="name">Grounding</field>
+        <field name="code">GROUNDING_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_otdr" model="asset.item">
+        <field name="name">OTDR</field>
+        <field name="code">OTDR_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <record id="item_cme_pm_ofi" model="asset.item">
+        <field name="name">OFI</field>
+        <field name="code">OFI_CME_PM</field>
+        <field name="category_id" ref="fixed_asset.cat_cme_pm"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- TE-CM TOOLS -->
+    <!-- ========================= -->
+    <record id="item_te_cm_clamp_meter" model="asset.item">
+        <field name="name">Digital Clamp Meter AC-DC</field>
+        <field name="code">CLAMP_METER_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_genset" model="asset.item">
+        <field name="name">Genset</field>
+        <field name="code">GENSET_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_opm" model="asset.item">
+        <field name="name">Optical Power Meter</field>
+        <field name="code">OPM_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_splicer" model="asset.item">
+        <field name="name">Splicer</field>
+        <field name="code">SPLICER_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_tools" model="asset.item">
+        <field name="name">TE-CM Tools</field>
+        <field name="code">TE_CM_TOOLS_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_grounding" model="asset.item">
+        <field name="name">Grounding</field>
+        <field name="code">GROUNDING_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_otdr" model="asset.item">
+        <field name="name">OTDR</field>
+        <field name="code">OTDR_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <record id="item_te_cm_ofi" model="asset.item">
+        <field name="name">OFI</field>
+        <field name="code">OFI_TE_CM</field>
+        <field name="category_id" ref="fixed_asset.cat_te_cm"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- SUPPORTING TOOLS -->
+    <!-- ========================= -->
+    <record id="item_supporting_katrol" model="asset.item">
+        <field name="name">Katrol</field>
+        <field name="code">KATROL</field>
+        <field name="category_id" ref="fixed_asset.cat_supporting"/>
+    </record>
+
+    <record id="item_supporting_tambang" model="asset.item">
+        <field name="name">Tambang 100 Meter</field>
+        <field name="code">TAMBANG_100M</field>
+        <field name="category_id" ref="fixed_asset.cat_supporting"/>
+    </record>
+
+    <record id="item_supporting_cutting" model="asset.item">
+        <field name="name">Cutting Feeder</field>
+        <field name="code">CUTTING_FEEDER</field>
+        <field name="category_id" ref="fixed_asset.cat_supporting"/>
+    </record>
+
+    <record id="item_supporting_pipe_wrench" model="asset.item">
+        <field name="name">Pipe Wrench 10 Inch</field>
+        <field name="code">PIPE_WRENCH_10</field>
+        <field name="category_id" ref="fixed_asset.cat_supporting"/>
+    </record>
+
+</odoo>

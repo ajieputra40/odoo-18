@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_ics_dms_settings_form" model="ir.ui.view">
+    <field name="name">ics.dms.settings.form</field>
+    <field name="model">ics.dms.settings</field>
+    <field name="arch" type="xml">
+      <form string="DMS Integration - Configuration">
+        <group>
+          <group>
+            <field name="dms_base_url"/>
+            <field name="dms_api_key" password="True"/>
+            <div class="d-flex align-items-center">
+              <field name="dms_webhook_secret" password="True" placeholder="Generate or paste here"/>
+              <button name="action_generate_webhook_secret" type="object" string="Generate"
+                      class="btn btn-secondary ms-2"/>
+            </div>
+            <span class="o_form_label text-muted mt8">Use the same Secret in ATPM &amp; DMS.</span>
+          </group>
+        </group>
+        <footer>
+          <button name="action_save" type="object" string="Save" class="btn-primary"/>
+          <button string="Discard" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

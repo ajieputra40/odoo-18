@@ -1,0 +1,11 @@
+<odoo>
+    <record id="ir_cron_auto_approve_resign_pending" model="ir.cron">
+        <field name="name">Auto Approve Resign L1/L2</field>
+        <field name="model_id" ref="model_hr_workflow_resign"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_auto_approve_resign_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

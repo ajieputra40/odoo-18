@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+ics_access_dealer_company_manager,ics_access_dealer_company_manager,model_dms_dealer_company,base.group_system,1,1,1,1
+ics_access_dealer_company_user,ics_access_dealer_company_user,model_dms_dealer_company,base.group_user,1,0,0,0

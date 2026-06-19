@@ -1,0 +1,83 @@
+<odoo>
+    <record id="view_consumable_request_form" model="ir.ui.view">
+        <field name="name">consumable.request.form</field>
+        <field name="model">consumable.request</field>
+        <field name="arch" type="xml">
+            <form string="Consumable Request">
+                <header>
+                    <button name="action_submit"
+                            type="object"
+                            string="Submit"
+                            class="btn btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_project_controlled"
+                            type="object"
+                            string="Project Controller Update"
+                            class="btn btn-secondary"
+                            groups="your_module_name.group_project_controller"
+                            invisible="state not in ('submitted')"/>
+
+                    <button name="action_scm_reviewed"
+                            type="object"
+                            string="SCM Review"
+                            class="btn btn-secondary"
+                            groups="your_module_name.group_scm"
+                            invisible="state not in ('project_controlled')"/>
+
+                    <button name="action_logistics_done"
+                            type="object"
+                            string="Logistics Processed"
+                            class="btn btn-success"
+                            groups="your_module_name.group_logistics"
+                            invisible="state not in ('scm_reviewed')"/>
+                </header>
+                <sheet>
+                    <group string="Requester General Information" colspan="2">
+                        <field name="employee_id"/>
+                        <field name="email"/>
+                        <field name="company_id"/>
+                        <field name="department_id"/>
+                        <field name="project_type"/>
+                        <field name="project_area"/>
+                    </group>
+
+                    <group string="Requested Material">
+                        <field name="item_ids">
+                            <list editable="bottom">
+                                <field name="item_id" options="{'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"/>
+                                <field name="quantity"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <group string="Reason and Urgency" colspan="2">
+                        <field name="reason_type"/>
+
+                        <field name="description"/>
+                        <field name="attachment" filename="attachment_filename"/>
+                    </group>
+
+                    <group>
+                        <field name="state" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_consumable_request_root" name="Consumable Request" sequence="10"/>
+    <menuitem id="menu_consumable_request_main" 
+            name="Requests" 
+            parent="menu_consumable_request_root" 
+            sequence="10" 
+            groups="consumable_request.group_consumable_request_user"
+            action="action_consumable_request"/>
+
+    <record id="action_consumable_request" model="ir.actions.act_window">
+        <field name="name">Consumable Requests</field>
+        <field name="res_model">consumable.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

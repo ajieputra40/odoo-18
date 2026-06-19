@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="approval_leasing_request_form_view" model="ir.ui.view">
+        <field name="name">approval_leasing_request_form_view</field>
+        <field name="model">leasing.request</field>
+        <field name="inherit_id" ref="ics_leasing_request.view_leasing_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_post']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="approval_list" string="Approval List" invisible="state not in ('to_approve', 'rejected', 'approved', 'done')">
+                    <field name="approval_ids" force_save="1" readonly="1">
+                        <list string="Approval List">
+                            <field name="res_model" column_invisible="1"/>
+                            <field name="res_name" column_invisible="1"/>
+                            <field name="matrix_id" column_invisible="1"/>
+                            <field name="approver_seq" readonly="1" />
+                            <field name="approver_ids" widget="many2many_tags" readonly="1" />
+                            <field name="minimum_approved" readonly="1" />
+                            <field name="approved_by_ids" widget="many2many_tags" readonly="1" />
+                            <field name="rejected_by_ids" widget="many2many_tags" readonly="1" />
+                            <field name="rejected_message_id" readonly="1" />
+                            <field name="action_date" readonly="1"/>
+                            <field name="approved_count" column_invisible="1"/>
+                            <field name="rejected_count" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="user_can_approve" invisible="1"/>
+                <field name="rejected" invisible="1"/>
+                <field name="remaining_approval" invisible="1"/>
+                <button name="approving_matrix" type="object" string="Approve" class="oe_highlight" invisible="remaining_approval == 0 or state not in ('draft','to_approve') or user_can_approve == False"/>
+                <button name="open_reject_message_wizard" type="object" string="Reject" invisible="remaining_approval == 0 or state not in ('draft','to_approve') or user_can_approve == False"/>
+            </xpath>
+            
+            <xpath expr="//header/button[@name='button_approved']" position="attributes">
+                <attribute name="invisible">state != 'to_approve' or rejected != 0 or remaining_approval != 0</attribute>
+                <attribute name="states"></attribute>
+            </xpath>
+
+            <xpath expr="//header/button[@name='button_rejected']" position="attributes">
+                <attribute name="invisible">state not in ('to_approve') or rejected != 0 or remaining_approval != 0</attribute>
+                <attribute name="states"></attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

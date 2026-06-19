@@ -1,0 +1,49 @@
+services:
+  odoo:
+    image: odoo:18
+    restart: unless-stopped
+    ports:
+      - "8069"
+    labels:
+      - traefik.enable=true
+      # Menonaktifkan configurasi lama 30/04/2026
+      #- traefik.http.routers.${COMPOSE_PROJECT_NAME}.rule=Host(`${COMPOSE_PROJECT_NAME}.${TRAEFIK_HOST}`)
+      - traefik.http.routers.odoo-x4ug.rule=Host(`portal.pmt.co.id`) || Host(`odoo-x4ug.srv1626125.hstgr.cloud`)
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.entrypoints=websecure
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.tls.certresolver=letsencrypt
+      - traefik.http.services.${COMPOSE_PROJECT_NAME}.loadbalancer.server.port=8069
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=${DB_PASSWORD}
+    volumes:
+      - odoo-data:/var/lib/odoo
+     # - odoo-addons:/mnt/extra-addons --> Mounting di Pindahkan
+      - ./addons:/mnt/extra-addons
+     # Merubah mouting odoo.conf
+      - ./config/odoo.conf:/etc/odoo/odoo.conf
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  odoo-data:
+  odoo-addons:
+  db:
+

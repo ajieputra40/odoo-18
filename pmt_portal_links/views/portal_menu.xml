@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Resource Reservation -->
+    <record id="action_pmt_resource_reservation" model="ir.actions.act_url">
+        <field name="name">Resource Reservation</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="url">https://www.menara-synergi.com/reserve/Web/index.php</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pmt_resource_reservation"
+              name="Resource Reservation"
+              web_icon="pmt_portal_links,static/description/room.png"
+              action="action_pmt_resource_reservation"
+              sequence="10"/>
+
+    <!-- HR Center -->
+    <record id="action_pmt_hr_center" model="ir.actions.act_url">
+        <field name="name">HR Center</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="url">https://hrcenter.pmt.co.id/</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pmt_hr_center"
+              name="HR Center"
+              web_icon="pmt_portal_links,static/description/hr.png"
+              action="action_pmt_hr_center"
+              sequence="20"/>
+
+    <!-- IT Helpdesk -->
+    <record id="action_pmt_it_helpdesk" model="ir.actions.act_url">
+        <field name="name">IT Helpdesk</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="url">https://ithelpdesk.pmt.co.id/</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pmt_it_helpdesk"
+              name="IT Helpdesk"
+              web_icon="pmt_portal_links,static/description/it.png"
+              action="action_pmt_it_helpdesk"
+              sequence="30"/>
+
+    <!-- Whistleblowing System -->
+    <record id="action_pmt_wbs" model="ir.actions.act_url">
+        <field name="name">Whistleblowing System</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="url">https://wbs.pmt.co.id/</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pmt_wbs"
+              name="Whistleblowing System"
+              web_icon="pmt_portal_links,static/description/wbs.png"
+              action="action_pmt_wbs"
+              sequence="40"/>
+
+    <!-- Great Day System -->
+    <record id="action_pmt_gd" model="ir.actions.act_url">
+        <field name="name">Great Day(HRMS)</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="url">https://app.greatdayhr.com/</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pmt_gd"
+              name="Great Day(HRMS)"
+              web_icon="pmt_portal_links,static/description/gd.png"
+              action="action_pmt_gd"
+              sequence="50"/>
+
+</odoo>

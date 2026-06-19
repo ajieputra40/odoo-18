@@ -1,0 +1,11 @@
+<odoo>
+    <record id="ir_cron_business_trip_settlement_reminder" model="ir.cron">
+        <field name="name">Business Trip Settlement Reminder</field>
+        <field name="model_id" ref="model_hr_workflow_business_trip"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_settlement_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

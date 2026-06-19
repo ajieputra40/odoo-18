@@ -1,0 +1,49 @@
+<odoo>
+    <!-- Action -->
+    <record id="action_gd_letter_template" model="ir.actions.act_window">
+        <field name="name">GD Letter Templates</field>
+        <field name="res_model">gd.letter.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_gd_letter_template"
+              name="GD Letter Templates"
+              parent="hr_greatday_connector.menu_hr_gdh_dashboard_root"
+              action="action_gd_letter_template"
+              sequence="99"
+              groups="base.group_user"/>
+
+    <!-- list View -->
+    <record id="view_gd_letter_template_list" model="ir.ui.view">
+        <field name="name">gd.letter.template.list</field>
+        <field name="model">gd.letter.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code_type"/>
+                <field name="template_code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_gd_letter_template_form" model="ir.ui.view">
+        <field name="name">gd.letter.template.form</field>
+        <field name="model">gd.letter.template</field>
+        <field name="arch" type="xml">
+            <form string="GreatDayHR Template">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code_type"/>
+                        <field name="template_code"/>
+                        <field name="description"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_data_user,access_vehicle_data_user,model_vehicle_data,,1,1,1,1
+access_project_master_user,access_project_master_user,model_project_master,,1,1,1,1
+access_vendor_master_user,access_vendor_master_user,model_vendor_master,,1,1,1,1

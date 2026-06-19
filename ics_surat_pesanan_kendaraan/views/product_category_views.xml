@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="ics_spk_product_category_form_view_inherit" model="ir.ui.view">
+            <field name="name">product.category.form.view.ics_spk</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="commercial_category" required="1" string="Commercial Category" class="oe_inline"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

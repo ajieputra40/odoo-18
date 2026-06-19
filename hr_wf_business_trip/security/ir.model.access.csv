@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_business_trip_user,hr.workflow.business.trip.user,model_hr_workflow_business_trip,base.group_user,1,1,1,0
+access_business_trip_ga,hr.workflow.business.trip.ga,model_hr_workflow_business_trip,hr_wf_reimbursement.group_ga,1,1,0,0
+access_business_trip_finance,hr.workflow.business.trip.finance,model_hr_workflow_business_trip,hr_wf_reimbursement.group_finance,1,1,0,0
+access_business_trip_hod,hr.workflow.business.trip.hod,model_hr_workflow_business_trip,hr_wf_kontrak.group_hod,1,1,0,0

@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_stock_lot_form_inherit_atpm_warranty" model="ir.ui.view">
+        <field name="name">stock.lot.form.atpm.warranty</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock_account.view_production_lot_form_stock_account"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='standard_price']" position="after">
+                <field name="atpm_warranty_lot_cek" readonly="1" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

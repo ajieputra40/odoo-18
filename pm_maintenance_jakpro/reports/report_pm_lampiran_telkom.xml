@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_pm_lampiran_telkom_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <h2 style="margin-bottom:0;">LAMPIRAN DOKUMENTASI PEKERJAAN TELKOM</h2>
+                    <p style="margin-top:2px;">
+                        Pekerjaan Jasa Tenaga Pendukung Penarikan Kabel Operator pada SJUT<br/>
+                        Task: <t t-esc="doc.name"/> — Date: <t t-esc="doc.date_work"/>
+                    </p>
+                    <hr/>
+                    <t t-foreach="doc.lampiran_group_ids.sorted(key=lambda x: x.sequence)" t-as="grp">
+                        <h4><t t-esc="grp.sequence"/>. <t t-esc="grp.name"/></h4>
+                        <t t-if="grp.line_ids">
+                            <t t-foreach="grp.line_ids" t-as="ln">
+                                <div class="row" style="margin-bottom:8px;">
+                                    <div class="col-7">
+                                        <strong><t t-esc="ln.description"/></strong><br/>
+                                        <span style="font-size:12px;"><t t-esc="ln.remark"/></span>
+                                    </div>
+                                    <div class="col-5" style="text-align:right;">
+                                        <img t-att-src="'data:image/png;base64,%s' % (ln.image.decode())" style="max-height:160px;"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p style="font-size:12px;color:#888;">No images.</p>
+                        </t>
+                        <hr/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

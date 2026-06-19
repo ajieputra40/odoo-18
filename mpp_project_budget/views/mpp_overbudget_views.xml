@@ -1,0 +1,119 @@
+<odoo>
+    <record id="view_mpp_overbudget_wizard_form" model="ir.ui.view">
+        <field name="name">mpp.overbudget.wizard.form</field>
+        <field name="model">mpp.overbudget.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Over Budget Alert">
+                <group>
+                    <field name="applicant_id" readonly="1"/>
+                    <field name="project_id" readonly="1"/>
+                    <field name="position_line_id" readonly="1"/>
+                    <field name="requested_cost" readonly="1"/>
+                    <field name="project_available_budget" readonly="1"/>
+                    <field name="line_available_budget" readonly="1"/>
+                    <field name="overbudget_amount" readonly="1"/>
+                    <field name="reason" placeholder="Explain why PMO should increase the project budget."/>
+                </group>
+                <footer>
+                    <button name="action_back_to_second_interview" type="object" string="Back to Second Interview" class="btn-secondary"/>
+                    <button name="action_request_approval" type="object" string="Request PMO Approval" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mpp_overbudget_wizard" model="ir.actions.act_window">
+        <field name="name">Over Budget Decision</field>
+        <field name="res_model">mpp.overbudget.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_mpp_gross_overbudget_wizard_form" model="ir.ui.view">
+        <field name="name">mpp.gross.overbudget.wizard.form</field>
+        <field name="model">mpp.gross.overbudget.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Gross Budget Alert">
+                <group>
+                    <field name="applicant_id" readonly="1"/>
+                    <field name="project_id" readonly="1"/>
+                    <field name="position_line_id" readonly="1"/>
+                    <field name="requested_cost" readonly="1"/>
+                    <field name="gross_budget_per_head" readonly="1"/>
+                    <field name="overbudget_amount" readonly="1"/>
+                    <field name="reason" placeholder="Explain why HR Manager should approve this gross budget exception."/>
+                </group>
+                <footer>
+                    <button name="action_back_to_second_interview" type="object" string="Back to Second Interview" class="btn-secondary"/>
+                    <button name="action_request_approval" type="object" string="Request HR Manager Approval" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mpp_gross_overbudget_wizard" model="ir.actions.act_window">
+        <field name="name">Gross Budget Decision</field>
+        <field name="res_model">mpp.gross.overbudget.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_mpp_overbudget_request_tree" model="ir.ui.view">
+        <field name="name">mpp.overbudget.request.tree</field>
+        <field name="model">mpp.overbudget.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="request_scope"/>
+                <field name="applicant_id"/>
+                <field name="project_id"/>
+                <field name="requested_cost"/>
+                <field name="current_gross_budget" optional="hide"/>
+                <field name="overbudget_amount"/>
+                <field name="requested_by_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mpp_overbudget_request_form" model="ir.ui.view">
+        <field name="name">mpp.overbudget.request.form</field>
+        <field name="model">mpp.overbudget.request</field>
+        <field name="arch" type="xml">
+            <form string="Over Budget Request">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" groups="mpp_project_budget.group_mpp_pmo" invisible="state != 'pending_pmo' or request_scope != 'project'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="mpp_project_budget.group_mpp_pmo" invisible="state != 'pending_pmo' or request_scope != 'project'"/>
+                    <button name="action_approve" type="object" string="Approve Gross Budget" class="oe_highlight" groups="mpp_project_budget.group_mpp_hr_manager" invisible="state != 'pending_hr' or request_scope != 'gross'"/>
+                    <button name="action_reject" type="object" string="Reject Gross Budget" groups="mpp_project_budget.group_mpp_hr_manager" invisible="state != 'pending_hr' or request_scope != 'gross'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending_hr,pending_pmo,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="request_scope" readonly="1"/>
+                        <field name="applicant_id" readonly="1"/>
+                        <field name="project_id" readonly="1"/>
+                        <field name="position_line_id" readonly="1"/>
+                        <field name="requested_by_id" readonly="1"/>
+                        <field name="current_project_budget" readonly="1"/>
+                        <field name="current_gross_budget" readonly="1" invisible="request_scope != 'gross'"/>
+                        <field name="requested_cost" readonly="1"/>
+                        <field name="overbudget_amount" readonly="1"/>
+                        <field name="reason" readonly="1"/>
+                        <field name="approver_id" readonly="1"/>
+                        <field name="approved_date" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mpp_overbudget_request" model="ir.actions.act_window">
+        <field name="name">Over Budget Requests</field>
+        <field name="res_model">mpp.overbudget.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

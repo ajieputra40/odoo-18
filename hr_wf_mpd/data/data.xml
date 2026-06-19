@@ -1,0 +1,9 @@
+<odoo>
+  <record id="seq_hr_wf_mpd" model="ir.sequence">
+    <field name="name">MPD Workflow</field>
+    <field name="code">hr.workflow.mpd</field>
+    <field name="prefix">MPD/%(year)s/</field>
+    <field name="padding">4</field>
+    <field name="company_id" eval="False"/>
+  </record>
+</odoo>

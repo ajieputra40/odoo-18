@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_master_position_line_user,project.master.position.line user,model_project_master_position_line,base.group_user,1,1,1,1
+access_mpp_business_unit_user,mpp.business.unit user,model_mpp_business_unit,base.group_user,1,1,1,1
+access_mpp_customer_user,mpp.customer user,model_mpp_customer,base.group_user,1,1,1,1
+access_mpp_region_user,mpp.region user,model_mpp_region,base.group_user,1,1,1,1
+access_mpp_overbudget_request_requester,mpp.overbudget.request requester,model_mpp_overbudget_request,base.group_user,0,0,1,0
+access_mpp_overbudget_request_pmo,mpp.overbudget.request pmo,model_mpp_overbudget_request,mpp_project_budget.group_mpp_pmo,1,1,1,1
+access_mpp_overbudget_request_hr_manager,mpp.overbudget.request hr manager,model_mpp_overbudget_request,mpp_project_budget.group_mpp_hr_manager,1,1,0,0
+access_mpp_overbudget_wizard_user,mpp.overbudget.wizard user,model_mpp_overbudget_wizard,base.group_user,1,1,1,1
+access_mpp_gross_overbudget_wizard_user,mpp.gross.overbudget.wizard user,model_mpp_gross_overbudget_wizard,base.group_user,1,1,1,1
+access_mpp_position_import_wizard_user,mpp.position.import.wizard user,model_mpp_position_import_wizard,base.group_user,1,1,1,1
+access_mpp_employee_reconciliation_wizard_user,mpp.employee.reconciliation.wizard user,model_mpp_employee_reconciliation_wizard,mpp_project_budget.group_mpp_user,1,1,1,1
+access_mpp_employee_reconciliation_wizard_line_user,mpp.employee.reconciliation.wizard.line user,model_mpp_employee_reconciliation_wizard_line,mpp_project_budget.group_mpp_user,1,1,1,1
+access_mpp_employee_monitor_user,mpp.employee.monitor user,model_mpp_employee_monitor,mpp_project_budget.group_mpp_user,1,0,0,0

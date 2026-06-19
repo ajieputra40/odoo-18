@@ -1,0 +1,52 @@
+<odoo>
+    <data>
+        <!--Template to send demo mail template for the customer-->
+        <record id="new_biro_jasa_request_mail_template" model="mail.template">
+            <field name="name">New Biro Jasa Request</field>
+            <field name="model_id" ref="ics_biro_jasa_request.model_biro_jasa_request"/>
+            <field name="email_from">{{ (user.email_formatted) }}</field>
+            <field name="email_to">{}</field>
+            <field name="subject">New Biro Jasa Request {{ object.name or 'n/a' }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    Hello,
+                    <br/>
+                    You have New Biro Jasa Request
+                    <t t-if="object.name">
+                        <t t-out="object.name"/>
+                    </t>
+                    <br/>
+                    Kindly check and review
+                    <br/><br/>
+                    <span>Have a nice day</span>
+                    <br/>
+                    <t t-out="user.name"/>
+                    <br/>
+                </div>
+            </field>
+        </record>
+        <record id="done_biro_jasa_request_mail_template" model="mail.template">
+            <field name="name">Biro Jasa Request Done</field>
+            <field name="model_id" ref="ics_biro_jasa_request.model_biro_jasa_request"/>
+            <field name="email_from">{{ (user.email_formatted) }}</field>
+            <field name="email_to">{}</field>
+            <field name="subject">Biro Jasa Request Done {{ object.name or 'n/a' }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    Hello,
+                    <br/>
+                    You have New Biro Jasa Request
+                    <t t-if="object.name">
+                        <t t-out="object.name"/>
+                    </t>
+                    already done
+                    <br/><br/>
+                    <span>Have a nice day</span>
+                    <br/>
+                    <t t-out="user.name"/>
+                    <br/>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

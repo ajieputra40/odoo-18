@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_laundry_order_admin,berniaga.laundry.order admin,model_berniaga_laundry_order,berniaga_base.group_berniaga_admin,1,1,1,1
+access_laundry_order_manager,berniaga.laundry.order manager,model_berniaga_laundry_order,berniaga_base.group_laundry_manager,1,1,1,1
+access_laundry_order_staff,berniaga.laundry.order staff,model_berniaga_laundry_order,berniaga_base.group_laundry_staff,1,1,1,0
+access_laundry_order_courier,berniaga.laundry.order courier,model_berniaga_laundry_order,berniaga_base.group_laundry_courier,1,1,0,0
+access_laundry_service_admin,berniaga.laundry.service admin,model_berniaga_laundry_service,berniaga_base.group_berniaga_admin,1,1,1,1
+access_laundry_service_manager,berniaga.laundry.service manager,model_berniaga_laundry_service,berniaga_base.group_laundry_manager,1,1,1,1
+access_laundry_service_staff,berniaga.laundry.service staff,model_berniaga_laundry_service,berniaga_base.group_laundry_staff,1,0,0,0
+

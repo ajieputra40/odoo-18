@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_hr_wf_exit_clearance" model="ir.sequence">
+        <field name="name">Exit Clearance</field>
+        <field name="code">hr.workflow.exit.clearance</field>
+        <field name="prefix">EC</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

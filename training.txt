@@ -1,0 +1,880 @@
+TRAINING GUIDANCE
+Man Power Planning (MPP) - PMT
+
+1. Tujuan Dokumen
+
+Dokumen ini digunakan sebagai panduan training user untuk proses Man Power Planning (MPP) di Odoo PMT.
+
+Fokus training:
+
+- Menjelaskan alur MPP dari awal sampai akhir.
+- Menjelaskan tanggung jawab tiap role.
+- Menjelaskan menu yang digunakan tiap role.
+- Menjelaskan langkah operasional di sistem.
+- Menjelaskan error atau kondisi yang sering terjadi.
+- Memastikan user bisa langsung menjalankan proses tanpa trial-and-error berulang.
+
+2. Tujuan Training
+
+Setelah training, user diharapkan dapat:
+
+- Membuat project MPP dengan benar.
+- Mengisi Position Plan dan budget dengan benar.
+- Menjalankan recruitment dari MPP.
+- Memahami kapan budget dicek dan kapan budget di-reserve.
+- Memahami proses approval over budget.
+- Mengirim recruitment form ke applicant.
+- Membuat employee Odoo dari recruitment form.
+- Memahami bagaimana budget kembali saat employee resign.
+- Menggunakan dashboard untuk monitoring budget dan SLA.
+
+3. Role yang Terlibat
+
+Role utama di MPP:
+
+- Admin / System Administrator
+- PMO Requester
+- PMO Approver
+- HR Recruiter
+- HR Admin / HR Operation
+- IR
+- Management / Viewer
+
+4. Ringkasan Flow End-to-End
+
+Flow besar MPP:
+
+1. Admin menyiapkan master data dan access role.
+2. PMO Requester membuat MPP Project Budget.
+3. PMO Requester menambahkan Position Plan.
+4. PMO Requester submit project MPP.
+5. PMO Approver approve project MPP.
+6. PMO atau user berwenang menjalankan Start Recruitment.
+7. Sistem membuat hr.job untuk kebutuhan posisi.
+8. HR Recruiter memproses applicant.
+9. Pada Second Interview, HR mengisi applicant cost.
+10. Saat pindah ke Contract Proposal, sistem cek budget.
+11. Jika over budget, HR ajukan approval ke PMO Approver.
+12. HR mengirim recruitment form ke applicant.
+13. Applicant mengisi recruitment form melalui portal.
+14. HR Admin membuat user dan employee Odoo.
+15. Budget berubah menjadi consumed dan hired qty bertambah.
+16. PMO dan management memonitor progress di dashboard.
+17. Jika employee resign dan exit clearance selesai, budget kembali ke project dan position dibuka lagi.
+
+5. Persiapan Sebelum Training
+
+Pastikan sebelum training:
+
+- Modul `mpp_project_budget` sudah terinstall dan terbaru.
+- Modul `recruitment_portal_form` sudah terinstall dan terbaru.
+- User sudah dimasukkan ke group yang sesuai.
+- Master data Business Unit, Customer, dan Region sudah tersedia.
+- Data Department, Job Position, dan Designation sudah tersedia.
+- HR employee/recruiter sudah punya user Odoo jika dibutuhkan.
+- Email outgoing Odoo sudah siap jika ingin demo kirim email.
+- Browser user sudah clear cache bila habis upgrade view.
+
+6. Mapping Role dan Akses
+
+6.1 Admin / System Administrator
+
+Tanggung jawab:
+
+- Setup group access.
+- Setup master data awal.
+- Support issue data dan technical issue.
+
+Menu yang biasanya dipakai:
+
+- Settings
+- MPP > Master Data
+- MPP > Project Budget
+- MPP > Over Budget Approval
+
+Group yang perlu dipahami:
+
+- MPP User
+- MPP PMO Requester
+- MPP PMO Approver
+- HR User / HR Manager
+- IR
+
+6.2 PMO Requester
+
+Tanggung jawab:
+
+- Membuat MPP project.
+- Mengisi budget manpower.
+- Mengisi position plan.
+- Submit MPP.
+- Monitoring budget dan fulfillment project.
+
+Menu yang dipakai:
+
+- MPP > Project Budget
+- MPP > Dashboard / Analysis
+- MPP > Master Data
+
+6.3 PMO Approver
+
+Tanggung jawab:
+
+- Review dan approve project MPP jika sesuai flow internal.
+- Approve atau reject over budget request.
+- Monitoring status project, SLA, dan budget.
+
+Menu yang dipakai:
+
+- MPP > Project Budget
+- MPP > Over Budget Approval
+- MPP > Dashboard / Analysis
+
+6.4 HR Recruiter
+
+Tanggung jawab:
+
+- Memproses recruitment dari job yang berasal dari MPP.
+- Mengisi applicant cost pada Second Interview.
+- Memindahkan applicant ke Contract Proposal.
+- Mengirim recruitment form ke applicant.
+- Mengajukan over budget request jika diperlukan.
+
+Menu yang dipakai:
+
+- Recruitment > Job Positions
+- Recruitment > Applicants
+- MPP > Project Budget
+- MPP > Over Budget Approval untuk monitoring request
+
+6.5 HR Admin / HR Operation
+
+Tanggung jawab:
+
+- Review recruitment form.
+- Membuat user dan employee Odoo dari recruitment form.
+- Memastikan employee terkait ke MPP project dan position line.
+
+Menu yang dipakai:
+
+- Recruitment External / Recruitment Form
+- Employees
+- Users
+
+6.6 IR
+
+Tanggung jawab:
+
+- Menangani proses akhir resign / exit clearance.
+- Menjalankan sync Paklaring / GreatDay.
+- Memicu release budget MPP saat employee keluar.
+
+Menu yang dipakai:
+
+- Exit Clearance
+- Employee
+
+6.7 Management / Viewer
+
+Tanggung jawab:
+
+- Monitoring status budget, SLA, dan fulfillment.
+- Analisis berdasarkan company, business unit, customer, region, dan project.
+
+Menu yang dipakai:
+
+- MPP > Dashboard / Analysis
+- MPP > Project Budget
+
+7. Training Flow per Role
+
+7.1 Training untuk Admin
+
+Tujuan training:
+
+- Admin memahami struktur akses dan master data yang dibutuhkan MPP.
+
+Langkah training:
+
+1. Masuk ke menu group/user.
+2. Tunjukkan perbedaan antara MPP User, PMO Requester, dan PMO Approver.
+3. Tunjukkan cara assign user ke group yang benar.
+4. Buka menu MPP > Master Data.
+5. Buat contoh Business Unit.
+6. Buat contoh Customer.
+7. Buat contoh Region.
+8. Jelaskan arti field:
+   - code
+   - name
+   - dimension value type
+   - totaling
+   - blocked
+   - active
+9. Jelaskan bahwa data blocked tidak bisa dipakai untuk request baru.
+10. Tunjukkan menu MPP yang muncul setelah user masuk group MPP.
+
+Hal penting yang harus ditekankan:
+
+- User yang tidak punya group MPP tidak akan melihat menu MPP.
+- PMO Requester harus masuk group PMO Requester agar bisa dipilih di form.
+- PMO Approver dipakai untuk approval over budget.
+
+8. Training untuk PMO Requester
+
+8.1 Tujuan Training PMO
+
+PMO harus bisa:
+
+- Membuat project MPP.
+- Mengisi budget.
+- Menambahkan position plan.
+- Submit MPP.
+- Start Recruitment jika project sudah approved.
+- Monitoring project setelah recruitment berjalan.
+
+8.2 Menu yang Diajarkan
+
+- MPP > Project Budget
+- MPP > Master Data
+- MPP > Dashboard / Analysis
+
+8.3 Langkah Detail Membuat MPP Project
+
+1. Buka MPP > Project Budget.
+2. Klik Create.
+3. Jelaskan bahwa model yang dipakai adalah `project.master`.
+4. Isi field utama:
+   - Project Code
+   - Project Name
+   - Company
+   - Business Unit
+   - Customer
+   - Region
+   - PMO Requester
+   - Department
+   - Project Manager
+   - MPP Start Date
+   - MPP End Date
+   - Recruitment SLA (Days)
+   - Total Project Budget
+   - Notes
+5. Tunjukkan bahwa jika memilih existing Project Code, project name bisa ikut terisi.
+6. Tunjukkan bahwa Department bisa otomatis mengikuti department dari PMO requester.
+7. Simpan record.
+
+8.4 Penjelasan Field Penting
+
+- Project Code:
+  bisa pilih project master existing atau gunakan project baru sesuai setup.
+- PMO Requester:
+  user pemilik pengajuan MPP.
+- MPP Start Date / End Date:
+  dipakai untuk hitung durasi project.
+- Recruitment SLA:
+  target waktu pemenuhan manpower.
+- Total Project Budget:
+  batas budget utama manpower project.
+
+8.5 Langkah Menambahkan Position Plan Manual
+
+1. Di tab Manpower Lines / Position Plan, klik Add a line.
+2. Isi:
+   - Department
+   - Designation
+   - Position
+   - Recruiter
+   - Employment Type
+   - Requested Quantity
+   - Budget per Head / Month
+   - SLA Days
+   - Notes
+3. Simpan line.
+4. Tunjukkan bahwa sistem otomatis menghitung:
+   - Monthly Budget
+   - Total Budget line
+5. Ulangi untuk beberapa posisi jika diperlukan.
+
+8.6 Langkah Import Position Plan
+
+1. Di form MPP, klik Import Position Plan.
+2. Klik Download Template.
+3. Jelaskan kolom template:
+   - department
+   - designation
+   - position
+   - employment_type
+   - recruiter
+   - requested_qty
+   - budget_per_head
+   - sla_days
+   - notes
+4. Isi template sesuai contoh.
+5. Upload CSV.
+6. Klik Import.
+7. Tunjukkan hasil line yang terbentuk.
+
+8.7 Validasi yang Harus Dipahami PMO
+
+PMO harus tahu sistem akan menolak jika:
+
+- Requested quantity <= 0
+- Budget per head negatif
+- End date lebih kecil dari start date
+- Total line budget melebihi total project budget
+- Tidak ada line saat submit
+
+8.8 Submit Project MPP
+
+1. Setelah line lengkap, klik Submit MPP.
+2. Tunjukkan perubahan status:
+   Draft -> Submitted
+3. Jelaskan bahwa setelah submit, MPP siap direview approver.
+
+8.9 Setelah Project Approved
+
+1. Setelah approver approve, buka kembali project.
+2. Klik Start Recruitment.
+3. Tunjukkan hasil:
+   - recruitment start date terisi jika kosong
+   - state menjadi In Recruitment
+   - SLA project mulai dihitung
+   - hr.job dibuat atau diupdate
+
+8.10 Monitoring oleh PMO
+
+PMO perlu memahami field monitoring:
+
+- Total Project Budget
+- Line Budget Total
+- Reserved Budget
+- Consumed Budget
+- Available Budget
+- Over Budget Amount
+- Budget Health
+- Requested Headcount
+- Hired Headcount
+- SLA Status
+- SLA Days Remaining
+
+9. Training untuk PMO Approver
+
+9.1 Tujuan Training PMO Approver
+
+PMO Approver harus bisa:
+
+- Review project MPP.
+- Review issue budget.
+- Approve atau reject over budget request.
+
+9.2 Review Project MPP
+
+1. Buka MPP > Project Budget.
+2. Filter project yang statusnya Submitted atau In Recruitment.
+3. Buka satu project.
+4. Review:
+   - dimension project
+   - total budget
+   - position plan
+   - line budget total
+   - available budget
+   - SLA
+   - note
+5. Jika sesuai flow internal, klik Approve MPP.
+
+9.3 Review Over Budget Request
+
+1. Buka MPP > Over Budget Approval.
+2. Pilih request yang statusnya Pending.
+3. Review informasi berikut:
+   - applicant
+   - project
+   - position line
+   - current project budget
+   - requested applicant cost
+   - overbudget amount
+4. Diskusikan keputusan bisnis:
+   - apakah budget project perlu dinaikkan
+   - apakah candidate masih sesuai kebutuhan
+5. Klik Approve jika disetujui.
+6. Klik Reject jika tidak disetujui.
+
+9.4 Dampak Approval
+
+Jika Approve:
+
+- total budget project bertambah
+- available budget dihitung ulang
+- HR dapat melanjutkan candidate
+
+Jika Reject:
+
+- applicant perlu kembali ke Second Interview atau dihentikan
+
+10. Training untuk HR Recruiter
+
+10.1 Tujuan Training HR Recruiter
+
+HR Recruiter harus bisa:
+
+- Mengetahui job mana yang berasal dari MPP.
+- Memproses candidate mengikuti pipeline recruitment.
+- Mengisi cost di waktu yang tepat.
+- Memahami kapan sistem cek budget.
+- Mengirim recruitment form ke candidate.
+
+10.2 Pahami Job dari MPP
+
+1. Buka Recruitment > Job Positions.
+2. Cari job yang dibuat dari project MPP.
+3. Tunjukkan bahwa job tersebut punya referensi ke MPP Position Line.
+4. Jelaskan bahwa job dibuat saat Start Recruitment.
+
+10.3 Applicant Flow yang Harus Diajarkan
+
+Stage umum yang dipakai:
+
+- New
+- Initial Qualification
+- First Interview
+- Second Interview
+- Contract Proposal
+
+10.4 Titik Penting: Second Interview
+
+1. Buka applicant yang berasal dari job MPP.
+2. Pastikan applicant sudah sampai Second Interview.
+3. Isi field Applicant Cost / Salary Cost.
+4. Jelaskan:
+   - field ini wajib secara operasional sebelum ke Contract Proposal
+   - nilai ini dipakai untuk budget checking
+
+10.5 Titik Penting: Contract Proposal
+
+1. Pindahkan applicant dari Second Interview ke Contract Proposal.
+2. Sistem akan otomatis mengecek:
+   - project available budget
+   - position line available budget
+3. Jika budget cukup:
+   - applicant lanjut
+   - budget di-reserve
+4. Jika budget tidak cukup:
+   - sistem menampilkan popup over budget
+
+10.6 Cara Menangani Over Budget
+
+Opsi 1:
+
+- Kembalikan applicant ke Second Interview
+- Review atau adjust cost
+- Atau diskusikan ulang dengan PMO
+
+Opsi 2:
+
+- Klik Request Approval
+- Sistem membuat over budget request ke PMO Approver
+
+10.7 Cara Mengirim Recruitment Form
+
+Syarat:
+
+- applicant harus ada di stage Contract Proposal
+
+Langkah:
+
+1. Buka applicant.
+2. Klik Send Recruitment Form.
+3. Sistem membuat atau update recruitment external record.
+4. Sistem membuat URL recruitment form.
+5. HR bisa:
+   - kirim via email
+   - kirim via WhatsApp
+
+10.8 Pengiriman via Email
+
+1. Klik Send by Email.
+2. Pastikan email applicant terisi.
+3. Sistem mengirim email dengan bahasa Indonesia dan link form PMT recruitment.
+
+10.9 Pengiriman via WhatsApp
+
+1. Klik Send by WhatsApp.
+2. Pastikan nomor applicant terisi.
+3. Sistem membuka link `wa.me` dengan pesan siap kirim.
+
+10.10 Hal yang Harus Dijelaskan ke Recruiter
+
+- Candidate cost jangan diisi asal, karena langsung mempengaruhi budget.
+- Contract Proposal adalah titik kontrol budget.
+- Over budget tidak boleh dipaksa lanjut tanpa approval.
+- Recruitment form dikirim setelah candidate lolos ke tahap offer/contract proposal.
+
+11. Training untuk HR Admin / HR Operation
+
+11.1 Tujuan Training HR Admin
+
+HR Admin harus bisa:
+
+- Review recruitment form yang sudah diisi applicant.
+- Membuat user Odoo.
+- Membuat employee Odoo.
+- Memastikan linkage MPP terbentuk dengan benar.
+
+11.2 Menu yang Dipakai
+
+- Recruitment External / Recruitment Form
+- Employees
+- Users
+
+11.3 Review Recruitment Form
+
+1. Buka record recruitment form kandidat.
+2. Cek data penting:
+   - nama
+   - email
+   - nomor telepon
+   - recruiter
+   - position
+   - project
+   - data pribadi lain
+3. Pastikan data sudah lengkap sebelum create employee.
+
+11.4 Create Employee on Odoo
+
+1. Klik Add Employee on Odoo.
+2. Sistem akan membuat:
+   - res.users
+   - hr.employee
+3. Login user menggunakan NIK.
+4. Default password:
+   `PmT2025#`
+
+11.5 Apa yang Terjadi Setelah Create Employee
+
+Sistem akan:
+
+- menghubungkan employee ke MPP project
+- menghubungkan employee ke MPP position line
+- menyimpan MPP budget/salary pada employee
+- mengubah budget state menjadi consumed
+- menambah hired qty
+- mengurangi searching qty
+
+11.6 Hal yang Harus Dicek Setelah Create Employee
+
+1. Buka employee yang baru dibuat.
+2. Pastikan field MPP terisi:
+   - MPP Project
+   - MPP Position Line
+   - MPP Budget per Head
+   - MPP Salary Budget
+   - MPP Active Status
+3. Kembali ke project MPP dan cek:
+   - hired qty bertambah
+   - consumed budget bertambah
+   - available budget berkurang
+
+11.7 Catatan Akses
+
+Field budget MPP pada employee hanya terlihat oleh:
+
+- MPP User
+- Admin
+- HR
+- HR Manager
+- IR
+
+12. Training untuk IR
+
+12.1 Tujuan Training IR
+
+IR harus memahami bahwa proses exit clearance employee MPP akan mempengaruhi budget project dan kebutuhan replacement.
+
+12.2 Langkah yang Perlu Dipahami IR
+
+1. Employee resign dan masuk flow exit clearance.
+2. Proses clearance berjalan sesuai proses operasional.
+3. Pada tahap akhir, IR menjalankan sync Paklaring / GreatDay.
+4. Setelah sync berhasil:
+   - employee MPP menjadi tidak aktif
+   - budget employee dilepas kembali
+   - position line kembali terbuka
+   - replacement SLA dimulai
+
+12.3 Apa yang Harus Diketahui IR
+
+- Exit employee MPP tidak hanya mempengaruhi status employee.
+- Exit employee juga mempengaruhi:
+  - hired qty
+  - available budget
+  - status fulfillment
+  - replacement SLA
+
+12.4 Cara Verifikasi Setelah Exit
+
+1. Buka employee.
+2. Pastikan MPP Active Status menjadi false/nonaktif.
+3. Buka MPP project terkait.
+4. Cek:
+   - available budget bertambah
+   - hired qty berkurang jika sebelumnya employee aktif
+   - position line menjadi In Progress jika perlu replacement
+   - replacement SLA sudah mulai
+
+13. Training untuk Management / Viewer
+
+13.1 Tujuan Training Management
+
+Management tidak perlu mengoperasikan transaksi harian, tetapi harus bisa membaca dashboard dengan cepat.
+
+13.2 Fokus yang Dilatih
+
+Management harus memahami arti:
+
+- Total Budget
+- Reserved Budget
+- Consumed Budget
+- Available Budget
+- Over Budget Amount
+- Budget Health
+- SLA Status
+- Requested Headcount
+- Hired Headcount
+- Searching Qty
+- Fulfillment Status
+
+13.3 Cara Membaca Dashboard
+
+Urutan analisis yang disarankan:
+
+1. Company
+2. Business Unit
+3. Customer
+4. Region
+5. Project Code
+
+13.4 Arti Warna Budget
+
+- Hijau:
+  budget sehat
+- Kuning:
+  budget mulai menipis
+- Merah:
+  over budget atau issue budget
+
+13.5 Arti Warna SLA
+
+- Abu-abu:
+  recruitment belum dimulai
+- Biru:
+  masih aman / on track
+- Kuning:
+  mendekati SLA deadline
+- Merah:
+  melewati SLA
+- Hijau:
+  sudah fulfilled
+
+13.6 Pertanyaan Analisis yang Harus Bisa Dijawab Management
+
+- Project mana yang paling cepat habis budget?
+- Project mana yang over SLA?
+- Customer mana yang paling banyak open hiring?
+- Business unit mana yang paling banyak replacement?
+- Region mana yang punya issue fulfillment?
+
+14. Skenario Training End-to-End yang Disarankan
+
+Untuk training efektif, lakukan minimal 1 simulasi end-to-end.
+
+14.1 Simulasi 1 - Normal Flow
+
+1. Admin siapkan master data.
+2. PMO buat MPP Project Budget.
+3. PMO tambah 2 position lines.
+4. PMO submit.
+5. PMO Approver approve.
+6. PMO start recruitment.
+7. HR buat applicant.
+8. HR pindahkan sampai Second Interview.
+9. HR isi applicant cost.
+10. HR pindahkan ke Contract Proposal.
+11. HR kirim recruitment form.
+12. Applicant isi form.
+13. HR Admin create employee.
+14. PMO cek dashboard.
+
+14.2 Simulasi 2 - Over Budget Flow
+
+1. Siapkan project dengan available budget kecil.
+2. HR isi applicant cost di atas available budget.
+3. Pindahkan ke Contract Proposal.
+4. Tunjukkan popup over budget.
+5. Buat over budget request.
+6. PMO Approver approve request.
+7. HR lanjutkan proses candidate.
+
+14.3 Simulasi 3 - Exit dan Replacement Flow
+
+1. Gunakan employee yang sudah dibuat dari MPP.
+2. Jalankan exit clearance sampai sync GreatDay.
+3. Tunjukkan budget kembali.
+4. Tunjukkan position line terbuka kembali.
+5. Tunjukkan replacement SLA aktif.
+
+15. Error dan Troubleshooting yang Harus Dijelaskan Saat Training
+
+15.1 Error: Total manpower line budget exceeds the project budget
+
+Arti:
+
+- Total semua line melebihi total budget project.
+
+Solusi:
+
+- turunkan budget per head
+- kurangi requested qty
+- perpanjang/review budget project
+
+15.2 Error: Set Applicant Cost before moving from Second Interview to Contract Proposal
+
+Arti:
+
+- HR belum mengisi cost kandidat.
+
+Solusi:
+
+- isi applicant cost terlebih dahulu
+
+15.3 Popup Over Budget
+
+Arti:
+
+- candidate membuat budget project atau line tidak cukup
+
+Solusi:
+
+- turunkan cost
+- kembalikan ke Second Interview
+- buat over budget approval
+
+15.4 Error: Approved headcount for this position has been fully used
+
+Arti:
+
+- kuota posisi sudah penuh
+
+Solusi:
+
+- review requested qty
+- review hired/reserved candidate
+- jika memang butuh tambahan orang, revisi planning/budget
+
+15.5 Recruitment Form tidak bisa dikirim
+
+Penyebab umum:
+
+- applicant belum di Contract Proposal
+- recruiter belum terisi
+- email/nomor applicant kosong
+
+15.6 Field budget di employee tidak terlihat
+
+Penyebab umum:
+
+- user tidak masuk group yang berhak
+
+16. Checklist per Role untuk Go-Live
+
+16.1 Checklist PMO
+
+- Bisa create MPP project
+- Bisa isi budget
+- Bisa tambah position line
+- Bisa import CSV
+- Bisa submit
+- Bisa start recruitment
+- Bisa baca dashboard
+
+16.2 Checklist PMO Approver
+
+- Bisa review project
+- Bisa approve project
+- Bisa approve/reject over budget
+- Bisa analisis issue budget dan SLA
+
+16.3 Checklist HR Recruiter
+
+- Bisa proses applicant sesuai stage
+- Bisa isi applicant cost
+- Paham trigger budget di Contract Proposal
+- Bisa kirim recruitment form
+- Bisa baca popup over budget
+
+16.4 Checklist HR Admin
+
+- Bisa review recruitment external
+- Bisa create employee dan user Odoo
+- Bisa verifikasi field MPP di employee
+
+16.5 Checklist IR
+
+- Paham dampak exit clearance ke MPP
+- Bisa verifikasi release budget
+- Bisa verifikasi replacement SLA
+
+16.6 Checklist Management
+
+- Bisa membaca dashboard
+- Bisa analisis budget dan SLA
+- Bisa drilldown per company, BU, customer, region, dan project
+
+17. Tips Menjalankan Training Supaya Efisien
+
+- Mulai dari flow besar dulu, baru detail per menu.
+- Gunakan 1 project contoh dan 2 posisi contoh agar peserta mudah mengikuti.
+- Siapkan 1 applicant untuk simulasi normal dan 1 applicant untuk simulasi over budget.
+- Siapkan 1 employee hasil MPP untuk simulasi resign.
+- Jangan campur semua role di satu sesi panjang jika waktunya sempit.
+- Lebih efektif jika training dibagi:
+  - sesi PMO
+  - sesi HR
+  - sesi approval/management
+- Saat demo, selalu sebutkan:
+  - siapa role yang sedang login
+  - menu apa yang dibuka
+  - impact bisnis dari action tersebut
+
+18. Rekomendasi Agenda Training
+
+Agenda 1 - PMO dan PMO Approver
+
+- pengenalan konsep MPP
+- create project
+- position plan
+- budget validation
+- submit dan approve
+- dashboard monitoring
+
+Agenda 2 - HR Recruiter dan HR Admin
+
+- job dari MPP
+- applicant flow
+- applicant cost
+- contract proposal
+- over budget handling
+- recruitment form
+- create employee
+
+Agenda 3 - IR dan Management
+
+- exit clearance impact ke MPP
+- release budget
+- replacement SLA
+- dashboard analysis
+
+19. Penutup
+
+Training MPP harus menekankan bahwa modul ini bukan hanya alat input manpower request, tetapi alat kontrol budget, SLA, dan fulfillment project.
+
+Jika setiap role memahami kapan mereka harus bertindak dan apa dampaknya ke budget project, maka proses MPP akan jauh lebih transparan, cepat, dan lebih mudah diaudit.
+

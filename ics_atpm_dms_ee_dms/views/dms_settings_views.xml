@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_ics_dms_log_tree" model="ir.ui.view">
+      <field name="name">ics.dms.log.tree</field>
+      <field name="model">ics.dms.log</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="create_date"/>
+          <field name="direction"/>
+          <field name="endpoint"/>
+          <field name="status_code"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_ics_dms_log_form" model="ir.ui.view">
+      <field name="name">ics.dms.log.form</field>
+      <field name="model">ics.dms.log</field>
+      <field name="arch" type="xml">
+        <form string="Integration Log" create="false" edit="false">
+          <sheet>
+            <group>
+              <field name="create_date" readonly="1"/>
+              <field name="direction" readonly="1"/>
+              <field name="endpoint" readonly="1"/>
+              <field name="status_code" readonly="1"/>
+            </group>
+            <group string="Payloads">
+              <field name="request_payload" readonly="1" nolabel="1"/>
+              <field name="response_payload" readonly="1" nolabel="1"/>
+              <field name="error" readonly="1" nolabel="1"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

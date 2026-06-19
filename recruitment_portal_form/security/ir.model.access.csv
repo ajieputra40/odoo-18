@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_recruitment_external_user,hr.recruitment.external user,model_hr_recruitment_external,base.group_user,1,1,1,1
+access_hr_designation_user,access.hr.designation.user,model_hr_designation,base.group_user,1,1,1,1
+access_hr_job_level_user,access.hr.job.level.user,model_hr_job_level,base.group_user,1,1,1,1
+access_hr_project_code_user,access.hr.project.code.user,model_hr_project_code,base.group_user,1,1,1,1

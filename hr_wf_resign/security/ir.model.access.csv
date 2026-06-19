@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_workflow_resign_user,access_hr_workflow_resign_user,model_hr_workflow_resign,base.group_user,1,1,1,0
+access_hr_workflow_resign_ir,access_hr_workflow_resign_ir,model_hr_workflow_resign,hr_wf_kontrak.group_ir,1,1,1,0
+access_hr_workflow_resign_admin_project,access_hr_workflow_resign_admin_project,model_hr_workflow_resign,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_hr_workflow_resign_cancel_wizard,access_hr_workflow_resign_cancel_wizard,model_hr_workflow_resign_cancel_wizard,base.group_user,1,1,1,1

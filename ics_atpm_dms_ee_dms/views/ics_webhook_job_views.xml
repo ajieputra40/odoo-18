@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ics_webhook_job_list" model="ir.ui.view">
+        <field name="name">ics.webhook.job.list</field>
+        <field name="model">ics.webhook.job</field>
+        <field name="arch" type="xml">
+            <list string="Webhook Jobs">
+            <field name="display_name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ics_webhook_job_form" model="ir.ui.view">
+        <field name="name">ics.webhook.job.form</field>
+        <field name="model">ics.webhook.job</field>
+        <field name="arch" type="xml">
+            <form string="Webhook Job">
+            <sheet>
+                <group>
+                <field name="event"/>
+                <field name="direction"/>
+                <field name="status"/>
+                <field name="last_error"/>
+                <field name="payload"/>
+                </group>
+            </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ics_webhook_job" model="ir.actions.act_window">
+        <field name="name">Webhook Jobs</field>
+        <field name="res_model">ics.webhook.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[(ref('ics_atpm_dms_ee.view_ics_webhook_job_list'),'list'),
+                                    (ref('ics_atpm_dms_ee.view_ics_webhook_job_form'),'form')]"/>
+    </record>
+</odoo>

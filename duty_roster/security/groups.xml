@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+         <record model="res.groups" id="duty_roster_psm_role">
+            <field name="name">PSM Duty Roster</field>
+         </record>
+         <record model="res.groups" id="duty_roster_hr_role">
+            <field name="name">HR Duty Roster</field>
+         </record>
+         <record model="res.groups" id="duty_roster_sm_role">
+               <field name="name">Service Manager Duty Roster</field>
+         </record>
+          <record model="res.groups" id="duty_roster_manager_role">
+               <field name="name">Manager Duty Roster</field>
+         </record>
+
+         <record id="duty_roster_whitelist_rule_by_project_code" model="ir.rule">
+            <field name="name">Access whitelist lines by project code</field>
+            <field name="model_id" ref="model_duty_roster_line_whitelist"/>
+            <field name="domain_force">[('project_code', '=', user.employee_id.x_project_code)]</field>
+            <field name="groups" eval="[(4, ref('duty_roster.duty_roster_sm_role'))]"/>
+         </record>
+         <!-- <record id="duty_roster_warning_rule_by_project_code" model="ir.rule">
+            <field name="name">Access warnings by project code</field>
+            <field name="model_id" ref="model_duty_roster_warning"/>
+            <field name="domain_force">[('project_code', '=', user.employee_id.x_project_code)]</field>
+            <field name="groups" eval="[(4, ref('duty_roster.duty_roster_sm_role'))]"/>
+         </record> -->
+         <record id="duty_roster_user_own_rule" model="ir.rule">
+            <field name="name">Duty Roster - Own Records Only</field>
+            <field name="model_id" ref="model_duty_roster"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('duty_roster.duty_roster_sm_role'))]"/>
+         </record>
+         <!-- <record id="rule_employee_service_manager_only" model="ir.rule">
+            <field name="name">Duty Roster Employee - Only Show My Team</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="domain_force">['&amp;', '|', ('x_service_manager_id', '=', user.employee_id.id), ('x_service_manager_id', '=', False), ('x_project_code', 'ilike', 'COGS')]</field>
+            <field name="groups" eval="[(4, ref('duty_roster.duty_roster_sm_role'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+         </record> -->
+   </data>
+</odoo>

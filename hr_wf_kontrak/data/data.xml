@@ -1,0 +1,32 @@
+<odoo>
+  <!-- Sequence -->
+  <record id="seq_hr_wf_kontrak" model="ir.sequence">
+    <field name="name">Kontrak WF</field>
+    <field name="code">hr.workflow.kontrak</field>
+    <field name="prefix">KWF/%(year)s/</field>
+    <field name="padding">4</field>
+    <field name="company_id" eval="False"/>
+  </record>
+
+  <!-- Cron: auto-trigger by H-X -->
+  <record id="ir_cron_hr_wf_kontrak" model="ir.cron">
+    <field name="name">WF Kontrak H-X Auto Trigger</field>
+    <field name="model_id" ref="model_hr_workflow_kontrak_cron"/>
+    <field name="state">code</field>
+    <field name="code">model.cron_trigger_contracts()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- Cron: queue sender -->
+  <record id="ir_cron_hr_wf_queue_sender" model="ir.cron">
+    <field name="name">WF Outbound Queue Sender</field>
+    <field name="model_id" ref="model_hr_workflow_queue"/>
+    <field name="state">code</field>
+    <field name="code">model.cron_send()</field>
+    <field name="interval_number">5</field>
+    <field name="interval_type">minutes</field>
+    <field name="active">True</field>
+  </record>
+</odoo>

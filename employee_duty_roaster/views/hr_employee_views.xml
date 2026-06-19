@@ -1,0 +1,130 @@
+<odoo>
+    <record id="view_hr_employee_form_roaster" model="ir.ui.view">
+        <field name="name">hr.employee.form.duty.roaster</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Duty Roaster Info">
+                    <group>
+                        <separator string="Basic Info"/>
+                        <field name="x_nik_karyawan"/>
+                        <field name="x_project_code"/>
+                        <field name="x_project_name"/>
+                        <field name="x_cost_center"/>
+                        <field name="x_designation"/>
+                        <field name="x_employee_level"/>
+                        <field name="x_employee_status"/>
+                        <field name="x_employee_status_actual"/>
+                        <field name="x_date_joined"/>
+                        <field name="x_exit_date"/>
+                        <field name="x_contract_end_date"/>
+                        <field name="x_complete_profile"/>
+
+                        <separator string="Region and Project"/>
+                        <field name="x_region_id"/>
+                        <!-- <field name="x_region_code"/> -->
+                        <field name="x_cluster_code"/>
+                        <field name="x_sub_cluster"/>
+                        <field name="x_total_site"/>
+                        <field name="x_koordinator_name"/>
+                        <field name="x_direct_manager_id"/>
+                        <field name="x_direct_manager_name"/>
+                        <field name="x_service_manager_id"/>
+
+                        <separator string="Contact Details"/>
+                        <field name="x_primary_phone"/>
+                        <field name="x_secondary_phone"/>
+                        <field name="x_personal_email"/>
+
+                        <separator string="Identity and Licenses"/>
+                        <field name="x_ktp_number"/>
+                        <field name="x_ktp_photo"/>
+                        <field name="x_pass_id_number"/>
+                        <field name="x_pass_id_photo"/>
+                        <field name="x_training_k3"/>
+                        <field name="x_license_photo"/>
+
+                        <separator string="Driving License 1"/>
+                        <field name="x_sim_type"/>
+                        <field name="x_sim_number"/>
+                        <field name="x_sim_photo"/>
+                        <field name="x_sim_expired_date"/>
+
+                        <separator string="Driving License 2"/>
+                        <field name="x_sim_type_2"/>
+                        <field name="x_sim_number_2"/>
+                        <field name="x_sim_photo_2"/>
+                        <field name="x_sim_expired_date_2"/>
+
+                        <separator string="Position"/>
+                        <field name="x_position_job"/>
+                        <!-- <field name="x_position"/> -->
+                        <!-- <field name="x_sub_position"/> -->
+
+                        <separator string="Other"/>
+                        <field name="x_account_mateline"/>
+                        <field name="x_greatday_archive_whitelist"/>
+                        <!-- <field name="duty_roster_blacklist"/> -->
+                        <!-- <button name="action_blacklist_employee"
+                            type="object"
+                            string="Blacklist Employee"
+                            class="btn btn-danger"
+                            groups="duty_roster.duty_roster_hr_role,duty_roster.duty_roster_psm_role,duty_roster.duty_roster_sm_role"
+                            invisible="duty_roster_blacklist == True"/> -->
+                        <field name="x_changed_after_sync"/>
+                        <field name="x_changed_fields"/>
+                    </group>
+                    <header>
+                        <!-- <button name="action_sync_darwinbox"
+                                string="Sync Darwinbox"
+                                type="object"
+                                groups="duty_roster.duty_roster_psm_role"
+                                class="btn-primary"/> -->
+                        <button name="action_sync_employees_greatday"
+                            string="Sync GreatDay"
+                            type="object"
+                            groups="duty_roster.duty_roster_psm_role"
+                            class="btn-primary"/>  
+                        <button name="action_update_parent_id_from_greatday"
+                            string="Sync Parent Employee"
+                            type="object"
+                            groups="duty_roster.duty_roster_psm_role"
+                            class="btn-primary"/>   
+                        <button name="action_sync_employees_user"
+                            string="Sync Employee User"
+                            type="object"
+                            groups="duty_roster.duty_roster_psm_role"
+                            class="btn-primary"/>     
+
+                        <button name="action_create_users_for_all_employees"
+                            string="Create New Employee's User"
+                            type="object"
+                            groups="duty_roster.duty_roster_psm_role"
+                            class="btn-primary"/>                 
+                            
+                        <button name="action_blacklist_employee"
+                            type="object"
+                            string="Blacklist Employee"
+                            class="oe_highlight"
+                            invisible="duty_roster_blacklist == True"/>
+                    </header>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <record id="hr_employee_view_search_inherit_nik" model="ir.ui.view">
+        <field name="name">hr.employee.search.nik</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="x_nik_karyawan" string="NIK"/>
+                <filter name="greatday_archive_whitelist"
+                    string="GreatDay Archive Whitelist"
+                    domain="[('x_greatday_archive_whitelist', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

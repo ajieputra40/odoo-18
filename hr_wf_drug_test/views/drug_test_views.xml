@@ -1,0 +1,72 @@
+<odoo>
+  <!-- <menuitem id="menu_workflows_root" name="Workflows" sequence="10" groups="base.group_user"/> -->
+
+  <record id="action_hr_wf_drug_test" model="ir.actions.act_window">
+    <field name="name">Drug Test</field>
+    <field name="res_model">hr.workflow.drug.test</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_hr_wf_drug_test"
+            name="Drug Test"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_wf_drug_test"
+            sequence="70"
+            groups="base.group_user"/>
+
+  <!-- Form -->
+  <record id="view_hr_wf_drug_test_form" model="ir.ui.view">
+    <field name="name">hr.workflow.drug.test.form</field>
+    <field name="model">hr.workflow.drug.test</field>
+    <field name="arch" type="xml">
+      <form string="Drug Test Workflow">
+        <header>
+          <button name="action_submit_l1" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+          <button name="action_l1_approve" type="object" string="L1 Approve" invisible="state != 'l1'"/>
+          <button name="action_ir_approve" type="object" string="IR Approve" groups="hr_wf_kontrak.group_ir" invisible="state != 'ir'"/>
+          <button name="action_srm_set_result_negative" type="object" string="Set Negative" groups="hr_wf_drug_test.group_srm" invisible="state != 'srm'"/>
+          <button name="action_srm_set_result_positive" type="object" string="Set Positive" class="oe_highlight" groups="hr_wf_drug_test.group_srm" invisible="state != 'srm'"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done','cancel')"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,l1,srm,ir,done"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="employee_id" readonly="1"/>
+            <field name="test_date"/>
+            <!-- <field name="evidence" filename="evidence_filename"/> -->
+            <!-- <field name="evidence" widget="binary" filename="evidence_filename"
+              options="{'accept':'image/*', 'capture':'camera'}"/> -->
+            <field name="evidence" 
+                  widget="image"
+                  preview_image="evidence"
+                  filename="evidence_filename"
+                  options="{'accept':'image/*', 'capture':'camera'}"
+            />
+          </group>
+          <group string="Result">
+            <field name="result"/>
+            <field name="termination_triggered"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- List -->
+  <record id="view_hr_wf_drug_test_list" model="ir.ui.view">
+    <field name="name">hr.workflow.drug.test.list</field>
+    <field name="model">hr.workflow.drug.test</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="test_date"/>
+        <field name="state"/>
+        <field name="result"/>
+        <field name="termination_triggered"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+</odoo>

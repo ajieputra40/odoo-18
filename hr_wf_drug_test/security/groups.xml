@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_srm" model="res.groups">
+        <field name="name">Drug Test - SRM</field>
+    </record>
+</odoo>

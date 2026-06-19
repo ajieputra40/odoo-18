@@ -1,0 +1,51 @@
+<odoo>
+
+  <!-- list VIEW -->
+  <record id="view_hr_wf_atk_stock_list" model="ir.ui.view">
+    <field name="name">hr.wf.atk.stock.list</field>
+    <field name="model">hr.wf.atk.stock</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="size"/>
+        <field name="type"/>
+        <field name="uom"/>
+        <field name="qty_on_hand"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM VIEW -->
+  <record id="view_hr_wf_atk_stock_form" model="ir.ui.view">
+    <field name="name">hr.wf.atk.stock.form</field>
+    <field name="model">hr.wf.atk.stock</field>
+    <field name="arch" type="xml">
+      <form string="ATK Stock">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="size"/>
+            <field name="type"/>
+            <field name="uom"/>
+            <field name="qty_on_hand"/>
+            <field name="note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="action_hr_wf_atk_stock" model="ir.actions.act_window">
+    <field name="name">ATK Stock</field>
+    <field name="res_model">hr.wf.atk.stock</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- MENU -->
+  <menuitem id="menu_hr_wf_atk_stock"
+            name="ATK Stock"
+            parent="menu_hr_wf_atk_root"
+            action="action_hr_wf_atk_stock"/>
+
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_res_partner_form_inherit_dms" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.dms</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//sheet" position="inside">
+                <group string="DMS Integration">
+                    <field name="dms_id" readonly="1"/>
+                    <field name="dealer_company_id" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

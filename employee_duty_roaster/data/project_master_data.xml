@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_master_default" model="project.master">
+        <field name="project_code">DEF001</field>
+        <field name="project_name">Default Project</field>
+        <field name="descrption"></field>
+    </record>
+</odoo>

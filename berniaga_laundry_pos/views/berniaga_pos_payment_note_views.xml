@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_berniaga_pos_payment_note_list" model="ir.ui.view">
+        <field name="name">berniaga.pos.payment.note.list</field>
+        <field name="model">berniaga.pos.payment.note</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_berniaga_pos_payment_note_form" model="ir.ui.view">
+        <field name="name">berniaga.pos.payment.note.form</field>
+        <field name="model">berniaga.pos.payment.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_berniaga_pos_payment_note" model="ir.actions.act_window">
+        <field name="name">POS Payment Notes</field>
+        <field name="res_model">berniaga.pos.payment.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

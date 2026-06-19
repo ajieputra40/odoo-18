@@ -1,0 +1,27 @@
+<odoo>
+
+    <record model="ir.ui.view" id="ics_partner_group_view_list">
+        <field name="name">ics.partner.group.view.list</field>
+        <field name="model">partner.group</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" required="1" string="Name"/>
+                <field name="type" required="1" string="Type"/>
+                <field name="company_ids" widget="many2many_tags" string="Company"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="ics_partner_group_action_window">
+        <field name="name">Partner Group</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">partner.group</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem name="Partner Group"
+              id="menu_partner_group"
+              parent="contacts.res_partner_menu_config"
+              action="ics_partner_group_action_window"
+              sequence="3"/>
+</odoo>

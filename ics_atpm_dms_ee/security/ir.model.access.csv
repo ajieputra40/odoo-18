@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ics_dms_log_user,ics.dms.log user,model_ics_dms_log,base.group_user,1,0,0,0
+access_ics_dms_log_manager,ics.dms.log manager,model_ics_dms_log,base.group_system,1,1,0,0
+access_sale_order_warranty_line_user,sale.order.warranty.line user,model_sale_order_warranty_line,sales_team.group_sale_salesman,1,1,1,1
+access_sale_order_warranty_line_manager,sale.order.warranty.line manager,model_sale_order_warranty_line,sales_team.group_sale_manager,1,1,1,1

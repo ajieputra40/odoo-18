@@ -1,0 +1,184 @@
+<odoo>
+    <record model="ir.ui.view" id="approval_matrix_kanban_view">
+        <field name="name">Approval Matrix Kanban</field>
+        <field name="model">approval.matrix</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="create_date"/>
+                <field name="create_uid"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <span>
+                                            <t t-esc="record.name.value"/>
+                                        </span>
+                                    </strong>
+                                </div>
+                                <strong>
+                                    <span>
+                                        <span t-esc="record.company_id.value" />
+                                    </span>
+                                </strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left text-muted">
+                                    <span>
+                                        <t t-esc="record.create_uid.value"/>
+                                        <t t-esc="record.create_date.value"/>
+                                    </span>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <span class="pull-right text-right">
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="approval_matrix_list_view">
+        <field name="name">Approval Matrix Tree</field>
+        <field name="model">approval.matrix</field>
+        <field name="arch" type="xml">
+            <list string="Approval Matrix">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="approver_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="approval_matrix_form_view">
+        <field name="name">Approval Matrix Form</field>
+        <field name="model">approval.matrix</field>
+        <field name="arch" type="xml">
+            <form string="Approval Matrix">
+                <header></header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <h1>
+                        <field name="name" placeholder="Matrix Name" />
+                    </h1>
+                    <h4>
+                        <field name="company_id" placeholder="Company" />
+                    </h4>
+                    <group>
+                        <field name="model_id" invisible="context.get('default_res_model')" />
+                        <field name="res_model" invisible="context.get('default_res_model')" readonly="context.get('default_res_model')" />
+                    </group>
+                    <notebook>
+                        <page id="page_rules" string="Rules">
+                            <field name="rule_ids" context="{'default_model_id':model_id}">
+                                <list>
+                                    <field name="model_id" />
+                                    <field name="field_id" domain="[('model_id','=',model_id)]" />
+                                    <field name="operator" />
+                                    <field name="value" />
+
+                                    <field name="related_field_model" />
+                                    <field name="m2o_value_id" />
+                                    <field name="m2o_value" widget="reference"/>
+
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="model_id" />
+                                            <field name="field_id" domain="[('model_id','=',model_id),
+                                            ('ttype','in',('boolean', 'char', 'float', 'many2one', 'monetary', 'selection'))]" />
+                                            <field name="operator" />
+                                            <field name="value" invisible="related_field_model != False"/>
+                                            <field name="related_field_model" />
+                                            <field name="m2o_value_id" widget="M2oReference" options="{'model_field':'related_field_model'}" invisible="related_field_model == False"/>
+                                            <field name="m2o_value" invisible="related_field_model == False"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                            <div style="margin-top: 4px;">
+                                <h3>Help with Rules Definitions</h3>
+                                <ul>
+                                    <li>
+                                        <code>operator equal, not equal</code> : This operator only used if value type is char</li>
+                                    <li>
+                                        <code>operator except equal, not equa</code> : This operator only used if value type is integer or float</li>
+                                    <li>
+                                        <code>field many2one</code> : If field selected is many2one, the value set is should b ethe record id</li>
+                                </ul>
+                                <div>
+                                    <p>Example of Rule Definition</p>
+                                    <table class="border-black" style="border: 1px solid black;">
+                                        <tr class="border-black" style="border: 1px solid black;">
+                                            <th style="border: 1px solid black;">Field</th>
+                                            <th style="border: 1px solid black;">Operator</th>
+                                            <th style="border: 1px solid black;">Value</th>
+                                        </tr>
+                                        <tr style="border: 1px solid black;">
+                                            <td style="border: 1px solid black;">reference</td>
+                                            <td style="border: 1px solid black;">equal</td>
+                                            <td style="border: 1px solid black;">VO2022</td>
+                                        </tr>
+                                        <tr style="border: 1px solid black;">
+                                            <td style="border: 1px solid black;">total</td>
+                                            <td style="border: 1px solid black;">=</td>
+                                            <td style="border: 1px solid black;">20000</td>
+                                        </tr>
+                                        <tr style="border: 1px solid black;">
+                                            <td style="border: 1px solid black;">partner</td>
+                                            <td style="border: 1px solid black;">=</td>
+                                            <td style="border: 1px solid black;">4 (id of partner record)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </page>
+                        <page id="page_approver" string="Approver">
+                            <group>
+                                <field name="dept_manager_as_approver" invisible="1"/>
+                                <field name="user_request_field_id" invisible="1" domain="[('model_id','=',model_id), ('ttype','=','many2one'), ('relation','=','res.users')]" options="{'no_quick_create':True,'no_create':True}"/>
+
+                            </group>
+                            <field name="approver_ids" invisible="dept_manager_as_approver == True" readonly="dept_manager_as_approver == True">
+                                <list editable="bottom">
+                                    <field name="seq" />
+                                    <field name="user_ids" widget="many2many_tags" />
+                                    <field name="require_all_approver" />
+                                    <field name="min_approver" invisible="require_all_approver == True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="action_approval_matrix">
+        <field name="name">Approval Matrix</field>
+        <field name="res_model">approval.matrix</field>
+        <field name='view_mode'>kanban,list,form</field>
+        <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('ics_approval_matrix.approval_matrix_kanban_view'), 'sequence':1}),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('ics_approval_matrix.approval_matrix_list_view'), 'sequence':2}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('ics_approval_matrix.approval_matrix_form_view'), 'sequence':3})
+                ]"/>
+    </record>
+
+    <menuitem id="root_menu" name="Approval Matrix" web_icon="ics_approval_matrix,static/src/img/menu-icon.png" sequence="80" groups="group_approval_matrix_manager" />
+
+    <menuitem action="action_approval_matrix" id="approval_matrix_menu" name="Approval Matrix Rule" sequence="11" groups="group_approval_matrix_manager" parent="ics_approval_matrix.root_menu" />
+</odoo>

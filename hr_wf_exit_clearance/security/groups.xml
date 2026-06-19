@@ -1,0 +1,18 @@
+<odoo>
+  <record id="group_scm" model="res.groups">
+    <field name="name">SCM</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+  <record id="group_asset" model="res.groups">
+    <field name="name">Asset</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+  <record id="group_opex" model="res.groups">
+    <field name="name">Admin Operation / Opex</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+  <record id="group_payroll" model="res.groups">
+    <field name="name">Exit Clearance Payroll</field>
+    <field name="category_id" ref="base.module_category_human_resources"/>
+  </record>
+</odoo>

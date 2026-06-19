@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="inside">
+                <setting id="default_coa_dp_request" string="Booking Fee &amp; DP" company_dependent="1" help="Select a Account for Down Payment Request">
+                    <div class="content-group">
+                        <div class="row">
+                            <label for="dp_account_id" class="col-lg-4 o_light_label"/>
+                            <field name="dp_account_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="booking_fee_account_id" class="col-lg-4 o_light_label"/>
+                            <field name="booking_fee_account_id" class="w-50"/>
+                        </div>
+                        <div class="row">
+                            <label for="dp_journal_id" class="col-lg-4 o_light_label"/>
+                            <field name="dp_journal_id" class="w-50"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

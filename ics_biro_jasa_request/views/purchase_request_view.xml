@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<!-- Copyright 2018-2019 ForgeFlow, S.L.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<odoo>
+
+    <record id="ics_bjr_view_purchase_request_form" model="ir.ui.view">
+            <field name="name">purchase.request.view.form.inherit.ics_bjr</field>
+            <field name="model">purchase.request</field>
+            <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_view_purchase_request_line']" position="after">
+                    <button
+                            type="object"
+                            name="action_view_biro_jasa_request_line"
+                            class="oe_stat_button"
+                            invisible="biro_jasa_count == 0"
+                            icon="fa-pencil"
+                        >
+                            <field name="biro_jasa_count" widget="statinfo" string="Biro Jasa Request" />
+                        </button>
+                </xpath>
+            </field>
+    </record>
+
+</odoo>

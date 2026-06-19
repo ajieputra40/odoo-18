@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_account_account_form_ics_flag" model="ir.ui.view">
+    <field name="name">account.account.form.ics.flag</field>
+    <field name="model">account.account</field>
+    <field name="inherit_id" ref="account.view_account_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="DMS"><group><field name="ics_dms_integration"/></group></page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_account_tax_form_ics_flag" model="ir.ui.view">
+    <field name="name">account.tax.form.ics.flag</field>
+    <field name="model">account.tax</field>
+    <field name="inherit_id" ref="account.view_tax_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_account_journal_form_ics_flag" model="ir.ui.view">
+    <field name="name">account.journal.form.ics.flag</field>
+    <field name="model">account.journal</field>
+    <field name="inherit_id" ref="account.view_account_journal_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_product_category_form_ics_flag" model="ir.ui.view">
+    <field name="name">product.category.form.ics.flag</field>
+    <field name="model">product.category</field>
+    <field name="inherit_id" ref="product.product_category_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_uom_category_form_ics_flag" model="ir.ui.view">
+    <field name="name">uom.category.form.ics.flag</field>
+    <field name="model">uom.category</field>
+    <field name="inherit_id" ref="uom.product_uom_categ_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_uom_uom_form_ics_flag" model="ir.ui.view">
+    <field name="name">uom.uom.form.ics.flag</field>
+    <field name="model">uom.uom</field>
+    <field name="inherit_id" ref="uom.product_uom_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_product_template_form_ics_flag" model="ir.ui.view">
+    <field name="name">product.template.form.ics.flag</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="DMS"><group><field name="ics_dms_integration"/></group></page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_product_product_form_ics_flag" model="ir.ui.view">
+    <field name="name">product.product.form.ics.flag</field>
+    <field name="model">product.product</field>
+    <field name="inherit_id" ref="product.product_normal_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_res_partner_category_form_ics_flag" model="ir.ui.view">
+    <field name="name">res.partner.category.form.ics.flag</field>
+    <field name="model">res.partner.category</field>
+    <field name="inherit_id" ref="base.view_partner_category_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS"><field name="ics_dms_integration"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_res_partner_form_ics_flag" model="ir.ui.view">
+    <field name="name">res.partner.form.ics.flag</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="DMS"><group><field name="ics_dms_integration"/></group></page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_product_attribute_form_ics_flag" model="ir.ui.view">
+    <field name="name">product.attribute.form.ics.flag</field>
+    <field name="model">product.attribute</field>
+    <field name="inherit_id" ref="product.product_attribute_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="DMS">
+          <field name="ics_dms_integration"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

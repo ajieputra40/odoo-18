@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_leasing_request_form_inherit_add_invoice_cancel" model="ir.ui.view">
+    <field name="name">leasing.request.form.inherit.add.invoice.cancel</field>
+    <field name="model">leasing.request</field>
+    <field name="inherit_id" ref="ics_leasing_request.view_leasing_request_form"/>
+    <field name="priority" eval="90"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//header/button[@name='action_post']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+
+      <xpath expr="//header/button[@name='button_approved']" position="after">
+        <button name="action_create_invoice"
+                string="Create Invoice"
+                type="object"
+                class="btn-primary"
+                invisible="state != 'approved'"/>
+      </xpath>
+
+      <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_leasing_invoice"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-pencil-square-o"
+                    invisible="leasing_invoice_id == False">
+              <field name="invoice_count" widget="statinfo" string="Invoice"/>
+            </button>
+          </div>
+          <notebook></notebook>
+      </sheet>
+
+    </field>
+  </record>
+</odoo>

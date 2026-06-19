@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_drug_test_user,hr.workflow.drug.test.user,model_hr_workflow_drug_test,base.group_user,1,1,1,0
+access_drug_test_srm,hr.workflow.drug.test.srm,model_hr_workflow_drug_test,hr_wf_drug_test.group_srm,1,1,0,0
+access_drug_test_ir,hr.workflow.drug.test.ir,model_hr_workflow_drug_test,hr_wf_kontrak.group_ir,1,1,0,0
+access_drug_test_admin_project,hr.workflow.drug.test.admin.project,model_hr_workflow_drug_test,hr_wf_super_admin.group_admin_project,1,1,1,0
+access_drug_test_cancel_wizard,access_drug_test_cancel_wizard,model_hr_workflow_drug_test_cancel_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,1 @@
+from . import gd_letter_template

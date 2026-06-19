@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- account.account -->
+  <record id="view_account_account_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">account.account.form.inherit.atpm</field>
+    <field name="model">account.account</field>
+    <field name="inherit_id" ref="account.view_account_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- account.tax -->
+  <record id="view_account_tax_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">account.tax.form.inherit.atpm</field>
+    <field name="model">account.tax</field>
+    <field name="inherit_id" ref="account.view_tax_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- account.journal -->
+  <record id="view_account_journal_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">account.journal.form.inherit.atpm</field>
+    <field name="model">account.journal</field>
+    <field name="inherit_id" ref="account.view_account_journal_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- product.category -->
+  <record id="view_product_category_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">product.category.form.inherit.atpm</field>
+    <field name="model">product.category</field>
+    <field name="inherit_id" ref="product.product_category_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- product.template -->
+  <record id="view_product_template_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">product.template.form.inherit.atpm</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- product.product -->
+  <record id="view_product_product_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">product.product.form.inherit.atpm</field>
+    <field name="model">product.product</field>
+    <field name="inherit_id" ref="product.product_normal_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- uom.category -->
+  <record id="view_uom_category_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">uom.category.form.inherit.atpm</field>
+    <field name="model">uom.category</field>
+    <field name="inherit_id" ref="uom.product_uom_categ_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- uom.uom -->
+  <record id="view_uom_uom_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">uom.uom.form.inherit.atpm</field>
+    <field name="model">uom.uom</field>
+    <field name="inherit_id" ref="uom.product_uom_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- <record id="view_warranty_group_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">warranty.group.form.inherit.atpm</field>
+    <field name="model">warranty.group</field>
+    <field name="inherit_id" ref="ics_dms_flags_ee_build.view_warranty_group_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_warranty_component_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">warranty.component.form.inherit.atpm</field>
+    <field name="model">warranty.component</field>
+    <field name="inherit_id" ref="ics_dms_flags_ee_build.view_warranty_component_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record> -->
+
+  <!-- Partner Group (Tags) -->
+  <record id="view_res_partner_category_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">res.partner.category.form.inherit.atpm</field>
+    <field name="model">res.partner.category</field>
+    <field name="inherit_id" ref="base.view_partner_category_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Partner -->
+  <record id="view_res_partner_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">res.partner.form.inherit.atpm</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info"><field name="atpm_id" readonly="1"/></group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Company -->
+  <record id="view_res_company_form_inherit_atpm" model="ir.ui.view">
+    <field name="name">res.company.form.inherit.atpm</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="ATPM Info">
+          <field name="atpm_id" readonly="1"/>
+          <field name="x_atpm_registered" readonly="1"/>
+          <field name="x_atpm_company" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

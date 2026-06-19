@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+ics_access_dms_order_manager,ics_access_dms_order_manager,model_dms_order,base.group_system,1,1,1,1
+ics_access_dms_order_user,ics_access_dms_order_user,model_dms_order,base.group_user,1,0,0,0
+ics_access_dms_order_line_manager,ics_access_dms_order_line_manager,model_dms_order_line,base.group_system,1,1,1,1
+ics_access_dms_order_invoice_manager,ics_access_dms_order_invoice_manager,model_dms_order_invoice,base.group_system,1,1,1,1
+ics_access_dms_order_lot_manager,ics_access_dms_order_lot_manager,model_dms_order_lot,base.group_system,1,1,1,1

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_res_config_settings_dms_app" model="ir.ui.view">
+    <field name="name">res.config.settings.dms.app</field>
+    <field name="model">res.config.settings</field>
+    <field name="priority" eval="15"/>
+    <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form/app[last()]" position="after">
+        <app data-string="DMS Integration" string="DMS Integration" name="dms_integration">
+          <block title="DMS Integration Settings" name="dms_integration_settings">
+
+            <div class="o_setting_box col-12 col-lg-6 o_searchable_setting">
+              <div class="o_setting_right_pane">
+                <span class="o_form_label">Peer Base URL</span>
+                <div class="d-flex">
+                  <field name="ics_dms_base_url" placeholder="https://peer.example.com/api"/>
+                </div>
+              </div>
+            </div>
+
+            <div class="o_setting_box col-12 col-lg-6 o_searchable_setting">
+              <div class="o_setting_right_pane">
+                <span class="o_form_label">Outbound API Key (send to peer)</span>
+                <div class="d-flex">
+                  <field name="ics_dms_outbound_key" widget="password" placeholder="peer key we SEND"/>
+                </div>
+              </div>
+            </div>
+
+            <div class="o_setting_box col-12 col-lg-6 o_searchable_setting">
+              <div class="o_setting_right_pane">
+                <span class="o_form_label">Inbound Expected Key (from peer)</span>
+                <div class="d-flex">
+                  <field name="ics_dms_inbound_key" widget="password" placeholder="our key peer SENDS"/>
+                </div>
+              </div>
+            </div>
+
+            <div class="o_setting_box col-12 col-lg-6 o_searchable_setting">
+              <div class="o_setting_right_pane">
+                <span class="o_form_label">Peer Session Auth (for /web/session/authenticate)</span>
+                <div class="d-flex flex-column gap-2">
+                  <field name="ics_dms_peer_db" placeholder="peer database name (e.g., mydb)"/>
+                  <field name="ics_dms_peer_login" placeholder="peer username (e.g., admin)"/>
+                  <field name="ics_dms_peer_password" widget="password" placeholder="peer password"/>
+                </div>
+                <div class="text-muted mt-1">
+                  Used to establish a session on the peer before any API call.
+                </div>
+              </div>
+            </div>
+
+          </block>
+        </app>
+      </xpath>
+    </field>
+  </record>
+</odoo>

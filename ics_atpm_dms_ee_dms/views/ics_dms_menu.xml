@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Root app menu -->
+  <menuitem id="menu_ics_dms_root" name="DMS Integration" sequence="10"
+            web_icon="nama_modul,static/description/icon.png"/>
+
+  <!-- Action to open settings -->
+  <record id="action_ics_dms_settings" model="ir.actions.act_window">
+    <field name="name">Configuration</field>
+    <field name="res_model">ics.dms.settings</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+    <field name="context">{}</field>
+  </record>
+
+  <!-- Configuration -->
+  <menuitem id="menu_ics_dms_configuration" name="Configuration" parent="menu_ics_dms_root"
+            action="action_ics_dms_settings" sequence="1" groups="ics_dms_access_control.group_dms_admin"/>
+
+  <!-- Jobs/Logs -->
+  <menuitem id="menu_ics_dms_jobs" name="Jobs &amp; Logs" parent="menu_ics_dms_root"
+            action="action_ics_webhook_job" sequence="2" groups="ics_dms_access_control.group_dms_admin"/>
+</odoo>

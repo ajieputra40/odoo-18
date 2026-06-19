@@ -1,0 +1,10 @@
+<odoo>
+    <record id="seq_consumable_request" model="ir.sequence">
+        <field name="name">Consumable Request</field>
+        <field name="code">consumable.request</field>
+        <field name="prefix">CR-</field>
+        <field name="suffix">-%(day)s%(month)s%(year)s</field>
+        <field name="padding">5</field> <!-- menghasilkan 00001 -->
+        <field name="company_id" eval="False"/> <!-- atau set per company kalau perlu -->
+    </record>
+</odoo>

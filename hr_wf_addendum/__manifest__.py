@@ -1,0 +1,20 @@
+{
+    "name": "HR Addendum Workflow",
+    "summary": "Addendum workflow with SG&A vs COGS branching, multi-step approvals, letter/email generation",
+    "version": "18.0.1.0.0",
+    "license": "LGPL-3",
+    "category": "Human Resources",
+    "depends": ["base", "mail", "hr", "employee_duty_roaster"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "data/data.xml",
+        "data/mail_templates.xml",
+        "views/menu.xml",
+        "views/addendum_views.xml",
+        "reports/addendum_report_templates.xml",
+        "reports/addendum_report_actions.xml",
+    ],
+    "installable": True,
+}

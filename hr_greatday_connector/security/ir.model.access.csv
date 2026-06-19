@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_greatday_log_user,access.hr.greatday.log.user,model_hr_greatday_log,base.group_user,1,0,0,0
+access_hr_greatday_log_manager,access.hr.greatday.log.manager,model_hr_greatday_log,base.group_user,1,1,1,1
+access_hr_greatday_letter_user,access.hr.greatday.letter.user,model_hr_greatday_letter,base.group_user,1,1,1,0
+access_hr_greatday_letter_manager,access.hr.greatday.letter.manager,model_hr_greatday_letter,base.group_system,1,1,1,1

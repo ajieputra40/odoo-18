@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_idp_opex_activity_admin,idp.opex.activity admin,model_idp_opex_activity,idp_e_opex.group_idp_e_opex_admin,1,1,1,1
+access_idp_opex_activity_field,idp.opex.activity field,model_idp_opex_activity,idp_e_opex.group_idp_e_opex_field_team,1,0,0,0
+access_idp_opex_expense_type_admin,idp.opex.expense.type admin,model_idp_opex_expense_type,idp_e_opex.group_idp_e_opex_admin,1,1,1,1
+access_idp_opex_expense_type_field,idp.opex.expense.type field,model_idp_opex_expense_type,idp_e_opex.group_idp_e_opex_field_team,1,0,0,0
+access_idp_opex_period_admin,idp.opex.period admin,model_idp_opex_period,idp_e_opex.group_idp_e_opex_admin,1,1,1,1
+access_idp_opex_period_field,idp.opex.period field,model_idp_opex_period,idp_e_opex.group_idp_e_opex_field_team,1,0,0,0
+access_idp_opex_request_admin,idp.opex.request admin,model_idp_opex_request,idp_e_opex.group_idp_e_opex_admin,1,1,1,1
+access_idp_opex_request_field,idp.opex.request field,model_idp_opex_request,idp_e_opex.group_idp_e_opex_field_team,1,1,1,0
+access_idp_opex_settlement_admin,idp.opex.settlement admin,model_idp_opex_settlement,idp_e_opex.group_idp_e_opex_admin,1,1,1,1
+access_idp_opex_settlement_field,idp.opex.settlement field,model_idp_opex_settlement,idp_e_opex.group_idp_e_opex_field_team,1,1,1,0

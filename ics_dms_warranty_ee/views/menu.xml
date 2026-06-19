@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ics_dms_warranty_root" name="Warranty" parent="ics_atpm_dms_ee.menu_ics_dms_root" sequence="3"/>
+    <menuitem id="menu_ics_dms_warranty" name="Warranty" parent="menu_ics_dms_warranty_root" action="action_dms_warranty" sequence="10"/>
+    <menuitem id="menu_warranty_config" name="Warranty Management" parent="menu_ics_dms_warranty_root" groups="ics_dms_warranty_ee.group_dms_warranty_admin" sequence="20"/>
+    <menuitem id="menu_warranty_group" name="Warranty Group" parent="menu_warranty_config" action="action_warranty_group" sequence="10"/>
+    <menuitem id="menu_warranty_component" name="Warranty Component" parent="menu_warranty_config" action="action_warranty_component" sequence="20"/>
+</odoo>

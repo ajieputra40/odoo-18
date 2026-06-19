@@ -1,0 +1,94 @@
+<odoo>
+  <record id="view_hr_wf_sp_list" model="ir.ui.view">
+    <field name="name">hr.workflow.sp.list</field>
+    <field name="model">hr.workflow.sp</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="incident_date"/>
+        <field name="end_sp_date"/>
+        <field name="sp_level"/>
+        <field name="state"/>
+        <field name="requester_id"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_sp_cancel_wizard" model="ir.actions.act_window">
+    <field name="name">Cancel SP Workflow</field>
+    <field name="res_model">hr.workflow.sp.cancel.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <record id="view_hr_wf_sp_form" model="ir.ui.view">
+    <field name="name">hr.workflow.sp.form</field>
+    <field name="model">hr.workflow.sp</field>
+    <field name="arch" type="xml">
+      <form string="Surat Peringatan">
+        <header>
+          <button name="action_submit_to_ir" type="object" string="Submit to IR"
+                  invisible="state != 'draft'"
+                  class="oe_highlight"/>
+          <button name="action_ir_finalize" type="object" string="IR Finalize"
+                  class="oe_highlight" groups="hr_wf_kontrak.group_ir"
+                  invisible="state != 'ir'"/>
+          <!-- <button name="action_cancel" type="object" string="Cancel"
+                  invisible="state not in ('draft','ir')"/> -->
+          <button string="Cancel"
+                type="action"
+                name="%(action_sp_cancel_wizard)d"
+                class="btn btn-danger"
+                invisible="state not in ('draft','ir')"/>
+          <!-- <button name="action_print_sp_letter" type="object" string="Print SP Letter"
+                  invisible="state != 'done'"/> -->
+          <button name="action_generate_sp_letter_gd" type="object" string="Generate SP Letter on GD"
+                  invisible="state != 'done'" groups="hr_wf_kontrak.group_ir"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,ir,done"/>
+        </header>
+
+        <sheet>
+          <group>
+            <field name="name" readonly="1"/>
+            <field name="requester_id" readonly="1"/>
+            <field name="employee_id" required="1"
+                   domain="[('id', 'in', allowed_employee_ids)]"
+                   options="{'no_create': True}"/>
+            <field name="incident_date" required="1"/>
+            <field name="end_sp_date" required="1"/>
+            <field name="sp_level"/>
+          </group>
+          <group string="Details">
+            <field name="reason"/>
+            <field name="evidence" widget="image"/>
+            <field name="ir_note" 
+              invisible="state != 'ir'"/>
+          </group>
+
+          <notebook>
+            <page string="SP History (Employee)">
+              <field name="history_ids" readonly="1" context="{'default_employee_id': employee_id}">
+                <list>
+                  <field name="name"/>
+                  <field name="incident_date"/>
+                  <field name="end_sp_date"/>
+                  <field name="sp_level"/>
+                  <field name="state"/>
+                </list>
+              </field>
+            </page>
+            <page string="Chatter / Activities">
+              <field name="activity_ids"/>
+              <field name="message_follower_ids"/>
+              <field name="message_ids"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>

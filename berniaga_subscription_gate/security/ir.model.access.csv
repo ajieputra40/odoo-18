@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_subscription_gate_admin,berniaga.subscription.gate admin,model_berniaga_subscription_gate,berniaga_base.group_berniaga_admin,1,1,1,1
+access_subscription_gate_manager,berniaga.subscription.gate manager,model_berniaga_subscription_gate,berniaga_base.group_laundry_manager,1,1,1,1
+

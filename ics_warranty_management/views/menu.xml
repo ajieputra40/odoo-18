@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales menus -->
+    <menuitem id="menu_warranty_sales_config" name="Warranty Management" parent="sale.menu_sale_config" sequence="26" groups="ics_warranty_management.group_warranty_admin"/>
+    <menuitem id="menu_warranty_group" name="Warranty Group" parent="menu_warranty_sales_config" action="action_warranty_group" sequence="10" groups="ics_warranty_management.group_warranty_admin"/>
+    <menuitem id="menu_warranty_component" name="Warranty Component" parent="menu_warranty_sales_config" action="action_warranty_component" sequence="20" groups="ics_warranty_management.group_warranty_admin"/>
+
+    <menuitem id="menu_customer_warranty_sales" name="Customer Warranty" parent="sale.sale_order_menu" action="action_customer_warranty" sequence="41" groups="ics_warranty_management.group_warranty_user"/>
+    <menuitem id="menu_coupon_claim_request_sales" name="Coupon Claim Request" parent="sale.sale_order_menu" action="action_coupon_claim_request" sequence="42" groups="ics_warranty_management.group_warranty_user"/>
+    <menuitem id="menu_warranty_claim_request_sales" name="Warranty Claim Request" parent="sale.sale_order_menu" action="action_warranty_claim_request" sequence="43" groups="ics_warranty_management.group_warranty_user"/>
+
+    <!-- Repair menus -->
+    <record id="repair.repair_order_menu" model="ir.ui.menu">
+        <field name="sequence">5</field>
+    </record>
+
+    <menuitem id="menu_warranty_root" name="Warranty &amp; Coupon" parent="repair.menu_repair_order" sequence="6" groups="ics_warranty_management.group_warranty_user"/>
+    <menuitem id="menu_customer_warranty_repair" name="Customer Warranty" parent="menu_warranty_root" action="action_customer_warranty" sequence="20" groups="ics_warranty_management.group_warranty_user"/>
+    <menuitem id="menu_warranty_claim_request_repair" name="Warranty Claim Request" parent="menu_warranty_root" action="action_warranty_claim_request" sequence="30" groups="ics_warranty_management.group_warranty_user"/>
+    <menuitem id="menu_coupon_claim_request_repair" name="Coupon Claim Request" parent="menu_warranty_root" action="action_coupon_claim_request" sequence="29" groups="ics_warranty_management.group_warranty_user"/>
+</odoo>

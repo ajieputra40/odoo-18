@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_atpm_warranty" model="ir.ui.view">
+            <field name="name">purchase.order.form.atpm.warranty</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet//group//field[@name='currency_id']" position="after">
+                    <field name="atpm_warranty"/>
+                </xpath>
+                <xpath expr="//sheet/notebook" position="inside">
+                    <page string="Lot/Serial Number (Warranty)"
+                        invisible="atpm_warranty == False">
+                        <field name="warranty_line_ids" nolabel="1">
+                            <list editable="bottom"
+                                create="false"
+                                delete="false">
+                                <field name="product_id" readonly="1"/>
+                                <field name="quantity" readonly="1"/>
+                                <field name="product_uom" readonly="1"/>
+                                <field name="lot_id"
+                                    domain="[('product_id', '=', product_id),
+                                                '|', ('company_id', '=', False),
+                                                    ('company_id', '=', parent.company_id)]"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

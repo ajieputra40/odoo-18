@@ -1,0 +1,31 @@
+<odoo>
+
+    <record id="approval_mail_compose_message_wizard_form" model="ir.ui.view">
+        <field name="name">approval.mail.compose.message.form</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='subtype_is_log']" position="after">
+                <field name="is_approval_matrix" invisible="1"/>
+            </xpath>
+            <widget name="mail_composer_recipient_list" position="after">
+                <span name="approval_document_followers_text" invisible="is_approval_matrix == False">
+                    Approvers of the document
+                </span>
+            </widget>
+            <xpath expr="//field[@name='partner_ids']" position="attributes">
+                <attribute name="readonly">is_approval_matrix == True</attribute>
+            </xpath>
+            <!-- <xpath expr="//span[@name='document_followers_text']" position="attributes">00
+                <attribute name="invisible">is_approval_matrix == True</attribute>
+            </xpath> -->
+            <xpath expr="//footer/button[@special='cancel']" position="attributes">
+                <attribute name="invisible">is_approval_matrix == True</attribute>
+            </xpath>
+            <xpath expr="//footer" position="inside">
+                <button string="Cancel Wizard" class="btn-secondary" type="object" name="cancel_wizard" invisible="is_approval_matrix == False"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fixed_asset_upload_user,fixed.asset.upload,model_fixed_asset_upload,base.group_user,1,1,1,1
+access_fixed_asset_upload_line_user,fixed.asset.upload.line,model_fixed_asset_upload_line,base.group_user,1,1,1,1
+access_asset_opname_user,fixed.asset.upload,model_asset_opname,base.group_user,1,1,1,1
+access_asset_opname_line_user,fixed.asset.upload.line,model_asset_opname_line,base.group_user,1,1,1,1
+access_asset_category_user,asset.category.user,model_asset_category,base.group_user,1,0,0,0
+access_asset_item_user,asset.item.user,model_asset_item,base.group_user,1,0,0,0
+access_transition_out_user,fixed.asset.upload,model_transition_out,base.group_user,1,1,1,1
+access_transition_out_line_user,fixed.asset.upload.line,model_transition_out_line,base.group_user,1,1,1,1

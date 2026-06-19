@@ -1,0 +1,322 @@
+<odoo>
+    <template id="invoice_custom_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="show_page_number" t-value="True"/>
+                <t t-call="ics_surat_pesanan_kendaraan.external_layout_simple_custom_report">
+                    <t t-set="company" t-value="o.company_id"/>
+                    <t t-set="invoice_lines" t-value="o.invoice_line_ids"/>
+                    <t t-set="chunks" t-value="invoice_lines and [invoice_lines[i:i+10] for i in range(0, len(invoice_lines), 10)] or [[]]"/>
+                    <t t-foreach="enumerate(chunks)" t-as="chunk_data">
+                        <t t-set="chunk_index" t-value="chunk_data[0]"/>
+                        <t t-set="lines_chunk" t-value="chunk_data[1]"/>
+                        <div class="page" t-att-style="'font-size: 12px; font-family: sans-serif;' + (' page-break-after: always;' if chunk_index &lt; (len(chunks) - 1) else '')">
+                            <t t-set="doc" t-value="o.with_context(lang=o.partner_id.lang)"/>
+                            <t t-if="chunk_index == 0">
+                                <div class="row justify-content-center">
+                                    <div class="col-12">
+                                        <h2 class="text-center" style="margin-top: 10px; font-color: #0000;">
+                                            <strong t-if="o.state not in ['draft' 'cancel']" t-field="o.name"/>
+                                            <strong t-else="" style="font-color: #0000;">Invoice Draft</strong>
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="d-flex mt-5">
+                                    <div style="width: 60%;" class="pe-3">
+
+                                        <div class="d-flex mt-2">
+                                            <div style="width: 100%;">
+                                                <strong>Bill To</strong>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div style="width: 25%; ">
+                                                <strong>Name</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <strong t-field="o.partner_id.name"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div style="width: 25%; ">
+                                                <strong>NPWP</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <span t-field="o.partner_id.vat"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div style="width: 25%; ">
+                                                <strong>Address</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': True, 'no_label': True}"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mt-2">
+                                            <div style="width: 25%;">
+                                                <strong>Delivery Address</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <div t-field="o.partner_shipping_id" t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': True, 'no_label': True}"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="width: 40%;">
+                                        <div class="d-flex">
+                                            <div style="width: 25%;">
+                                                <strong>From</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <span t-if="o.line_ids.sale_line_ids.order_id" t-field="o.line_ids.sale_line_ids.order_id"/>
+                                                <span t-else="">-</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div style="width: 25%;">
+                                                <strong>Due Date</strong>
+                                            </div>
+                                            <div style="width: 5%;">:</div>
+                                            <div style="width: 70%;">
+                                                <span t-field="o.invoice_date_due" t-options="{'format': 'dd/MM/yyyy'}"/>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="mt-4 mb-2">
+                                    <strong>No Purchase Order :</strong>
+                                    <span class="pl-2" t-field="o.ref">-</span>
+                                </div>
+                            </t>
+                            <table class="table table-bordered" name="invoice_line_table">
+                                <thead>
+                                    <tr>
+                                        <th name="th_number" class="text-center" style="width: 5%;">
+                                            <strong>No.</strong>
+                                        </th>
+                                        <th name="th_description" class="text-start">
+                                            <strong>Description</strong>
+                                        </th>
+                                        <th name="th_priceunit" class="text-end">
+                                            <strong>Price/unit</strong>
+                                        </th>
+                                        <th name="th_quantity" class="text-end">
+                                            <strong>Qty</strong>
+                                        </th>
+                                        <th name="th_subtotal" class="text-end">
+                                            <strong>Total</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="invoice_tbody">
+                                    <t t-set="i" t-value="(chunk_index * 10) + 1"/>
+                                    <t t-foreach="lines_chunk" t-as="line">
+                                        <tr>
+                                            <td class="text-center">
+                                                <span t-esc="i"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                <span t-field="line.price_unit" t-options="{'widget': 'float', 'precision':0}"/>
+                                                <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-field="line.quantity" t-options="{'widget': 'float', 'precision':0}"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                <span t-esc="(line.price_unit or 0.0) * (line.quantity or 0.0)" t-options="{'widget': 'float', 'precision':0}"/>
+                                                <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="i" t-value="i + 1"/>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <t t-if="chunk_index == (len(chunks) - 1)">
+                                <!-- bawahnya table -->
+                                <div class="clearfix">
+                                    <div class="row">
+                                        <div class="col-7">
+                                            <t t-set="payment_bank" t-value="o.partner_bank_id if o.partner_bank_id else company.recipient_bank_id"/>
+                                            <strong>Payment shall be addressed to :</strong>
+                                            <div class="mt-2" style="width: 80%;">
+                                                <div class="d-flex">
+                                                    <div style="width: 30%;">Bank</div>
+                                                    <div style="width: 5%;">:</div>
+                                                    <div style="width: 65%;"><span t-esc="payment_bank.bank_id.name"/></div>
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div style="width: 30%;">Branch</div>
+                                                    <div style="width: 5%;">:</div>
+                                                    <div style="width: 65%;">
+                                                        <span t-esc="payment_bank.branch"/>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div style="width: 30%;">Account Number</div>
+                                                    <div style="width: 5%;">:</div>
+                                                    <div style="width: 65%;">
+                                                        <span t-esc="payment_bank.acc_number"/>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div style="width: 30%;">Account Holder</div>
+                                                    <div style="width: 5%;">:</div>
+                                                    <div style="width: 65%;">
+                                                        <span t-esc="payment_bank.partner_id.name"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-5">
+                                            <table class="table table-bordered table-borderless">
+                                                <tbody>
+                                                    <t t-set="total_before_discount" t-value="sum((l.price_unit or 0.0) * (l.quantity or 0.0) for l in invoice_lines)"/>
+                                                    <t t-set="total_discount" t-value="sum(l.discount_fixed for l in invoice_lines)"/>
+                                                    <tr>
+                                                        <td>
+                                                            <strong>Total Before Discount</strong>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                            <span t-esc="total_before_discount" t-options="{'widget': 'float', 'display_currency': o.currency_id, 'precision':0}"/>
+                                                            <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Discount</td>
+                                                        <td class="text-end">
+                                                            <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                            <span t-esc="total_discount" t-options="{'widget': 'float', 'display_currency': o.currency_id, 'precision':0}"/>
+                                                            <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <strong>Total After Discount</strong>
+                                                        </td>
+                                                        <td class="text-end">
+
+                                                            <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                            <span t-field="o.amount_untaxed" t-options="{'widget': 'float', 'display_currency': o.currency_id,'precision':0}"/>
+                                                            <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>DPP other value</td>
+                                                        <td class="text-end">
+
+                                                            <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                            <span t-field="o.amount_untaxed" t-options="{'widget': 'float', 'display_currency': o.currency_id,'precision':0}"/>
+                                                            <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+
+                                                        </td>
+                                                    </tr>
+                                                    <t t-set="currency" t-value="o.currency_id"/>
+                                                    <t t-set="same_tax_base" t-value="o.tax_totals['same_tax_base']"/>
+                                                    <t t-foreach="o.tax_totals['subtotals']" t-as="subtotal">
+                                                        <t t-foreach="subtotal['tax_groups']" t-as="tax_group">
+                                                            <tr class="o_taxes">
+                                                                <t t-if="same_tax_base or tax_group['display_base_amount_currency'] is None">
+                                                                    <td>
+                                                                        <span class="text-nowrap" t-out="tax_group['group_name']">Tax 15%</span>
+                                                                    </td>
+                                                                    <td class="text-end o_price_total">
+                                                                        <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                                        <span class="text-nowrap" t-out="tax_group['tax_amount_currency']" t-options="{'widget': 'float', 'display_currency': currency, 'precision':0}">1.05</span>
+                                                                        <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                                                    </td>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <td>
+                                                                        <span t-out="tax_group['group_name']">Tax 15%</span>
+                                                                    </td>
+                                                                    <td class="text-end o_price_total">
+                                                                        <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                                        <span class="text-nowrap" t-out="tax_group['tax_amount_currency']" t-options="{'widget': 'float', 'display_currency': currency,'precision':0}">4.05</span>
+                                                                        <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                                                    </td>
+                                                                </t>
+                                                            </tr>
+                                                        </t>
+                                                        <t t-set="rounding_amount" t-value="o.tax_totals.get('cash_rounding_base_amount_currency')"/>
+                                                        <t t-if="rounding_amount">
+                                                            <tr>
+                                                                <td>Rounding</td>
+                                                                <td class="text-end">
+                                                                    <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                                    <span t-esc="rounding_amount"/>
+                                                                    <t t-esc="o.currency_id.position == 'after' and o.currency_id.symbol or ''"/>
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                        <tr class="border-black border-top">
+                                                            <td>
+                                                                <strong>Amount Due</strong>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="o.currency_id.position == 'before' and o.currency_id.symbol or ''"/>
+                                                                <span t-field="o.amount_total" t-options="{'widget': 'float', 'display_currency': o.currency_id, 'precision':0}"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- ini note -->
+                                <div class="mb-3">
+                                    <strong>Note :</strong>
+                                    <span id="payment_terms_note_id" t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note" name="payment_term">Payment within 30 calendar day</span>
+                                    <br/>
+                                    <t t-if="o.invoice_payment_term_id.display_on_invoice and payment_term_details">
+                                        <div t-if="o.show_payment_term_details" id="total_payment_term_details_table" class="row">
+                                            <div t-attf-class="#{'col-10' if report_type != 'html' else 'col-sm-10 col-md-9'}">
+                                                <t t-if="o._is_eligible_for_early_payment_discount(o.currency_id,o.invoice_date)">
+                                                    <td>
+                                                        <span t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" t-out="o.invoice_payment_term_id._get_amount_due_after_discount(o.amount_total, o.amount_tax)">30.00</span> due if paid before
+                                                        <span t-out="o.invoice_payment_term_id._get_last_discount_date_formatted(o.invoice_date)">2024-01-01</span>
+                                                    </td>
+                                                </t>
+                                                <t t-if="len(payment_term_details) &gt; 1" t-foreach="payment_term_details" t-as="term">
+                                                    <div>
+                                                        <span t-out="term_index + 1">1</span> - Installment of
+                                                        <t t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" t-out="term.get('amount')" class="text-end">31.05</t>
+                                                        <span> due on </span>
+                                                        <t t-out="term.get('date')" class="text-start">2024-01-01</t>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!-- ini tanda tangan -->
+                                <div style="page-break-inside: avoid;">
+                                    <div class="d-inline-block text-center" style="margin-top: 100px;">
+                                        <div style="height: 65px;"/>
+                                        <div style="border-top: 1px solid black; margin-top: 2px; margin-bottom: 2px;"/>
+                                        <div>
+                                            <span>( FAT Department )</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

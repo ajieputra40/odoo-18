@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_mpp_position_import_wizard_form" model="ir.ui.view">
+        <field name="name">mpp.position.import.wizard.form</field>
+        <field name="model">mpp.position.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import MPP Position Plan">
+                <group>
+                    <field name="project_id"/>
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <group string="CSV Template">
+                    <div>
+                        <p>Required columns: department, position, requested_qty, budget_per_head</p>
+                        <p>Optional columns: designation, employment_type, recruiter, sla_days, notes</p>
+                        <p>Employment type values: contract, permanent, freelance</p>
+                        <p>Click <strong>Download Template</strong> to get the CSV format with an example row.</p>
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_download_template" type="object" string="Download Template" class="btn-secondary"/>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+<odoo>
+    <record id="module_category_mpp" model="ir.module.category">
+        <field name="name">MPP</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="group_mpp_user" model="res.groups">
+        <field name="name">MPP User</field>
+        <field name="category_id" ref="mpp_project_budget.module_category_mpp"/>
+        <field name="comment">Users in this group can access the MPP menus and work on MPP data.</field>
+    </record>
+
+    <record id="group_mpp_pmo_requester" model="res.groups">
+        <field name="name">MPP PMO Requester</field>
+        <field name="category_id" ref="mpp_project_budget.module_category_mpp"/>
+        <field name="comment">Users in this group can be selected as PMO requesters on MPP projects.</field>
+        <field name="implied_ids" eval="[(4, ref('mpp_project_budget.group_mpp_user'))]"/>
+    </record>
+
+    <record id="group_mpp_pmo" model="res.groups">
+        <field name="name">MPP PMO Approver</field>
+        <field name="category_id" ref="mpp_project_budget.module_category_mpp"/>
+        <field name="comment">Users in this group can review and approve MPP over-budget requests.</field>
+        <field name="implied_ids" eval="[(4, ref('mpp_project_budget.group_mpp_user')), (4, ref('mpp_project_budget.group_mpp_pmo_requester'))]"/>
+    </record>
+
+    <record id="group_mpp_hr_manager" model="res.groups">
+        <field name="name">MPP HR Manager</field>
+        <field name="category_id" ref="mpp_project_budget.module_category_mpp"/>
+        <field name="comment">Users in this group can process HR-manager-side approvals and actions for MPP.</field>
+        <field name="implied_ids" eval="[(4, ref('mpp_project_budget.group_mpp_user'))]"/>
+    </record>
+</odoo>

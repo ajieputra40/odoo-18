@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lot_sn_import,access_lot_sn_import,model_lot_sn_import,base.group_user,1,1,1,1
+access_lot_sn_import_line,access_lot_sn_import_line,model_lot_sn_import_detail,base.group_user,1,1,1,1
+access_operations_import_wizard,access_operations_import_wizard,model_operations_import_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_res_config_settings_booking_fee_insert" model="ir.ui.view">
+    <field name="name">res.config.settings.booking.fee.insert</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="ics_dp_request.res_config_settings_view_form_inherit"/>
+    <field name="arch" type="xml">
+      <xpath expr="//setting[@id='default_coa_dp_request']/div[@class='content-group']/div[label[@for='dp_account_id']]" position="after">
+        <div class="row">
+          <label for="booking_fee_account_id" class="col-lg-4 o_light_label"/>
+          <field name="booking_fee_account_id" class="w-50"/>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,95 @@
+<odoo>
+  <record id="view_sop_document_list" model="ir.ui.view">
+    <field name="name">sop.document.list</field>
+    <field name="model">sop.document</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="department_id"/>
+        <field name="sop_type_id"/>
+        <field name="item_id"/>
+        <field name="revision"/>
+        <field name="effective_date"/>
+        <field name="expiry_date"/>
+        <field name="is_current"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_sop_document_form" model="ir.ui.view">
+    <field name="name">sop.document.form</field>
+    <field name="model">sop.document</field>
+    <field name="arch" type="xml">
+      <form string="SOP Document">
+        <sheet>
+            <header>
+                <button name="action_preview" type="object" string="Preview" class="oe_highlight"
+                        invisible="id == False"/>
+                <button name="action_download" type="object" string="Download"
+                        invisible="id == False"/>
+                <button name="action_approve" type="object" string="Approve" invisible="state != 'draft'"/>
+                <button name="action_archive" type="object" string="Archive" invisible="state != 'approved'"/>
+                <button name="action_request_ack" type="object" string="Request Acknowledgement" 
+                        invisible="requires_ack == False"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,approved,archived"/>
+            </header>
+            <group>
+                <group>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="department_id"/>
+                <field name="sop_type_id"/>
+                <field name="item_id"/>
+                </group>
+                <group>
+                <field name="file" filename="filename"/>
+                <field name="filename"/>
+                <field name="mimetype"/>
+                <field name="revision"/>
+                <field name="effective_date"/>
+                <field name="expiry_date"/>
+                <field name="is_current"/>
+                <field name="requires_ack"/>
+                <field name="responsible_id"/>
+                <field name="allowed_group_ids" widget="many2many_tags"/>
+                </group>
+            </group>
+            <notebook>
+                <page string="Chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="message_ids" widget="mail_thread"/>
+                </page>
+            </notebook>
+        </sheet>
+        <button type="action" class="oe_stat_button"
+                name="%(action_sop_ack)d" icon="fa-check-square"
+                context="{'search_default_document_id': id}"
+                invisible="id == False">
+        <field name="ack_count" widget="statinfo" string="Acknowledgements"/>
+        </button>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_sop_document_search" model="ir.ui.view">
+    <field name="name">sop.document.search</field>
+    <field name="model">sop.document</field>
+    <field name="arch" type="xml">
+        <search>
+        <field name="name"/>
+        <filter string="Current" name="current" domain="[('is_current','=',True)]"/>
+        <filter string="Approved" name="approved" domain="[('state','=','approved')]"/>
+
+        <searchpanel>
+            <field name="department_id" string="Department"/>
+            <field name="sop_type_id" string="Type"/>
+            <field name="item_id" string="Item"/>
+            <group string="Effective Date">
+            <field name="effective_date" interval="month"/>
+            </group>
+        </searchpanel>
+        </search>
+    </field>
+    </record>
+</odoo>

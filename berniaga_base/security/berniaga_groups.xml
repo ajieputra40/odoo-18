@@ -1,0 +1,30 @@
+<odoo>
+    <data noupdate="1">
+        <record id="module_category_berniaga_laundry" model="ir.module.category">
+            <field name="name">Berniaga Laundry</field>
+            <field name="sequence">45</field>
+        </record>
+
+        <record id="group_berniaga_admin" model="res.groups">
+            <field name="name">Berniaga Admin</field>
+            <field name="category_id" ref="module_category_berniaga_laundry"/>
+            <field name="implied_ids" eval="[(4, ref('group_laundry_manager')), (4, ref('group_laundry_staff')), (4, ref('group_laundry_courier'))]"/>
+        </record>
+
+        <record id="group_laundry_manager" model="res.groups">
+            <field name="name">Laundry Manager</field>
+            <field name="category_id" ref="module_category_berniaga_laundry"/>
+            <field name="implied_ids" eval="[(4, ref('group_laundry_staff'))]"/>
+        </record>
+
+        <record id="group_laundry_staff" model="res.groups">
+            <field name="name">Laundry Staff</field>
+            <field name="category_id" ref="module_category_berniaga_laundry"/>
+        </record>
+
+        <record id="group_laundry_courier" model="res.groups">
+            <field name="name">Laundry Courier</field>
+            <field name="category_id" ref="module_category_berniaga_laundry"/>
+        </record>
+    </data>
+</odoo>

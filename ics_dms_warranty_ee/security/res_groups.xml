@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- New Category -->
+        <record id="module_category_dms_warranty_management" model="ir.module.category">
+            <field name="name">Warranty</field>
+            <field name="sequence">10</field>
+            <field name="parent_id" ref="base.module_category_sales"/>
+        </record>
+
+        <!-- Groups -->
+        <record id="group_dms_warranty_user" model="res.groups">
+            <field name="name">Warranty / User</field>
+            <field name="category_id" ref="module_category_dms_warranty_management"/>
+        </record>
+
+        <record id="group_dms_warranty_admin" model="res.groups">
+            <field name="name">Warranty / Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('group_dms_warranty_user'))]"/>
+            <field name="category_id" ref="module_category_dms_warranty_management"/>
+        </record>
+    </data>
+</odoo>

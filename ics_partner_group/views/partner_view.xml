@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account.res_partner_action_customer" model="ir.actions.act_window">
+        <field name="domain">
+            [('partner_group_id.type', '=', 'sales')]
+        </field>
+        <field name="context">
+            {'search_default_partner_group_id': 1,'res_partner_search_mode': 'customer', 'default_is_company': True, 'default_customer_rank': 1}
+        </field>
+    </record>
+    <record id="account.res_partner_action_supplier" model="ir.actions.act_window">
+        <field name="domain">
+            [('partner_group_id.type', '=', 'purchase')]
+        </field>
+        <field name="context">
+            {'search_default_partner_group_id': 1,'res_partner_search_mode': 'supplier', 'default_is_company': True, 'default_customer_rank': 1}
+        </field>
+    </record>
+
+</odoo>

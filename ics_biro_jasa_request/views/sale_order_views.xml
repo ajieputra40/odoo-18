@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ics_bjr_view_order_form_inherit" model="ir.ui.view">
+        <field name="name">ics_bjr.sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="ics_surat_pesanan_kendaraan.ics_spk_view_order_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='registration_id']" position="after">
+                <field name="biro_jasa_request_id"/>
+                <field name="biro_jasa_vendor_id"/>
+                <field name="biro_jasa_status"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ics_bjr_view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_open_biro_jasa" type="object" icon="fa-id-card-o" string="Biro Jasa" invisible="count_biro_jasa == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="count_biro_jasa"/>
+                        </span>
+                        <span class="o_stat_text">
+                            Biro Jasa
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

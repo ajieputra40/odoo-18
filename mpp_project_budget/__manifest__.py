@@ -1,0 +1,30 @@
+{
+    "name": "MPP Project Budget",
+    "summary": "Project manpower planning and budget control",
+    "version": "18.0.1.0.0",
+    "license": "LGPL-3",
+    "category": "Human Resources",
+    "depends": ["base", "mail", "hr", "hr_recruitment", "recruitment_portal_form", "vehicle_master_data", "hr_wf_exit_clearance", "web", "ica_web_responsive"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "views/mpp_master_data_views.xml",
+        "views/mpp_project_views.xml",
+        "views/mpp_overbudget_views.xml",
+        "views/mpp_position_import_wizard_views.xml",
+        "views/mpp_employee_reconciliation_views.xml",
+        "views/hr_employee_views.xml",
+        "views/hr_job_views.xml",
+        "views/hr_recruitment_external_views.xml",
+        "views/hr_applicant_views.xml",
+        "views/hr_applicant_mpp_recruitment_views.xml",
+        "views/menu.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "mpp_project_budget/static/src/webclient/menu_badge.js",
+            "mpp_project_budget/static/src/webclient/menu_badge.xml",
+        ],
+    },
+    "installable": True,
+}

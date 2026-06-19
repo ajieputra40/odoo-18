@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_atpm_flag" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.atpm.flag</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra']" position="inside">
+                <group>
+                    <field name="atpm_registered"/>
+                </group>
+            </xpath>
+            <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="context">{'from_ui_validate': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,117 @@
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_hr_wf_atk_request_list" model="ir.ui.view">
+        <field name="name">hr.wf.atk.request.list</field>
+        <field name="model">hr.wf.atk.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="requester_id"/>
+                <!-- <field name="employee_id"/> -->
+                <!-- <field name="atk_stock_id"/> -->
+                <!-- <field name="quantity"/> -->
+                <field name="state"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_hr_wf_atk_request_form" model="ir.ui.view">
+        <field name="name">hr.wf.atk.request.form</field>
+        <field name="model">hr.wf.atk.request</field>
+        <field name="arch" type="xml">
+            <form string="ATK Request">
+                <header>
+
+                    <!-- SUBMIT -->
+                    <button name="action_submit"
+                            type="object"
+                            string="Submit"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+
+                    <!-- L1 APPROVE -->
+                    <button name="action_l1_approve"
+                            type="object"
+                            string="L1 Approve"
+                            invisible="state != 'submitted'"/>
+
+                    <!-- GA APPROVE -->
+                    <button name="action_ga_approve"
+                            type="object"
+                            string="GA Approve"
+                            invisible="state != 'l1'"
+                            groups="hr_wf_reimbursement.group_ga"/>
+
+                    <!-- MARK BOUGHT -->
+                    <button name="action_release_stock"
+                            type="object"
+                            string="Release ATK Stock"
+                            class="oe_highlight"
+                            invisible="state != 'approved'"
+                            groups="hr_wf_reimbursement.group_ga"/>
+
+                    <!-- STATUSBAR -->
+                    <field name="state"
+                            widget="statusbar"
+                            statusbar_visible="draft,submitted,l1,approved,released,rejected"/>
+                </header>
+
+                <sheet>
+
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="requester_id"/>
+                        <field name="l1_user_id" readonly="1"/>
+                    </group>
+
+                    <group string="ATK Items">
+                        <field name="line_ids" readonly="state != 'draft'">
+                            <list editable="bottom">
+                                <field name="atk_stock_id"/>
+                                <field name="available_qty"/>
+                                <field name="quantity"/>
+                                <field name="note"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- GA SECTION -->
+                    <group string="GA Section"
+                           invisible="state not in ('approved','bought')">
+                        <!-- Only add this if you create ga_note field -->
+                        <!-- <field name="ga_note"/> -->
+                    </group>
+
+                    <notebook>
+                        <page string="Chatter">
+                            <field name="message_ids"/>
+                            <field name="activity_ids"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_hr_wf_atk_request" model="ir.actions.act_window">
+        <field name="name">ATK Requests</field>
+        <field name="res_model">hr.wf.atk.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_hr_wf_atk_root"
+              name="ATK"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_wf_atk_request"
+              name="ATK Requests"
+              parent="menu_hr_wf_atk_root"
+              action="action_hr_wf_atk_request"/>
+
+</odoo>

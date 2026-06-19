@@ -1,0 +1,12 @@
+<odoo>
+  <record id="ir_cron_daily_greatday_employee_sync" model="ir.cron">
+    <field name="name">Daily GreatDay Employee Sync</field>
+    <field name="model_id" ref="hr.model_hr_employee"/>
+    <field name="state">code</field>
+    <field name="code">model.cron_run_daily_greatday_employee_sync()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active">True</field>
+    <field name="nextcall">2026-03-28 00:00:00</field>
+  </record>
+</odoo>

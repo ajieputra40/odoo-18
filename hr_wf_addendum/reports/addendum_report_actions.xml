@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_addendum" model="ir.actions.report">
+        <field name="name">Addendum Letter</field>
+        <field name="model">hr.workflow.addendum</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_wf_addendum.addendum_template</field>
+        <field name="report_file">hr_wf_addendum.addendum_template</field>
+        <field name="print_report_name">'Addendum_'+(object.name or '')</field>
+    </record>
+</odoo>

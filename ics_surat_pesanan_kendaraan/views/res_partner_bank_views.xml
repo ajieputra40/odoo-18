@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="ics_spk_view_partner_bank_form_inherit" model="ir.ui.view">
+            <field name="name">ics_spk.res.partner.bank.form.inherit</field>
+            <field name="model">res.partner.bank</field>
+            <field name="inherit_id" ref="account.view_partner_bank_form_inherit_account"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="branch"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

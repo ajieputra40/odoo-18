@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_vehicle_data_form" model="ir.ui.view">
+        <field name="name">vehicle.data.form</field>
+        <field name="model">vehicle.data</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Data">
+                <sheet>
+                    <group>
+                        <field name="company"/>
+                        <field name="plat_no"/>
+                        <field name="vendor_id"/>
+                        <field name="project_id"/>
+                        <field name="project_name" readonly="1"/>
+                        <field name="employee_id"/>
+                        <field name="employee_name" readonly="1"/>
+                        <field name="remark"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vehicle_data_tree" model="ir.ui.view">
+        <field name="name">vehicle.data.list</field>
+        <field name="model">vehicle.data</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Data">
+                <field name="plat_no"/>
+                <field name="company"/>
+                <field name="vendor_id"/>
+                <field name="project_id"/>
+                <field name="employee_id"/>
+                <field name="remark"/>
+                <field name="create_date"/>
+                <field name="write_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_vehicle_data" model="ir.actions.act_window">
+        <field name="name">Vehicle Data</field>
+        <field name="res_model">vehicle.data</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_vehicle_root" name="Vehicle" web_icon="vehicle_master_data,static/description/vehicle.png"/>
+    <menuitem id="menu_vehicle_data" name="Vehicle Data" parent="menu_vehicle_root" action="action_vehicle_data"/>
+</odoo>

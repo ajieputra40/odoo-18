@@ -1,0 +1,166 @@
+<odoo>
+  <record id="action_hr_wf_resign" model="ir.actions.act_window">
+    <field name="name">Resign</field>
+    <field name="res_model">hr.workflow.resign</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="action_resign_cancel_wizard" model="ir.actions.act_window">
+      <field name="name">Cancel Resignation</field>
+      <field name="res_model">hr.workflow.resign.cancel.wizard</field>
+      <field name="view_mode">form</field>
+      <field name="target">new</field>
+  </record>
+
+  <!-- <menuitem id="menu_hr_wf_resign_root" name="Workflows" sequence="10" groups="base.group_user"/> -->
+  <menuitem id="menu_hr_wf_resign" name="Resign"
+            parent="hr_wf_kontrak.menu_workflows_root"
+            action="action_hr_wf_resign"
+            sequence="40"
+            groups="base.group_user"/>
+
+  <!-- Form View -->
+  <record id="view_hr_wf_resign_form" model="ir.ui.view">
+    <field name="name">hr.workflow.resign.form</field>
+    <field name="model">hr.workflow.resign</field>
+    <field name="arch" type="xml">
+      <form string="Resign Workflow">
+      <header>
+        <button name="action_submit"
+                type="object"
+                string="Submit"
+                class="oe_highlight"
+                invisible="state != 'draft'"/>
+
+        <button name="action_l1_approve"
+                type="object"
+                string="L1 Approve"
+                invisible="state != 'l1'"/>
+
+        <button name="action_l2_approve"
+                type="object"
+                string="L2 Approve"
+                invisible="state != 'l2'"/>
+
+        <button name="action_ir_approve"
+                type="object"
+                string="IR Approve"
+                groups="hr_wf_kontrak.group_ir"
+                invisible="state != 'ir'"/>
+
+        <button name="action_hit_greatday_api"
+                type="object"
+                string="Sync to GreatDayHR"
+                groups="hr_wf_kontrak.group_ir"
+                class="oe_highlight"
+                invisible="state != 'done'"/>
+
+        <button name="action_open_exit_clearance"
+                type="object"
+                string="Create Exit Clearance"
+                class="oe_highlight"
+                invisible="state != 'done'"/>
+
+        <!-- <button name="action_cancel"
+                type="object"
+                string="Cancel"
+                invisible="state not in ['draft', 'l1', 'l2', 'ir']"/> -->
+
+        <button string="Cancel"
+                type="action"
+                name="%(action_resign_cancel_wizard)d"
+                class="btn btn-danger"
+                invisible="state not in ['draft', 'l1', 'l2', 'ir']"/>
+
+        <field name="state" widget="statusbar" statusbar_visible="draft,l1,l2,ir,done"/>
+      </header>
+        
+        <sheet>
+          <div class="oe_title">
+            <h1>
+              <field name="name" readonly="1"/>
+            </h1>
+          </div>
+
+          <xpath expr="//sheet" position="before">
+            <div class="oe_title" style="margin: 10px;" invisible="on_behalf == False">
+              <span class="badge badge-info">
+                <i class="fa fa-user-shield"/> On Behalf Submission
+              </span>
+            </div>
+          </xpath>
+          <!-- <group>
+            <field name="employee_id"
+              options="{'no_create': True}"
+              invisible="on_behalf == False"
+              groups="base.group_user"/>
+            <field name="date_applied" readonly="1"/>
+            <field name="last_date"/>
+            <field name="reason_type"/>
+            <field name="reason_detail"/>
+            <field name="attachment" filename="attachment_filename"/>
+          </group> -->
+          <group string="Employee Informationssss" colspan="2">
+            <!-- <field name="employee_id" options="{'no_create': True}" readonly="on_behalf == False"/> -->
+            <field name="on_behalf" groups="hr_wf_kontrak.group_ir,hr_wf_super_admin.group_admin_project"/>
+            <field name="employee_id" domain="[('id', 'in', allowed_employee_ids)]"/>
+            <field name="date_applied" readonly="1"/>
+            <field name="last_date"/>
+          </group>
+
+          <group string="Resignation Details" colspan="2">
+            <field name="reason_type"/>
+            <field name="reason_detail"/>
+            <field name="attachment" filename="attachment_filename"  required="1"/>
+          </group>
+
+          <group string="Exit Interview">
+              <field name="exit_reason_resign"/>
+              <field name="exit_positive_experience"/>
+              <field name="exit_improvement_area"/>
+              <field name="exit_future_plan"/>
+              <field name="exit_message_to_team"/>
+              <field name="exit_other_comments"/>
+              <field name="exit_attachment" filename="exit_attachment_filename" />
+              <field name="exit_interview_done" readonly="1"/>
+              <button name="action_submit_exit_interview" string="Submit Exit Interview" type="object"
+                      class="btn-primary" invisible="exit_interview_done == True"/>
+          </group>
+
+          <group string="Approvers">
+            <field name="l1_user_id" readonly="1"/>
+            <field name="l2_user_id" readonly="1"/>
+            <!-- <field name="ir_user_id" readonly="1"/> -->
+          </group>
+          <group string="GreatDay Sync">
+            <field name="gd_sync_status" readonly="1"/>
+            <field name="gd_sync_date" readonly="1"/>
+            <field name="gd_sync_message" readonly="1"/>
+          </group>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers"/>
+            <field name="activity_ids" widget="mail_activity"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- List View -->
+  <record id="view_hr_wf_resign_list" model="ir.ui.view">
+    <field name="name">hr.workflow.resign.list</field>
+    <field name="model">hr.workflow.resign</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="employee_id"/>
+        <field name="employee_nik"/>
+        <field name="reason_type"/>
+        <field name="last_date"/>
+        <field name="state"/>
+        <field name="write_uid" string="Last Approver"/>
+      </list>
+    </field>
+  </record>
+</odoo>

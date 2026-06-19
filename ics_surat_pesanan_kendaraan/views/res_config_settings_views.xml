@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.ics_spk</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//setting[@id='proforma_configuration']" position="after">
+                    <setting id="default_partner_group" string="Default Partner Group" company_dependent="1">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="leasing_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="leasing_account_id" class="w-50"/>
+                            </div>
+                            <div class="row">
+                                <label for="vehicle_registration_id" class="col-lg-4 o_light_label"/>
+                                <field name="vehicle_registration_id" class="w-50"/>
+                            </div>
+                        </div>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+</odoo>

@@ -1,0 +1,89 @@
+<odoo>
+
+    <record model="ir.ui.view" id="ics_biro_jasa_request_list">
+        <field name="name">ics.bjr.view.list</field>
+        <field name="model">biro.jasa.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Created On"/>
+                <field name="name" string="Biro Jasa Request No."/>
+                <field name="sale_order_id" string="Sales Order"/>
+                <field name="partner_id" string="Customer Name"/>
+                <field name="stnk_bpkb_name_id" string="STNK/BPKB Name"/>
+                <field name="purchase_order_id" string="PO No."/>
+                <field name="stnk_number_id" string="STNK No."/>
+                <field name="stnk_position_id" string="STNK Position"/>
+                <field name="company_id" string="Company"/>
+                <field name="state" string="Status" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'waiting_pr'"
+                    decoration-primary="state == 'pr'" decoration-danger="state == 'waiting_po'"
+                    decoration-success="state == 'done'" decoration-muted="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ics_biro_jasa_request_form">
+        <field name="name">ics.bjr.view.form</field>
+        <field name="model">biro.jasa.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn btn-secondary" invisible="state in ('draft','cancel')"/>
+                    <button name="action_draft" string="Reset To Draft" type="object" class="btn btn-secondary" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="o_form_label">Biro Jasa Request No.</span>
+                        <h1 class="d-flex">
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" string="Sales Order" required="1" readonly="state != 'draft'"/>
+                            <field name="partner_id" string="Customer Name"/>
+                            <field name="stnk_bpkb_name_id" string="STNK/BPKB Name"/>
+                            <field name="stnk_bpkb_address" string="STNK/BPKB Address"/>
+                            <field name="model_id" string="Product"/>
+                            <field name="color_id" string="Variant"/>
+                            <field name="serial_number_id" string="Serial Number"/>
+                            <field name="skel_number" string="No. Rangka"/>
+                            <field name="engine_number" string="No. Mesin"/>
+                            <field name="production_year" string="Tahun Produksi"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Created On" required="1" readonly="state != 'draft'"/>
+                            <field name="user_id" string="Requested By" required="1" readonly="state != 'draft'"/>
+                            <field name="company_id" string="Company" required="1" readonly="state != 'draft'"/>
+                            <field name="purchase_request_id" string="PR No." readonly="state != 'draft'"/>
+                            <field name="purchase_order_id" string="PO No." readonly="state != 'draft'"/>
+                            <field name="vendor_id" string="Vendor"/>
+                            <field name="stnk_number_id" string="STNK No." readonly="state == 'cancel'"/>
+                            <field name="stnk_position_id" string="STNK Position"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="ics_biro_jasa_request_action_window">
+        <field name="name">Biro Jasa Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">biro.jasa.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem name="Biro Jasa Request"
+              id="menu_purchase_biro_jasa_request"
+              parent="purchase.menu_procurement_management"
+              action="ics_biro_jasa_request_action_window"
+              sequence="7"/>
+    <menuitem name="Biro Jasa Request"
+              id="menu_sales_biro_jasa_request"
+              parent="sale.sale_order_menu"
+              action="ics_biro_jasa_request_action_window"
+              sequence="25"/>
+</odoo>

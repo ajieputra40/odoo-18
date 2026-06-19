@@ -1,0 +1,1062 @@
+LOW LEVEL DESIGN (LLD)
+Man Power Planning (MPP) - Budget Control Integration
+
+PMT - Developed by Aventis
+
+1. Overview
+
+Dokumen Low Level Design (LLD) ini menjelaskan detail implementasi teknis modul Man Power Planning (MPP) di Odoo.
+
+Modul utama:
+
+- mpp_project_budget
+
+Modul pendukung:
+
+- recruitment_portal_form
+- hr_recruitment
+- hr
+- mail
+- hr_wf_exit_clearance
+
+Implementasi MPP tidak membuat model project baru, tetapi memperluas model existing project.master sebagai MPP Project Budget.
+
+2. Module Structure
+
+Folder utama:
+
+- mpp_project_budget/models
+- mpp_project_budget/views
+- mpp_project_budget/security
+- mpp_project_budget/data
+- recruitment_portal_form/models
+- recruitment_portal_form/controllers
+- recruitment_portal_form/views
+- hr_wf_exit_clearance/models
+
+File model utama:
+
+- mpp_project_budget/models/mpp_project.py
+- mpp_project_budget/models/mpp_project_line.py
+- mpp_project_budget/models/hr_job.py
+- mpp_project_budget/models/hr_applicant.py
+- mpp_project_budget/models/hr_recruitment_external.py
+- mpp_project_budget/models/hr_employee.py
+- mpp_project_budget/models/mpp_overbudget_request.py
+- mpp_project_budget/models/mpp_overbudget_wizard.py
+- mpp_project_budget/models/mpp_position_import_wizard.py
+- mpp_project_budget/models/mpp_master_data.py
+
+3. Data Model Detail
+
+3.1 Model: project.master
+
+Technical:
+
+- Model: project.master
+- File: mpp_project_budget/models/mpp_project.py
+- Inherit: project.master, mail.thread, mail.activity.mixin
+- Order: create_date desc, id desc
+
+Purpose:
+
+project.master digunakan sebagai MPP Project Budget. Model ini menyimpan data project, budget, SLA, dan relasi ke position plan.
+
+Main fields:
+
+- mpp_requester_id: res.users, PMO requester.
+- mpp_project_code_id: project.master, untuk memilih existing project code.
+- mpp_company_id: res.company.
+- mpp_business_unit_id: mpp.business.unit.
+- mpp_customer_id: mpp.customer.
+- mpp_region_id: mpp.region.
+- mpp_department_id: hr.department.
+- mpp_manager_id: hr.employee.
+- mpp_date_start: Date, required.
+- mpp_date_end: Date, required.
+- mpp_currency_id: res.currency, required.
+- mpp_note: Text.
+- mpp_sla_days: Integer, default 30.
+- mpp_recruitment_start_date: Date.
+- mpp_sla_deadline: Date, compute store.
+- mpp_filled_date: Date, compute store.
+- mpp_sla_status: Selection, compute store.
+- mpp_sla_days_used: Integer, compute store.
+- mpp_sla_days_remaining: Integer, compute store.
+- mpp_sla_overdue_days: Integer, compute store.
+- mpp_state: Selection.
+- mpp_line_ids: One2many to project.master.position.line.
+- mpp_total_budget: Monetary.
+- mpp_line_budget_total: Monetary, compute store.
+- mpp_reserved_budget: Monetary, compute store.
+- mpp_consumed_budget: Monetary, compute store.
+- mpp_available_budget: Monetary, compute store.
+- mpp_over_budget_amount: Monetary, compute store.
+- mpp_budget_usage_pct: Float, compute store.
+- mpp_budget_usage_bar_pct: Float, compute store.
+- mpp_budget_health: Selection, compute store.
+- mpp_requested_headcount: Integer, compute store.
+- mpp_hired_headcount: Integer, compute store.
+- mpp_duration_months: Integer, compute store.
+- mpp_overbudget_request_ids: One2many to mpp.overbudget.request.
+
+State values:
+
+- draft
+- submitted
+- approved
+- in_recruitment
+- closed
+- cancel
+
+SLA status values:
+
+- not_started
+- on_track
+- warning
+- overdue
+- fulfilled
+
+Budget health values:
+
+- healthy
+- warning
+- over
+
+Main methods:
+
+- _get_requester_department(user)
+- _onchange_mpp_project_code_id()
+- _onchange_mpp_requester_id()
+- create(vals_list)
+- write(vals)
+- _compute_mpp_duration_months()
+- _compute_mpp_sla_metrics()
+- _compute_mpp_budget_metrics()
+- _check_mpp_dates()
+- _check_project_budget_limit()
+- _get_overbudget_message(amount, line=None)
+- action_mpp_submit()
+- action_mpp_approve()
+- action_mpp_start_recruitment()
+- action_mpp_close()
+- action_mpp_cancel()
+- action_import_position_plan()
+
+Key logic:
+
+- Jika mpp_project_code_id dipilih, project_code dan project_name diisi dari project.master yang dipilih.
+- Jika mpp_requester_id dipilih, department otomatis diambil dari employee milik user requester.
+- Duration month dihitung dari mpp_date_start sampai mpp_date_end.
+- Available budget = total budget - reserved budget - consumed budget.
+- Over budget amount muncul jika available budget minus.
+- SLA project mulai dihitung setelah mpp_recruitment_start_date terisi.
+- action_mpp_start_recruitment hanya dapat dijalankan jika mpp_state = approved.
+- action_mpp_start_recruitment membuat/update hr.job dari semua position line.
+
+4. Position Plan Model
+
+4.1 Model: project.master.position.line
+
+Technical:
+
+- Model: project.master.position.line
+- File: mpp_project_budget/models/mpp_project_line.py
+- Table: project_master_position_line
+- Order: project_id, sequence, id
+
+Purpose:
+
+Model ini menyimpan kebutuhan posisi manpower per MPP Project Budget.
+
+Main fields:
+
+- sequence: Integer.
+- project_id: project.master, required.
+- currency_id: related project_id.mpp_currency_id.
+- duration_months: related project_id.mpp_duration_months.
+- name: Char, compute store.
+- department_id: hr.department, required.
+- designation_id: hr.designation.
+- job_id: hr.job, required.
+- job_post_id: hr.job, readonly.
+- recruiter_id: hr.employee.
+- employment_type: Selection.
+- requested_qty: Integer, required.
+- line_sla_days: Integer, default 30.
+- recruitment_start_date: Date.
+- line_sla_deadline: Date, compute store.
+- line_filled_date: Date, compute store.
+- replacement_sla_days: Integer.
+- replacement_start_date: Date.
+- replacement_sla_deadline: Date, compute store.
+- replacement_filled_date: Date, compute store.
+- replacement_sla_status: Selection, compute store.
+- replacement_sla_days_remaining: Integer, compute store.
+- replacement_sla_overdue_days: Integer, compute store.
+- hired_qty: Integer, compute store.
+- reserved_qty: Integer, compute store.
+- fulfilled_qty: Integer, compute store.
+- searching_qty: Integer, compute store.
+- fulfillment_state: Selection, compute store.
+- budget_per_head: Monetary, required.
+- monthly_budget: Monetary, compute store.
+- total_budget: Monetary, compute store.
+- reserved_budget: Monetary, compute store.
+- consumed_budget: Monetary, compute store.
+- available_budget: Monetary, compute store.
+- recruitment_ids: One2many to hr.recruitment.external.
+- applicant_ids: One2many to hr.applicant.
+- employee_ids: One2many to hr.employee.
+- note: Text.
+
+Employment type values:
+
+- contract
+- permanent
+- freelance
+
+Fulfillment state values:
+
+- not_started
+- in_progress
+- fulfilled
+
+Main methods:
+
+- _compute_name()
+- _compute_budget_totals()
+- _compute_recruitment_metrics()
+- _check_values()
+- _check_budget_available(amount)
+- _onchange_project_id()
+- create(vals_list)
+- write(vals)
+- _sync_sla_from_project()
+- action_start_replacement_sla()
+- _prepare_hr_job_vals()
+- action_create_or_update_job_post()
+
+Budget formula:
+
+- monthly_budget = requested_qty * budget_per_head
+- total_budget = monthly_budget * duration_months
+- reserved_budget = reserved from applicant + reserved from recruitment external
+- consumed_budget = consumed from applicant + consumed from recruitment external
+- available_budget = total_budget - reserved_budget - consumed_budget
+
+Headcount logic:
+
+- hired_qty dihitung dari active employee MPP, atau fallback dari consumed applicant/recruitment record.
+- reserved_qty dihitung dari reserved applicant/recruitment record.
+- fulfilled_qty digunakan untuk progress dashboard dan dihitung capped ke requested_qty.
+- fulfillment_state menjadi fulfilled hanya jika hired_qty >= requested_qty.
+- searching_qty adalah kebutuhan yang belum hired/reserved sesuai progress calculation.
+
+Validation:
+
+- requested_qty harus lebih besar dari 0.
+- budget_per_head tidak boleh negatif.
+- _check_budget_available memvalidasi project available budget, line available budget, dan available headcount.
+
+5. Master Data Model
+
+5.1 Abstract Model: mpp.master.mixin
+
+Fields:
+
+- code
+- name
+- dimension_value_type
+- totaling
+- blocked
+- active
+- description
+
+SQL constraint:
+
+- code unique
+
+Dimension value type:
+
+- standard
+- heading
+- total
+- begin_total
+- end_total
+
+5.2 Model: mpp.business.unit
+
+Additional fields:
+
+- company_id
+- manager_id
+- cost_center_code
+
+5.3 Model: mpp.customer
+
+Additional fields:
+
+- partner_id
+- account_manager_id
+- email
+- phone
+
+5.4 Model: mpp.region
+
+Additional fields:
+
+- country_id
+- region_manager_id
+- coverage_area
+
+6. hr.job Extension
+
+6.1 Model: hr.job
+
+Technical:
+
+- File: mpp_project_budget/models/hr_job.py
+- Inherit: hr.job
+
+Fields:
+
+- mpp_position_line_id: project.master.position.line.
+- mpp_project_id: related mpp_position_line_id.project_id.
+- mpp_currency_id: related mpp_project_id.mpp_currency_id.
+- mpp_budget_per_head: related position line budget_per_head.
+- mpp_monthly_budget: related position line monthly_budget.
+- mpp_total_budget: related position line total_budget.
+- mpp_is_simple_job: compute boolean.
+
+Job creation mapping:
+
+- name = project label + job position name.
+- department_id = position line department.
+- company_id = requester company or current company.
+- user_id = recruiter user.
+- no_of_recruitment = requested_qty.
+- mpp_position_line_id = position line.
+- description = MPP project, project code, and notes.
+
+7. hr.applicant Extension
+
+7.1 Model: hr.applicant
+
+Technical:
+
+- File: mpp_project_budget/models/hr_applicant.py
+- Inherit: hr.applicant
+
+Fields:
+
+- mpp_position_line_id: compute store from job_id.
+- mpp_project_id: compute store from position line.
+- mpp_salary_cost: Float.
+- recruitment_external_id: hr.recruitment.external.
+- recruitment_form_url: Char.
+- mpp_can_prepare_recruitment_form: Boolean compute.
+- mpp_show_salary_cost: Boolean compute.
+- mpp_reserved_amount: Float.
+- mpp_budget_state: Selection.
+
+Budget state values:
+
+- none
+- reserved
+- consumed
+- released
+
+Main methods:
+
+- _compute_mpp_links()
+- _compute_mpp_show_salary_cost()
+- _compute_mpp_can_prepare_recruitment_form()
+- _normalize_stage_name(name)
+- _is_stage(stage, expected_name)
+- _find_stage_by_name(stage_name, job=None)
+- _get_mpp_amount(vals=None)
+- _reserve_mpp_budget(vals=None)
+- _consume_mpp_budget()
+- _release_mpp_budget()
+- _handle_mpp_stage_change(old_stage, new_stage, vals=None)
+- _prepare_recruitment_external_vals()
+- action_prepare_recruitment_form()
+- _ensure_recruitment_form_url()
+- action_send_recruitment_form_email()
+- action_send_recruitment_form_whatsapp()
+- create(vals_list)
+- write(vals)
+
+Applicant MPP link logic:
+
+- Applicant mengambil MPP Position Line dari hr.job yang dibuat oleh MPP.
+- MPP Project diambil dari position line.
+
+Salary cost visibility:
+
+- mpp_salary_cost ditampilkan saat stage applicant = Second Interview.
+
+Recruitment form visibility:
+
+- Button Send Recruitment Form aktif saat stage applicant = Contract Proposal.
+
+Budget trigger:
+
+- Jika applicant pindah dari Second Interview ke Contract Proposal, _reserve_mpp_budget dipanggil.
+- Jika applicant keluar dari Contract Proposal dan belum hired, _release_mpp_budget dipanggil.
+- Jika applicant closed/hired, _consume_mpp_budget dipanggil.
+
+Over budget behavior:
+
+- Jika project budget atau line budget tidak cukup, sistem raise RedirectWarning.
+- RedirectWarning membuka mpp.overbudget.wizard.
+
+8. hr.recruitment.external Extension
+
+8.1 Model: hr.recruitment.external
+
+Technical:
+
+- File: mpp_project_budget/models/hr_recruitment_external.py
+- Inherit: hr.recruitment.external
+
+Fields:
+
+- stage: selection_add contract_proposal.
+- mpp_project_id: project.master.
+- mpp_position_line_id: project.master.position.line.
+- applicant_id: hr.applicant.
+- access_token: Char.
+- mpp_salary_offer: Float.
+- mpp_reserved_amount: Float.
+- mpp_budget_state: Selection.
+
+Main methods:
+
+- _prepare_mpp_employee_vals()
+- _get_mpp_budget_amount(vals=None)
+- _reserve_mpp_budget(vals=None)
+- _consume_mpp_budget()
+- _release_mpp_budget()
+- _handle_mpp_stage_transition(old_stage, new_stage, vals=None)
+- _extract_stage(vals, current_stage)
+- _extract_mpp_project(vals, current_project)
+- _check_mpp_consistency()
+- _ensure_access_token()
+- create(vals)
+- write(vals)
+- action_create_employee_odoo()
+
+Consistency validation:
+
+- mpp_position_line_id harus milik mpp_project_id yang dipilih.
+
+Budget trigger:
+
+- Stage contract_proposal melakukan reserve budget.
+- Stage complete atau sent melakukan consume budget.
+- Stage cancel_join atau keluar dari contract_proposal melakukan release budget.
+
+Create employee logic:
+
+- Memanggil super action_create_employee_odoo dari recruitment_portal_form.
+- Jika employee berhasil dibuat, field MPP ditulis ke hr.employee.
+- Recruitment budget menjadi consumed.
+- Applicant reserved budget dilepas agar tidak double count.
+
+9. hr.employee Extension
+
+9.1 Model: hr.employee
+
+Technical:
+
+- File: mpp_project_budget/models/hr_employee.py
+- Inherit: hr.employee
+
+Fields:
+
+- mpp_project_id: project.master.
+- mpp_position_line_id: project.master.position.line.
+- mpp_currency_id: related mpp_project_id.mpp_currency_id.
+- mpp_budget_per_head: Monetary.
+- mpp_salary_budget: Monetary.
+- mpp_budget_source: Selection.
+- mpp_is_active: Boolean.
+- mpp_exit_clearance_id: hr.workflow.exit.clearance.
+
+Budget source values:
+
+- applicant
+- recruitment
+
+Access group:
+
+- mpp_project_budget.group_mpp_user
+- base.group_system
+- hr.group_hr_user
+- hr.group_hr_manager
+- hr_wf_kontrak.group_ir
+
+Main method:
+
+- action_release_mpp_budget_on_exit(clearance=False)
+
+Release budget logic:
+
+- Cari hr.recruitment.external berdasarkan employee, project, dan position line.
+- Jika recruitment budget state reserved/consumed, ubah menjadi released dan amount menjadi 0.
+- Set employee.mpp_is_active = False.
+- Set mpp_exit_clearance_id.
+- Jalankan action_start_replacement_sla pada position line.
+- Jika project state approved atau closed, ubah menjadi in_recruitment.
+
+10. Over Budget Design
+
+10.1 Model: mpp.overbudget.wizard
+
+Purpose:
+
+Transient wizard untuk menampilkan keputusan saat applicant over budget.
+
+Fields:
+
+- applicant_id
+- project_id
+- position_line_id
+- project_available_budget
+- applicant_cost
+- overbudget_amount
+
+Actions:
+
+- action_back_to_second_interview()
+- action_request_approval()
+
+Behavior:
+
+- Back to Second Interview mengembalikan applicant ke stage Second Interview.
+- Request Approval membuat mpp.overbudget.request.
+
+10.2 Model: mpp.overbudget.request
+
+Purpose:
+
+Model approval over budget oleh PMO.
+
+Main fields:
+
+- name
+- applicant_id
+- project_id
+- position_line_id
+- current_project_budget
+- requested_amount
+- overbudget_amount
+- state
+
+State values:
+
+- pending
+- approved
+- rejected
+
+Actions:
+
+- action_approve()
+- action_reject()
+
+Approval rule:
+
+- Hanya user group mpp_project_budget.group_mpp_pmo yang dapat approve/reject.
+
+Approval behavior:
+
+- Approve menambah mpp_total_budget sebesar overbudget_amount.
+- Reject mengembalikan applicant ke Second Interview.
+
+11. Import Position Plan Wizard
+
+11.1 Model: mpp.position.import.wizard
+
+Technical:
+
+- File: mpp_project_budget/models/mpp_position_import_wizard.py
+- Type: TransientModel
+
+Fields:
+
+- project_id: project.master, required, readonly.
+- file_data: Binary.
+- file_name: Char.
+
+Actions:
+
+- action_download_template()
+- action_import()
+
+Template columns:
+
+- department
+- designation
+- position
+- employment_type
+- recruiter
+- requested_qty
+- budget_per_head
+- sla_days
+- notes
+
+Required columns:
+
+- department
+- position
+- requested_qty
+- budget_per_head
+
+Validation:
+
+- CSV harus UTF-8.
+- Required columns harus ada.
+- Department harus ditemukan di hr.department.
+- Position harus ditemukan di hr.job.
+- Designation optional, lookup ke hr.designation.
+- Recruiter optional, lookup ke hr.employee berdasarkan name, work_email, user login, atau x_nik_karyawan.
+- employment_type harus sesuai selection contract, permanent, freelance.
+- requested_qty harus integer.
+- budget_per_head harus number.
+
+12. Portal Recruitment Form
+
+12.1 Controller
+
+Technical:
+
+- File: recruitment_portal_form/controllers/portal_form.py
+- Controller: RecruitmentController
+
+Routes:
+
+- /recruitment/apply
+- submit recruitment form route
+
+Input:
+
+- access_token
+- recruiter_nik
+- applicant form values
+
+Behavior:
+
+- access_token digunakan untuk mencari hr.recruitment.external.
+- recruiter_nik digunakan untuk membantu mengisi recruiter.
+- Applicant mengisi data tanpa login Odoo.
+- Data form di-write ke hr.recruitment.external.
+
+13. End-to-End Technical Flow
+
+13.1 Create MPP Project
+
+Trigger:
+
+- User membuat project.master dari menu MPP Project Budget.
+
+Technical steps:
+
+1. create() project.master dipanggil.
+2. Jika mpp_project_code_id ada, isi project_code dan project_name.
+3. Jika mpp_requester_id ada, cari hr.employee berdasarkan user_id.
+4. Isi mpp_department_id dari department employee.
+5. Compute mpp_duration_months.
+6. Compute budget metrics.
+
+13.2 Add Position Plan
+
+Trigger:
+
+- User menambah One2many line atau import CSV.
+
+Technical steps:
+
+1. create() project.master.position.line dipanggil.
+2. line_sla_days diisi dari project.mpp_sla_days jika kosong.
+3. Jika project sudah recruitment start, recruitment_start_date diisi.
+4. monthly_budget dan total_budget dihitung.
+5. Project recompute mpp_line_budget_total.
+
+13.3 Submit and Approve
+
+Trigger:
+
+- Button Submit.
+- Button Approve.
+
+Technical steps:
+
+1. action_mpp_submit memvalidasi line, total budget, dan duration.
+2. State berubah draft ke submitted.
+3. action_mpp_approve mengubah state menjadi approved.
+
+13.4 Start Recruitment
+
+Trigger:
+
+- Button Start Recruitment.
+
+Technical steps:
+
+1. action_mpp_start_recruitment memvalidasi state approved.
+2. Set mpp_recruitment_start_date jika kosong.
+3. Sync SLA line dari project.
+4. Panggil action_create_or_update_job_post pada setiap line.
+5. Set project state menjadi in_recruitment.
+
+13.5 Applicant Stage to Contract Proposal
+
+Trigger:
+
+- write() pada hr.applicant dengan perubahan stage_id.
+
+Technical steps:
+
+1. Simpan old stage sebelum super write.
+2. Setelah super write, panggil _handle_mpp_stage_change.
+3. Jika old stage Second Interview dan new stage Contract Proposal, panggil _reserve_mpp_budget.
+4. _reserve_mpp_budget mengambil applicant cost dari mpp_salary_cost atau salary_proposed.
+5. Jika cost kosong, raise UserError.
+6. Jika budget tidak cukup, raise RedirectWarning ke overbudget wizard.
+7. Jika budget cukup, set mpp_reserved_amount dan mpp_budget_state = reserved.
+
+13.6 Applicant Hired
+
+Trigger:
+
+- Applicant closed/hired atau recruitment external completed.
+
+Technical steps:
+
+1. _consume_mpp_budget dipanggil.
+2. Jika budget belum reserved, sistem reserve dulu.
+3. mpp_budget_state menjadi consumed.
+4. Position line recompute hired_qty, consumed_budget, searching_qty, fulfillment_state.
+
+13.7 Send Recruitment Form
+
+Trigger:
+
+- Button di hr.applicant.
+
+Technical steps:
+
+1. action_prepare_recruitment_form memastikan stage = Contract Proposal.
+2. _prepare_recruitment_external_vals mengambil applicant data, recruiter, project, position line, salary offer.
+3. Create/write hr.recruitment.external.
+4. _ensure_access_token membuat token.
+5. Generate URL /recruitment/apply?access_token=...&recruiter_nik=...
+6. action_send_recruitment_form_email mengirim email ke applicant.
+7. action_send_recruitment_form_whatsapp membuka wa.me dengan link form.
+
+13.8 Applicant Submit Portal Form
+
+Trigger:
+
+- Applicant submit portal recruitment form.
+
+Technical steps:
+
+1. Controller menerima POST.
+2. Sistem menemukan hr.recruitment.external dari access_token.
+3. Sistem menulis values ke recruitment external.
+4. Data MPP tetap dipertahankan: applicant_id, mpp_project_id, mpp_position_line_id, recruiter_id.
+
+13.9 Create Employee Odoo
+
+Trigger:
+
+- Button action_create_employee_odoo di hr.recruitment.external.
+
+Technical steps:
+
+1. Call super untuk create user dan employee sesuai logic recruitment_portal_form.
+2. User dibuat menggunakan NIK sebagai login dan default password PmT2025#.
+3. Employee Odoo dibuat atau diupdate.
+4. Write MPP data ke employee:
+   - mpp_project_id
+   - mpp_position_line_id
+   - mpp_budget_per_head
+   - mpp_salary_budget
+   - mpp_budget_source
+5. Recruitment budget menjadi consumed.
+6. Applicant reserved budget dilepas agar tidak double count.
+
+13.10 Exit Clearance Release
+
+Trigger:
+
+- action_send_paklaring_gd pada hr.workflow.exit.clearance.
+
+Technical steps:
+
+1. Ambil employee dari exit clearance.
+2. Panggil employee.action_release_mpp_budget_on_exit(clearance).
+3. Recruitment external terkait diubah menjadi released.
+4. Employee mpp_is_active menjadi False.
+5. Position line action_start_replacement_sla.
+6. Project state kembali in_recruitment jika sebelumnya approved/closed.
+7. Budget project recompute sehingga available budget bertambah.
+
+14. Budget Calculation Detail
+
+Project budget:
+
+- mpp_total_budget diisi manual oleh PMO.
+- mpp_reserved_budget = sum position line reserved_budget.
+- mpp_consumed_budget = sum position line consumed_budget.
+- mpp_available_budget = mpp_total_budget - mpp_reserved_budget - mpp_consumed_budget.
+- mpp_over_budget_amount = abs(mpp_available_budget) jika available budget < 0.
+- mpp_budget_usage_pct = (reserved + consumed) / total budget * 100.
+
+Position line budget:
+
+- monthly_budget = requested_qty * budget_per_head.
+- total_budget = monthly_budget * duration_months.
+- available_budget = total_budget - reserved_budget - consumed_budget.
+
+Applicant budget:
+
+- mpp_salary_cost digunakan sebagai applicant cost.
+- mpp_reserved_amount menyimpan budget yang di-reserve.
+- mpp_budget_state menunjukkan status budget applicant.
+
+Recruitment external budget:
+
+- mpp_salary_offer, total, atau gaji_pokok menjadi sumber amount.
+- mpp_reserved_amount menyimpan amount final untuk reserve/consume.
+
+15. SLA Calculation Detail
+
+Project SLA:
+
+- deadline = mpp_recruitment_start_date + mpp_sla_days.
+- days_used = today atau filled date - recruitment start date.
+- days_remaining = mpp_sla_days - days_used.
+- overdue_days = abs(days_remaining) jika minus.
+
+Project SLA status:
+
+- not_started jika recruitment_start_date kosong.
+- fulfilled jika semua line hired_qty >= requested_qty.
+- overdue jika overdue_days > 0.
+- warning jika remaining days <= 20% SLA atau <= 3 hari.
+- on_track jika belum overdue dan belum warning.
+
+Line SLA:
+
+- recruitment_start_date diambil dari project saat Start Recruitment.
+- line_sla_deadline = recruitment_start_date + line_sla_days.
+- line_filled_date terisi saat hired_qty >= requested_qty.
+
+Replacement SLA:
+
+- replacement_start_date terisi saat employee MPP resign dan exit clearance selesai.
+- replacement_sla_days diambil dari line_sla_days atau project mpp_sla_days.
+- replacement_sla_deadline = replacement_start_date + replacement_sla_days.
+- replacement_sla_status dihitung sama seperti SLA project.
+
+16. Dashboard and View Detail
+
+MPP Project Budget list:
+
+- Default order newest dari _order create_date desc, id desc.
+- Menampilkan total budget, used budget, available budget, over budget, budget health, SLA status, requested headcount, hired headcount.
+
+Dashboard analysis:
+
+- Menggunakan native Odoo list, kanban, graph, pivot, dan search group by.
+- Drilldown group sequence:
+  Company > Business Unit > Customer > Region > Project Code.
+
+Visual indicator:
+
+- Budget healthy: green.
+- Budget warning: yellow.
+- Budget over: red.
+- SLA not started: gray.
+- SLA on track: blue.
+- SLA warning: yellow.
+- SLA overdue: red.
+- SLA fulfilled: green.
+
+17. Security Detail
+
+Groups:
+
+- group_mpp_user: MPP User.
+- group_mpp_pmo_requester: MPP PMO Requester.
+- group_mpp_pmo: MPP PMO Approver.
+
+Group inheritance:
+
+- PMO Requester implies MPP User.
+- PMO Approver implies MPP User and PMO Requester.
+
+Access usage:
+
+- MPP menu hanya untuk MPP User/PMO/HR sesuai view access.
+- PMO requester field domain hanya menampilkan user di group PMO Requester.
+- Over budget approve/reject hanya untuk group_mpp_pmo.
+- Employee MPP budget fields dibatasi dengan groups pada field definition.
+
+18. Error Handling
+
+UserError examples:
+
+- Add at least one manpower line before submitting.
+- Set Total Project Budget before submitting.
+- MPP project duration must be at least one month.
+- Only approved MPP projects can move to recruitment.
+- Set Applicant Cost before moving from Second Interview to Contract Proposal.
+- Approved headcount for this position has been fully used.
+- Set MPP Project and MPP Position Line before moving to Contract Proposal.
+- MPP Position Line must belong to the selected MPP Project.
+- Please upload a CSV file.
+- Missing required CSV columns.
+
+RedirectWarning:
+
+- Dipakai ketika applicant over budget.
+- Redirect ke mpp.overbudget.wizard.
+
+ValidationError:
+
+- MPP end date tidak boleh lebih kecil dari start date.
+- Total manpower line budget tidak boleh melebihi project budget.
+- Requested quantity harus lebih dari 0.
+- Budget per head tidak boleh negatif.
+
+19. Audit Trail
+
+Audit trail menggunakan:
+
+- mail.thread
+- mail.activity.mixin
+- tracking=True pada field penting
+
+Tracked information:
+
+- PMO requester.
+- Project dimension.
+- Budget.
+- SLA.
+- MPP status.
+- Applicant cost.
+- Budget state.
+- Over budget approval state.
+
+20. Performance Consideration
+
+Design consideration:
+
+- Field yang dipakai untuk dashboard, search, group by, dan domain dibuat store=True.
+- Many2one penting diberi index pada model recruitment external.
+- Perhitungan budget menggunakan compute field dari relation applicant, recruitment external, dan employee.
+- Dashboard menggunakan Odoo native view agar tidak perlu custom JS berat.
+
+Important note:
+
+- Jika field compute akan digunakan di search filter atau group_by, field harus store=True.
+- Jika field baru ditambahkan ke model existing, module harus di-upgrade agar kolom database dibuat.
+
+21. Deployment Step
+
+Deployment module:
+
+1. Copy/update addon mpp_project_budget.
+2. Pastikan dependency module sudah installed.
+3. Update Apps List jika module baru.
+4. Upgrade module mpp_project_budget.
+5. Upgrade recruitment_portal_form jika ada perubahan portal/recruitment external.
+6. Restart Odoo jika perubahan Python tidak ter-load.
+7. Clear browser cache/assets jika ada perubahan view/frontend.
+
+Command example:
+
+- Upgrade dari Odoo UI: Apps > MPP Project Budget > Upgrade.
+- Atau via command Odoo server sesuai environment PMT.
+
+22. Testing Scenario
+
+Scenario 1: Create MPP Project
+
+- Create project.
+- Fill PMO requester.
+- Verify department auto-filled.
+- Fill date start/end.
+- Verify duration months.
+
+Scenario 2: Position Plan
+
+- Add position line.
+- Fill requested qty and budget per head.
+- Verify monthly budget and total budget.
+- Verify project line budget total.
+
+Scenario 3: Start Recruitment
+
+- Submit and approve project.
+- Click Start Recruitment.
+- Verify hr.job created.
+- Verify project state in_recruitment.
+- Verify SLA start date.
+
+Scenario 4: Applicant Budget Reserve
+
+- Create applicant from MPP job.
+- Move to Second Interview.
+- Fill applicant cost.
+- Move to Contract Proposal.
+- Verify budget state reserved.
+- Verify project reserved budget and available budget.
+
+Scenario 5: Over Budget
+
+- Set applicant cost above available budget.
+- Move to Contract Proposal.
+- Verify popup over budget appears.
+- Request approval.
+- Approve from PMO.
+- Verify total budget and available budget changed.
+
+Scenario 6: Recruitment Form
+
+- From Contract Proposal applicant, send recruitment form.
+- Verify email/WhatsApp URL.
+- Submit portal form.
+- Verify hr.recruitment.external updated.
+
+Scenario 7: Create Employee
+
+- Click Add Employee on Odoo.
+- Verify user created with NIK login.
+- Verify employee created.
+- Verify employee MPP fields filled.
+- Verify budget consumed.
+- Verify hired qty updated.
+
+Scenario 8: Exit Clearance
+
+- Use employee from MPP.
+- Run exit clearance and sync GreatDay.
+- Verify employee mpp_is_active False.
+- Verify budget released.
+- Verify position line in_progress.
+- Verify replacement SLA started.
+
+23. Conclusion
+
+LLD ini menjelaskan detail teknis implementasi MPP di Odoo.
+
+Desain ini menggunakan project.master sebagai pusat MPP Project Budget, project.master.position.line sebagai position plan, hr.applicant dan hr.recruitment.external sebagai recruitment flow, hr.employee sebagai penyimpan budget employee, serta exit clearance sebagai trigger release budget dan replacement SLA.
+
+Dokumen ini dapat digunakan developer untuk memahami model, field, method, validation, trigger, dan integration point yang sudah dibangun pada modul MPP.
+

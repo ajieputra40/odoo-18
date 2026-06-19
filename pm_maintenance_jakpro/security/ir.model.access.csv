@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pm_task_user,access_pm_task_user,model_pm_task,base.group_user,1,1,1,0
+access_pm_task_manager,access_pm_task_manager,model_pm_task,base.group_system,1,1,1,1
+access_pm_site_user,access_pm_site_user,model_pm_site,base.group_user,1,1,1,0
+access_pm_type_user,access_pm_type_user,model_pm_type,base.group_user,1,1,1,0
+access_pm_operator_user,access_pm_operator_user,model_pm_operator,base.group_user,1,1,1,0
+access_pm_task_image_user,access_pm_task_image_user,model_pm_task_image,base.group_user,1,1,1,0
+access_pm_lampiran_group_user,access_pm_lampiran_group_user,model_pm_lampiran_group,base.group_user,1,1,1,0
+access_pm_lampiran_image_user,access_pm_lampiran_image_user,model_pm_lampiran_image,base.group_user,1,1,1,0

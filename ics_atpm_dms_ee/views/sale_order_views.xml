@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_order_form_atpm_warranty_sale" model="ir.ui.view">
+    <field name="name">sale.order.form.atpm.warranty</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//field[@name='payment_term_id']" position="after">
+        <field name="atpm_warranty"/>
+      </xpath>
+
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Lot/Serial Number (Warranty)"
+            invisible="atpm_warranty == False">
+          <field name="warranty_line_ids" nolabel="1">
+            <list editable="bottom">
+              <field name="sale_line_id"/>
+              <field name="product_id" readonly="1"/>
+              <field name="quantity"/>
+              <field name="product_uom" readonly="1"/>
+              <field name="lot_id"
+                     domain="[('product_id', '=', product_id),
+                              '|', ('company_id', '=', False),
+                                   ('company_id', '=', parent.company_id)]"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <odoo>
+    <record id="view_sale_order_form_dms_fields" model="ir.ui.view">
+      <field name="name">sale.order.form.dms.fields</field>
+      <field name="model">sale.order</field>
+      <field name="inherit_id" ref="sale.view_order_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//page[@name='other_information']/group" position="after">
+          <group string="DMS Integration">
+            <field name="dms_po"/>
+            <field name="dms_id"/>
+          </group>
+        </xpath>
+      </field>
+    </record>
+  </odoo>
+
+</odoo>

@@ -1,0 +1,57 @@
+<odoo>
+    <record id="view_roster_line_whitelist_search" model="ir.ui.view">
+        <field name="name">duty.roster.line.whitelist.search</field>
+        <field name="model">duty.roster.line.whitelist</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="submit_month"/>
+                <field name="employee_id"/>
+
+                <group expand="1" string="Group By">
+                    <filter name="group_by_submit_month" string="Submit Month" context="{'group_by': 'submit_month'}"/>
+                    <filter name="group_by_service_manager" string="Service Manager" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_duty_roster_form_psm" model="ir.ui.view">
+        <field name="name">duty.roster.form.psm</field>
+        <field name="model">duty.roster</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="submit_month"/>
+                <field name="employee_id"/>
+
+                <group expand="1" string="Group By">
+                    <filter name="group_by_submit_month" string="Submit Month" context="{'group_by': 'submit_month'}"/>
+                    <filter name="group_by_service_manager" string="Service Manager" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- <record id="action_duty_roster_psm" model="ir.actions.act_window">
+        <field name="name">PSM Duty Roster View</field>
+        <field name="res_model">duty.roster</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_duty_roster_form_psm"/>
+        <field name="context">{'search_default_group_by_month': 1, 'search_default_group_by_sm': 1}</field>
+    </record> -->
+
+    <record id="action_duty_roster_psm" model="ir.actions.act_window">
+        <field name="name">PSM Duty Roster View</field>
+        <field name="res_model">duty.roster</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_roster_line_whitelist_search"/>
+        <field name="context">{'search_default_group_by_month': 1, 'search_default_group_by_sm': 1}</field>
+    </record>
+
+    <menuitem id="menu_duty_roster_psm"
+            name="My PSM View"
+            parent="menu_duty_roster_root"
+            action="action_duty_roster_psm"
+            sequence="20"
+            groups="duty_roster.duty_roster_psm_role"/>
+
+</odoo>

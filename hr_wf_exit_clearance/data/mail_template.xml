@@ -1,0 +1,16 @@
+<odoo>
+  <record id="mail_template_exit_clearance_paklaring" model="mail.template">
+    <field name="name">Exit Clearance - Paklaring Email</field>
+    <field name="model_id" ref="model_hr_workflow_exit_clearance"/>
+    <field name="subject">Your Paklaring Letter</field>
+    <field name="email_from">${(user.email_formatted or '')|safe}</field>
+    <field name="email_to">${object.employee_id.work_email or ''}</field>
+    <field name="body_html"><![CDATA[
+      <p>Dear ${object.employee_id.name},</p>
+      <p>Your exit clearance process has been completed. Please find your Paklaring letter attached.</p>
+      <p>Best regards,<br/>HR Department</p>
+    ]]></field>
+    <field name="report_name">Paklaring_${object.employee_id.name}</field>
+    <field name="auto_delete" eval="True"/>
+  </record>
+</odoo>

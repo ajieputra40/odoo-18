@@ -1,0 +1,137 @@
+MAN POWER PLANNING (MPP) BUSINESS RULES
+
+1. MPP Project Ownership
+- MPP project is managed on project.master through the mpp_project_budget addon.
+- PMO creates the project planning record.
+- PMO Requester must be a user in the MPP PMO Requester group.
+- MPP main menu is only visible to MPP User group.
+- Over-budget approval menu is only visible to MPP PMO Approver group.
+
+2. Project Master Information
+- User must define company, business unit, customer, region, project code, project name, PMO requester, department, project manager, start date, and end date.
+- Business unit, customer, and region are selected from MPP master data.
+- Blocked master data cannot be used on new MPP projects.
+- MPP start date and MPP end date are required.
+- End date cannot be earlier than start date.
+- Project duration in months is calculated from MPP start date and MPP end date.
+
+3. Budget Rules
+- Total Project Budget is manually filled by PMO.
+- Position line budget is calculated from:
+  requested_qty x budget_per_head x project_duration_months
+- Monthly budget is calculated from:
+  requested_qty x budget_per_head
+- Project available budget is calculated from:
+  total_project_budget - reserved_budget - consumed_budget
+- If total position line budget is greater than total project budget, the system blocks submission/update.
+- Applicant budget is checked when applicant moves from Second Interview to Contract Proposal.
+- Budget checking validates both project available budget and position line available budget.
+- If budget is exceeded, HR must either stop/return the applicant or request over-budget approval.
+- Only PMO Approver can approve over-budget requests.
+- Approved over-budget request increases total project budget.
+- Available budget is recomputed after approval.
+
+4. Position Plan Rules
+- Each MPP project must have at least one position plan line before submission.
+- Each position line must define department, position/job, employment type, requested quantity, and budget per head.
+- Requested quantity must be greater than zero.
+- Budget per head cannot be negative.
+- Approved headcount cannot be exceeded.
+- Position line tracks hired quantity, reserved quantity, still searching quantity, and fulfillment status.
+- Fulfillment status means:
+  Not Started: no hired/reserved candidate yet.
+  In Progress: there is active hiring activity or the line is partially filled.
+  Fulfilled: hired quantity is equal to or greater than requested quantity.
+
+5. Recruitment Posting Rules
+- PMO can start recruitment only after MPP project is approved.
+- Start Recruitment creates or updates hr.job postings from the MPP position lines.
+- The generated hr.job keeps a link to the MPP position line.
+- Applicants created from that job are linked back to the MPP project and MPP position line.
+
+6. Applicant Budget Reservation Rules
+- Applicant cost is filled at Second Interview stage.
+- When applicant moves from Second Interview to Contract Proposal, budget is reserved.
+- If applicant leaves Contract Proposal before being hired, reserved budget is released.
+- If applicant is hired, reserved budget becomes consumed.
+- Reserved candidate is not considered fully hired.
+- MPP fulfillment is based on actual employee creation / consumed hiring state.
+
+7. Recruitment Form Rules
+- At Contract Proposal stage, HR can send recruitment form to applicant.
+- Recruitment form is represented by hr.recruitment.external.
+- Applicant and recruitment form are linked by applicant_id and access_token.
+- Recruitment form URL can be sent by email or WhatsApp.
+- Applicant fills personal and employment data in the recruitment portal.
+- HR can create Odoo user and employee from completed recruitment form.
+- Odoo user login uses employee NIK.
+- Default password is PmT2025#.
+
+8. Employee Creation Rules
+- When HR clicks Add Employee on Odoo, system creates or updates res.users and hr.employee.
+- Employee is linked to MPP project and MPP position line.
+- Employee stores MPP budget information for future budget handling.
+- MPP budget fields on employee are visible only to MPP User, Admin, HR, HR Manager, and IR group.
+- Employee created from MPP hiring is considered active on MPP.
+- Active MPP employee counts as hired quantity on the position line.
+
+9. SLA Rules
+- Project-level SLA measures the original project recruitment fulfillment timeline.
+- Project recruitment start date is set when Start Recruitment is triggered.
+- Project SLA deadline is calculated from:
+  recruitment_start_date + mpp_sla_days
+- Project SLA status:
+  Not Started: recruitment has not started.
+  On Track: recruitment started and still within safe SLA time.
+  Near SLA: remaining days are near deadline.
+  Over SLA: deadline has passed and project is not fully fulfilled.
+  Fulfilled: all position lines have hired quantity equal to requested quantity.
+- Project SLA does not restart when an employee resigns.
+
+10. Replacement SLA Rules
+- When a fulfilled employee resigns and exit clearance is completed through GreatDay Paklaring sync, the position line opens again.
+- Replacement SLA starts at position-line level.
+- Replacement SLA uses line SLA days, or project SLA days if line SLA days is empty.
+- Replacement SLA status:
+  Not Started: no replacement cycle started.
+  On Track: replacement hiring is active and still within safe SLA time.
+  Near SLA: replacement hiring is near deadline.
+  Over SLA: replacement deadline has passed.
+  Fulfilled: replacement is hired and the line is fulfilled again.
+
+11. Resignation / Exit Clearance Rules
+- MPP budget release happens after IR generates/syncs Paklaring to GreatDay from exit clearance.
+- When this happens:
+  employee mpp_is_active becomes False.
+  employee no longer counts as hired in MPP.
+  linked MPP budget is released.
+  project available budget increases again based on employee MPP budget.
+  related position line becomes open again.
+  replacement SLA starts on that position line.
+  project can move back to In Recruitment if needed.
+
+12. Dashboard Rules
+- Dashboard supports management analysis by company, business unit, customer, region, and project code.
+- Dashboard shows budget status and SLA status using color badges.
+- Budget color meaning:
+  Healthy: green.
+  Low Budget: yellow.
+  Over Budget: red.
+- SLA color meaning:
+  Not Started: gray.
+  On Track: blue.
+  Near SLA: yellow.
+  Over SLA: red.
+  Fulfilled: green.
+- Dashboard can be grouped by company, business unit, customer, region, project code, MPP status, and SLA status.
+
+13. Import Rules
+- PMO can import MPP position plan from CSV from the MPP form.
+- Required CSV columns:
+  department, position, requested_qty, budget_per_head
+- Optional CSV columns:
+  designation, employment_type, recruiter, sla_days, notes
+- Employment type values:
+  contract, permanent, freelance
+- Import validates department, position, designation, recruiter, quantity, and budget values.
+- Import does not bypass budget validation.

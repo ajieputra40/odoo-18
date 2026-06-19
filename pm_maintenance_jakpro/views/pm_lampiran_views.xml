@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pm_lampiran_group_list" model="ir.ui.view">
+        <field name="name">pm.lampiran.group.list</field>
+        <field name="model">pm.lampiran.group</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="task_id"/>
+                <field name="sequence"/>
+                <field name="key"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_lampiran_group_form" model="ir.ui.view">
+        <field name="name">pm.lampiran.group.form</field>
+        <field name="model">pm.lampiran.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="task_id"/>
+                        <field name="sequence"/>
+                        <field name="key"/>
+                        <field name="name"/>
+                    </group>
+                    <notebook>
+                        <page string="Images">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="description"/>
+                                    <field name="image" widget="image"/>
+                                    <field name="remark"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="description"/>
+                                        <field name="remark"/>
+                                        <field name="image" widget="image" class="oe_avatar"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pm_lampiran_group" model="ir.actions.act_window">
+        <field name="name">Lampiran Groups</field>
+        <field name="res_model">pm.lampiran.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

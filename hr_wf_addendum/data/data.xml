@@ -1,0 +1,8 @@
+<odoo>
+  <record id="seq_hr_wf_addendum" model="ir.sequence">
+    <field name="name">Addendum Workflow</field>
+    <field name="code">hr.workflow.addendum</field>
+    <field name="prefix">ADD/%(year)s/</field>
+    <field name="padding">4</field>
+  </record>
+</odoo>

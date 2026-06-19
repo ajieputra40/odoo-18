@@ -1,0 +1,23 @@
+<odoo>
+  <template id="custom_auth_login" inherit_id="auth_signup.login" name="Custom Login Placeholder">
+    <xpath expr="//input[@name='login']" position="attributes">
+      <attribute name="placeholder">NIK</attribute>
+      <attribute name="aria-label">NIK</attribute>
+    </xpath>
+    <xpath expr="//label[@for='login']" position="replace">
+      <label for="login" class="form-label">NIK</label>
+    </xpath>
+  </template>
+
+  <template id="custom_hide_manage_db" inherit_id="web.login_layout">
+    <xpath expr="//a[contains(@href, '/web/database/manager')]" position="replace">
+    </xpath>
+  </template>
+
+  <template id="custom_favicon" inherit_id="web.layout">
+    <xpath expr="//link[@rel='shortcut icon']" position="replace">
+      <link rel="shortcut icon" type="image/x-icon" href="/fixed_asset/static/src/img/favicon.ico"/>
+    </xpath>
+  </template>
+  
+</odoo>

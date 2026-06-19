@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Rule #1: Normal users -->
+        <record id="rule_hr_wf_resign_employee_own_and_reviewer" model="ir.rule">
+            <field name="name">Users see own and assigned resign requests</field>
+            <field name="model_id" ref="model_hr_workflow_resign"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">
+                ['|', '|',
+                    ('employee_id.user_id', '=', user.id),
+                    ('l1_user_id', '=', user.id),
+                    ('l2_user_id', '=', user.id)
+                ]
+            </field>
+        </record>
+
+        <!-- Rule #2: IR Users -->
+        <record id="rule_hr_wf_resign_ir" model="ir.rule">
+            <field name="name">IR can see all IR/Done/Cancelled resignations</field>
+            <field name="model_id" ref="model_hr_workflow_resign"/>
+            <field name="groups" eval="[(4, ref('hr_wf_kontrak.group_ir'))]"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+        </record>
+
+        <record id="rule_hr_wf_resign_admin_project" model="ir.rule">
+            <field name="name">Admin Project can see all resign data</field>
+            <field name="model_id" ref="model_hr_workflow_resign"/>
+            <field name="groups" eval="[(4, ref('hr_wf_super_admin.group_admin_project'))]"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+        </record>
+
+    </data>
+</odoo>

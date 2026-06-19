@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pm_type_list" model="ir.ui.view">
+        <field name="name">pm.type.list</field>
+        <field name="model">pm.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_type_form" model="ir.ui.view">
+        <field name="name">pm.type.form</field>
+        <field name="model">pm.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pm_type" model="ir.actions.act_window">
+        <field name="name">Types</field>
+        <field name="res_model">pm.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
