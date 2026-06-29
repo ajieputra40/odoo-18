@@ -1,0 +1,44 @@
+<odoo>
+  <record id="view_hr_workflow_kontrak_import_wizard" model="ir.ui.view">
+    <field name="name">hr.workflow.kontrak.import.wizard.form</field>
+    <field name="model">hr.workflow.kontrak.import.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Bulk Import Kontrak">
+        <sheet>
+          <group>
+            <field name="file_data" filename="file_name"/>
+            <field name="file_name" invisible="1"/>
+            <field name="default_template_id"/>
+            <field name="mark_as_done"/>
+            <field name="auto_generate_pkwt"/>
+            <field name="update_existing"/>
+          </group>
+          <group string="CSV Columns">
+            <div class="o_form_label">Required: employee_nik, contract_number_gd, next_start, next_end</div>
+            <div class="o_form_label">Optional: route_type, template_code, l1_note, l2_note, ir_note</div>
+          </group>
+          <footer>
+            <button name="action_download_template" type="object" string="Download Template" class="btn-secondary"/>
+            <button name="action_import" type="object" string="Import" class="btn-primary"/>
+            <button string="Cancel" special="cancel"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_hr_workflow_kontrak_import_wizard" model="ir.actions.act_window">
+    <field name="name">Bulk Import Kontrak</field>
+    <field name="res_model">hr.workflow.kontrak.import.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="groups_id" eval="[(6,0,[ref('hr_wf_kontrak.group_ir'), ref('hr_wf_super_admin.group_wf_super_admin')])]"/>
+  </record>
+
+  <menuitem id="menu_hr_wf_kontrak_bulk_import"
+      name="Bulk Import Kontrak"
+      parent="hr_wf_kontrak.menu_workflows_root"
+      action="action_hr_workflow_kontrak_import_wizard"
+      sequence="21"
+      groups="hr_wf_kontrak.group_ir,hr_wf_super_admin.group_wf_super_admin"/>
+</odoo>

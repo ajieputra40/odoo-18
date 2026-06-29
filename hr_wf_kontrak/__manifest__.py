@@ -18,6 +18,7 @@
         "views/kontrak_views.xml",
         "views/res_config_settings_views.xml",
         "wizard/hr_workflow_kontrak_cancel_wizard.xml",
+        "wizard/hr_workflow_kontrak_import_wizard.xml",
     ],
     "assets": {},
     "application": False,

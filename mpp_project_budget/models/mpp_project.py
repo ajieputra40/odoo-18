@@ -255,6 +255,11 @@ class ProjectMaster(models.Model):
         "mpp_project_id",
         string="MPP Employees",
     )
+    mpp_total_budget_old = fields.Monetary(
+        string="Old Total Project Budget",
+        currency_field="mpp_currency_id",
+        tracking=True,
+    )
     mpp_total_budget = fields.Monetary(
         string="Total Project Budget",
         currency_field="mpp_currency_id",

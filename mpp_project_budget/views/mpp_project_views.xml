@@ -58,6 +58,7 @@
                     </group>
                 </group>
                 <group string="MPP Budget Overview">
+                    <field name="mpp_total_budget_old" groups="mpp_project_budget.group_mpp_pmo"/>
                     <field name="mpp_total_budget"/>
                     <field name="mpp_line_budget_total" readonly="1"/>
                     <field name="mpp_reserved_budget" readonly="1"/>

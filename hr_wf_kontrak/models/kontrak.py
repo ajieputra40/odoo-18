@@ -87,6 +87,23 @@ class HrWorkflowKontrak(models.Model):
         domain="[('code_type', '=', 'contract_extension')]",
         help="Hanya menampilkan template PKWT dari GreatDayHR.",
     )
+    pkwt_queue_status = fields.Selection(
+        [
+            ("not_queued", "Not Queued"),
+            ("pending", "Pending"),
+            ("processing", "Processing"),
+            ("success", "Success"),
+            ("failed", "Failed"),
+        ],
+        string="PKWT Queue Status",
+        default="not_queued",
+        tracking=True,
+        readonly=True,
+    )
+    pkwt_queue_attempts = fields.Integer(string="PKWT Queue Attempts", default=0, readonly=True)
+    pkwt_queue_requested_at = fields.Datetime(string="PKWT Queue Requested At", readonly=True)
+    pkwt_queue_processed_at = fields.Datetime(string="PKWT Queue Processed At", readonly=True)
+    pkwt_queue_last_error = fields.Text(string="PKWT Queue Last Error", readonly=True)
 
     l1_disc_attendance = fields.Selection(
         [("1", "1"), ("2", "2"), ("3", "3"), ("4", "4")],
@@ -382,6 +399,86 @@ class HrWorkflowKontrak(models.Model):
                 body=rec._wf_message_with_timestamp(message),
                 subtype_xmlid="mail.mt_note",
             )
+
+    def _build_pkwt_queue_payload(self):
+        self.ensure_one()
+        return {
+            "template_code": self.pkwt_template_id.template_code if self.pkwt_template_id else "",
+            "template_name": self.pkwt_template_id.name if self.pkwt_template_id else "",
+            "contract_number_gd": self.contract_number_gd or "",
+            "employee_nik": self.employee_id.x_nik_karyawan or "",
+            "employee_gd_id": self.employee_id.x_id_gd or "",
+            "next_start": self.next_start.strftime("%Y-%m-%d %H:%M:%S") if self.next_start else "",
+            "next_end": self.next_end.strftime("%Y-%m-%d %H:%M:%S") if self.next_end else "",
+            "workflow_name": self.name or "",
+        }
+
+    def _log_pkwt_queue_step(self, status_state, response, status_code="200", payload=None, transaction_type="QUEUE_GENERATE_PKWT_LETTER"):
+        for rec in self:
+            rec.env["hr.greatday.log"].sudo().create({
+                "transaction_type": transaction_type,
+                "employee_id": rec.employee_id.id,
+                "status_code": str(status_code),
+                "status_state": status_state,
+                "payload": json.dumps(payload or rec._build_pkwt_queue_payload()),
+                "response": response,
+                "workflow_model": rec._name,
+                "workflow_res_id": rec.id,
+            })
+
+    def _validate_pkwt_generation_ready(self):
+        self.ensure_one()
+        if self.state != "done":
+            raise UserError(_("PKWT queue requires the workflow to be in Done state."))
+        if not self.pkwt_template_id:
+            raise UserError(_("Please choose a PKWT Letter Template first."))
+        if not getattr(self.employee_id, "x_id_gd", False):
+            raise UserError(_("Employee GreatDay Employee ID (x_id_gd) is required."))
+        if not self.employee_id.x_nik_karyawan:
+            raise UserError(_("Employee NIK (x_nik_karyawan) is required."))
+        if not self.next_start or not self.next_end:
+            raise UserError(_("Please set next contract start & end date before generating PKWT letter."))
+
+    def action_enqueue_pkwt_generation(self):
+        Queue = self.env["hr.workflow.queue"].sudo()
+        queued_any = False
+        for rec in self:
+            rec._validate_pkwt_generation_ready()
+            existing_queue = Queue.search([
+                ("model", "=", rec._name),
+                ("res_id", "=", rec.id),
+                ("endpoint", "=", "generate_pkwt_letter_gd"),
+                ("status", "in", ["new", "processing"]),
+            ], limit=1)
+            if existing_queue:
+                rec.write({
+                    "pkwt_queue_status": "pending",
+                    "pkwt_queue_requested_at": fields.Datetime.now(),
+                    "pkwt_queue_last_error": False,
+                })
+                continue
+
+            Queue.create({
+                "model": rec._name,
+                "res_id": rec.id,
+                "endpoint": "generate_pkwt_letter_gd",
+                "payload_json": json.dumps(rec._build_pkwt_queue_payload()),
+                "status": "new",
+            })
+            queued_any = True
+            rec.write({
+                "pkwt_queue_status": "pending",
+                "pkwt_queue_requested_at": fields.Datetime.now(),
+                "pkwt_queue_last_error": False,
+            })
+            rec._log_pkwt_queue_step(
+                status_state="pending",
+                response="PKWT generation queued for cron processing.",
+                status_code="202",
+            )
+        if queued_any:
+            Queue._schedule_sender_cron(delay_minutes=1)
+        return True
 
     def _ensure_employee_is_active(self):
         for rec in self:
@@ -1242,6 +1339,11 @@ class HrWorkflowKontrak(models.Model):
             "✅ GreatDay PKWT Letter generated and published successfully.<br/>"
             "Template: %s<br/>Employee: %s"
         ) % (self.pkwt_template_id.name, self.employee_id.name)))
+        self.write({
+            "pkwt_queue_status": "success",
+            "pkwt_queue_processed_at": fields.Datetime.now(),
+            "pkwt_queue_last_error": False,
+        })
         _log_pkwt("success", "GreatDay PKWT Letter generated and published successfully.", 200)
 
         return {
@@ -1540,15 +1642,153 @@ class HrWorkflowQueue(models.Model):
     res_id = fields.Integer(required=True)
     endpoint = fields.Char(required=True)
     payload_json = fields.Text()
-    status = fields.Selection([("new","New"),("sent","Sent"),("error","Error")], default="new")
+    status = fields.Selection([("new","New"),("processing", "Processing"),("sent","Sent"),("error","Error")], default="new")
     attempts = fields.Integer(default=0)
     last_response = fields.Text()
+    available_at = fields.Datetime(default=fields.Datetime.now, index=True)
+
+    def _get_retry_delay_minutes(self, error_message):
+        message = (error_message or "").lower()
+        if "too many login attempts" in message:
+            return 15
+        if "login to greatday failed" in message or "error connecting to greatday login" in message:
+            return 5
+        return 1
+
+    def _is_retryable_error(self, error_message):
+        message = (error_message or "").lower()
+        retryable_markers = [
+            "too many login attempts",
+            "login to greatday failed",
+            "error connecting to greatday login",
+            "timeout",
+            "temporarily unavailable",
+            "connection aborted",
+            "connection reset",
+            "remote end closed connection",
+        ]
+        return any(marker in message for marker in retryable_markers)
+
+    @api.model
+    def _schedule_sender_cron(self, delay_minutes=1):
+        cron = self.env.ref("hr_wf_kontrak.ir_cron_hr_wf_queue_sender", raise_if_not_found=False)
+        if cron:
+            cron._trigger(at=fields.Datetime.now() + timedelta(minutes=delay_minutes))
+
+    def _process_kontrak_pkwt_queue(self):
+        self.ensure_one()
+        record = self.env[self.model].sudo().browse(self.res_id)
+        if not record.exists():
+            raise UserError(_("Workflow record was not found."))
+
+        payload = {}
+        if self.payload_json:
+            try:
+                payload = json.loads(self.payload_json)
+            except Exception:
+                payload = {"raw_payload": self.payload_json}
+
+        record.write({
+            "pkwt_queue_status": "processing",
+            "pkwt_queue_attempts": self.attempts,
+            "pkwt_queue_last_error": False,
+        })
+        record._log_pkwt_queue_step(
+            status_state="pending",
+            response="Cron started PKWT generation attempt.",
+            status_code="102",
+            payload=payload or record._build_pkwt_queue_payload(),
+        )
+        record.action_generate_pkwt_letter_gd()
+        record.write({
+            "pkwt_queue_status": "success",
+            "pkwt_queue_processed_at": fields.Datetime.now(),
+            "pkwt_queue_last_error": False,
+            "pkwt_queue_attempts": self.attempts,
+        })
+        record._log_pkwt_queue_step(
+            status_state="success",
+            response="Queued PKWT generation completed successfully.",
+            status_code="200",
+            payload=payload or record._build_pkwt_queue_payload(),
+        )
 
     @api.model
     def cron_send(self):
-        # Implement your real HTTP POST here with retries/backoff + API key header
-        for q in self.search([("status","=","new")], limit=50):
-            q.write({"status": "sent", "last_response": "SIMULATED"})
+        queue_domain = [
+            ("status", "in", ["new", "error"]),
+            ("attempts", "<", 10),
+            "|",
+            ("available_at", "=", False),
+            ("available_at", "<=", fields.Datetime.now()),
+        ]
+        q = self.sudo().search(queue_domain, limit=1, order="available_at asc, id asc")
+        if not q:
+            return True
+
+        next_delay_minutes = 1
+
+        with self.env.cr.savepoint():
+            q.write({
+                "status": "processing",
+                "attempts": q.attempts + 1,
+            })
+            try:
+                if q.model == "hr.workflow.kontrak" and q.endpoint == "generate_pkwt_letter_gd":
+                    q._process_kontrak_pkwt_queue()
+                else:
+                    raise UserError(_("Unsupported queue endpoint '%s' for model '%s'.") % (q.endpoint, q.model))
+                q.write({
+                    "status": "sent",
+                    "last_response": "SUCCESS",
+                    "available_at": False,
+                })
+            except Exception as exc:
+                error_message = str(exc)
+                retryable = q._is_retryable_error(error_message)
+                retry_delay_minutes = q._get_retry_delay_minutes(error_message)
+                next_delay_minutes = retry_delay_minutes if retryable else 1
+                q.write({
+                    "status": "error",
+                    "last_response": error_message,
+                    "available_at": fields.Datetime.now() + timedelta(minutes=retry_delay_minutes),
+                })
+                if q.model == "hr.workflow.kontrak":
+                    record = self.env[q.model].sudo().browse(q.res_id)
+                    if record.exists():
+                        record.write({
+                            "pkwt_queue_status": "pending" if retryable and q.attempts < 10 else "failed",
+                            "pkwt_queue_processed_at": fields.Datetime.now(),
+                            "pkwt_queue_last_error": error_message,
+                            "pkwt_queue_attempts": q.attempts,
+                        })
+                        payload = {}
+                        if q.payload_json:
+                            try:
+                                payload = json.loads(q.payload_json)
+                            except Exception:
+                                payload = {"raw_payload": q.payload_json}
+                        record._log_pkwt_queue_step(
+                            status_state="failed" if not retryable else "pending",
+                            response=(
+                                error_message
+                                if not retryable
+                                else _("Deferred retry in %(minutes)s minute(s): %(error)s") % {
+                                    "minutes": retry_delay_minutes,
+                                    "error": error_message,
+                                }
+                            ),
+                            status_code="429" if retryable else "500",
+                            payload=payload or record._build_pkwt_queue_payload(),
+                        )
+
+        remaining_queue = self.sudo().search_count([
+            ("status", "in", ["new", "error"]),
+            ("attempts", "<", 10),
+        ])
+        if remaining_queue:
+            self._schedule_sender_cron(delay_minutes=next_delay_minutes)
+        return True
             
 
 class HrWorkflowKontrakCron(models.AbstractModel):

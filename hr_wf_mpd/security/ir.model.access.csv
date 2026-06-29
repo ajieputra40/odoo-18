@@ -1,6 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_hr_wf_mpd_user,hr.workflow.mpd user,model_hr_workflow_mpd,base.group_user,1,1,1,0
 access_hr_wf_mpd_hr_region,hr.workflow.mpd HR Region,model_hr_workflow_mpd,hr_wf_mpd.group_hr_region,1,1,1,0
+access_hr_wf_mpd_pmo,hr.workflow.mpd PMO,model_hr_workflow_mpd,mpp_project_budget.group_mpp_pmo,1,1,1,0
 access_hr_wf_mpd_ir,hr.workflow.mpd IR,model_hr_workflow_mpd,hr_wf_kontrak.group_ir,1,1,1,0
 access_hr_wf_mpd_admin_project,hr.workflow.mpd Admin Project,model_hr_workflow_mpd,hr_wf_super_admin.group_admin_project,1,1,1,0
 access_hr_greatday_company_user,hr.greatday.company user,model_hr_greatday_company,base.group_user,1,0,0,0

@@ -211,10 +211,16 @@ class HRWorkflowExitClearance(models.Model):
     def _compute_allowed_employees(self):
         HrEmployee = self.env["hr.employee"]
         ir_group = self.env.ref("hr_wf_kontrak.group_ir", raise_if_not_found=False)
+        logistics_group = self.env.ref("hr_wf_mpd.group_logistics", raise_if_not_found=False)
 
         for rec in self:
-            # IR / Super Admin -> boleh pilih semua employee
-            if (ir_group and ir_group in self.env.user.groups_id) or rec._is_super_admin() or rec._is_project_admin():
+            # IR / Logistics / privileged admin users -> boleh pilih semua employee
+            if (
+                (ir_group and ir_group in self.env.user.groups_id)
+                or (logistics_group and logistics_group in self.env.user.groups_id)
+                or rec._is_super_admin()
+                or rec._is_project_admin()
+            ):
                 rec.allowed_employee_ids = HrEmployee.search([])
                 continue
 

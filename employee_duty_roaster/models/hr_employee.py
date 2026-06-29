@@ -564,6 +564,11 @@ class HrEmployee(models.Model):
             job = self.env["hr.job"].create({"name": pos_name})
         return job.id
 
+    def _normalize_greatday_cost_code(self, cost_code):
+        if not cost_code:
+            return False
+        return str(cost_code).replace("_", " ").strip()
+
     def _process_greatday_employee_batch(self, batch, synced_gd_ids=None, synced_niks=None):
         synced_gd_ids = synced_gd_ids if synced_gd_ids is not None else set()
         synced_niks = synced_niks if synced_niks is not None else set()
@@ -600,7 +605,7 @@ class HrEmployee(models.Model):
                 "x_date_joined": self.env["hr.greatday.connector"]._parse_date(emp.get("employmentStartDate")),
                 "x_exit_date": self.env["hr.greatday.connector"]._parse_date(emp.get("employmentEndDate")),
                 "x_contract_end_date": self.env["hr.greatday.connector"]._parse_date(emp.get("employmentEndDate")),
-                "x_project_code": emp.get("customfield3"),
+                "x_project_code": self._normalize_greatday_cost_code(emp.get("costCode")),
                 "x_project_name": emp.get("customfield4"),
                 "department_id": dept_id,
                 "job_id": job_id,

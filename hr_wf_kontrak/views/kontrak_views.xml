@@ -72,6 +72,11 @@
             <field name="route_type"/>
             <field name="pkwt_template_id"
               invisible="state not in ('ir','done')"/>
+            <field name="pkwt_queue_status" readonly="1" invisible="state not in ('done','ir')"/>
+            <field name="pkwt_queue_attempts" readonly="1" invisible="state not in ('done','ir')"/>
+            <field name="pkwt_queue_requested_at" readonly="1" invisible="state not in ('done','ir')"/>
+            <field name="pkwt_queue_processed_at" readonly="1" invisible="state not in ('done','ir')"/>
+            <field name="pkwt_queue_last_error" readonly="1" invisible="state not in ('done','ir')"/>
           </group>
           <group string="Approvers (computed)">
             <field name="l1_user_id" readonly="1"/>
