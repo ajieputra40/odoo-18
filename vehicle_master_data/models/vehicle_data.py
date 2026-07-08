@@ -19,9 +19,15 @@ class VehicleData(models.Model):
     project_id = fields.Many2one('project.master', string='Project Code')
     project_name = fields.Char(string='Project Name', related='project_id.project_name', store=True)
 
-    employee_id = fields.Many2one('hr.employee', string='NIK',
-                                  domain="[('x_nik_karyawan', '!=', False)]")
+    employee_id = fields.Many2one(
+        'hr.employee',
+        string='Karyawan',
+        required=True,
+        domain="[('x_nik_karyawan', '!=', False)]",
+        help='Assign kendaraan ke field team agar bisa dipilih di E-OPEX.',
+    )
     employee_name = fields.Char(string='Name', compute='_compute_employee_name', store=True)
+    last_kilometer = fields.Float(string='Last Kilometer')
 
     remark = fields.Text(string='Remark')
 

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="eopex_dashboard.Main">
+        <div class="o_eopex_dashboard">
+            <div class="o_eopex_shell" t-if="this.state.data">
+                <section class="o_eopex_hero">
+                    <div>
+                        <div class="o_eopex_eyebrow">Aventis E-OPEX</div>
+                        <h1>Dashboard Field Team</h1>
+                        <p t-if="this.state.data.project_name">
+                            <t t-esc="this.state.data.employee_name"/> |
+                            <t t-esc="this.state.data.project_code"/> -
+                            <t t-esc="this.state.data.project_name"/>
+                        </p>
+                    </div>
+                    <div class="o_eopex_actions">
+                        <button t-if="this.state.data.can_open_my_requests" type="button" class="btn btn-primary" t-on-click="openMyRequests">Request Saya</button>
+                        <button t-if="this.state.data.can_open_settlement" type="button" class="btn btn-secondary" t-on-click="openSettlement">Settlement</button>
+                        <button t-if="this.state.data.can_open_notification" type="button" class="btn btn-secondary" t-on-click="openNotifications">Notifikasi</button>
+                        <button t-if="this.state.data.can_open_admin_queue" type="button" class="btn btn-secondary" t-on-click="openAdminQueue">Queue Approval</button>
+                        <button t-if="this.state.data.can_open_l2_queue" type="button" class="btn btn-secondary" t-on-click="openL2Queue">Queue L2</button>
+                        <button t-if="this.state.data.can_open_all_requests" type="button" class="btn btn-secondary" t-on-click="openAllRequests">Semua Request</button>
+                    </div>
+                </section>
+
+                <section class="o_eopex_cards">
+                    <article class="o_eopex_card">
+                        <span>Saldo Saat Ini</span>
+                        <strong t-esc="this.state.data.current_balance"/>
+                    </article>
+                    <article class="o_eopex_card">
+                        <span>Total Fuel</span>
+                        <strong t-esc="this.state.data.total_fuel"/>
+                    </article>
+                    <article class="o_eopex_card">
+                        <span>Total Request</span>
+                        <strong t-esc="this.state.data.request_count"/>
+                    </article>
+                    <article class="o_eopex_card">
+                        <span>Menunggu Proses</span>
+                        <strong t-esc="this.state.data.pending_count"/>
+                    </article>
+                </section>
+
+                <section class="o_eopex_panels">
+                    <article class="o_eopex_panel">
+                        <header>
+                            <h2>Riwayat Nilai</h2>
+                        </header>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Request</th>
+                                    <th>Arah</th>
+                                    <th>Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.value_history" t-as="line" t-key="line['request_name'] + line['direction'] + line['date']">
+                                    <td t-esc="line['date']"/>
+                                    <td>
+                                        <div t-esc="line['request_name']"/>
+                                        <small t-esc="line['request_type']"/>
+                                    </td>
+                                    <td>
+                                        <span class="o_eopex_badge"
+                                              t-esc="line['direction']"
+                                              t-att-style="'background:%s;' % line['direction_color']"/>
+                                    </td>
+                                    <td t-esc="line['amount']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="o_eopex_panel">
+                        <header>
+                            <h2>Riwayat Fuel</h2>
+                        </header>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Project</th>
+                                    <th>Arah</th>
+                                    <th>Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.fuel_history" t-as="line" t-key="line['request_name'] + line['direction'] + line['date'] + '_fuel'">
+                                    <td t-esc="line['date']"/>
+                                    <td t-esc="line['request_type']"/>
+                                    <td t-esc="line['project_code']"/>
+                                    <td>
+                                        <span class="o_eopex_badge"
+                                              t-esc="line['direction']"
+                                              t-att-style="'background:%s;' % line['direction_color']"/>
+                                    </td>
+                                    <td t-esc="line['amount']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_eopex_dashboard" model="ir.actions.client">
+        <field name="name">E-OPEX Dashboard</field>
+        <field name="tag">eopex_dashboard.main</field>
+    </record>
+
+    <menuitem id="menu_eopex_dashboard_root"
+              name="E-OPEX Dashboard"
+              action="action_eopex_dashboard"
+              sequence="88"
+              groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2,aventis_e_opex.group_aventis_e_opex_field_team"/>
+</odoo>

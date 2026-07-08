@@ -1,0 +1,19 @@
+<odoo>
+    <record id="action_aventis_e_opex_guide_app" model="ir.actions.act_window">
+        <field name="name">Aventis E-OPEX Guide</field>
+        <field name="res_model">aventis.e.opex.guide.app</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="aventis_e_opex_guide.view_aventis_e_opex_guide_app_search"/>
+    </record>
+
+    <record id="action_aventis_e_opex_guide_flow" model="ir.actions.act_window">
+        <field name="name">Guide Flows</field>
+        <field name="res_model">aventis.e.opex.guide.flow</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="aventis_e_opex_guide.view_aventis_e_opex_guide_flow_search"/>
+    </record>
+
+    <menuitem id="menu_aventis_e_opex_guide_root" name="Aventis E-OPEX Guide" sequence="91" groups="base.group_user"/>
+    <menuitem id="menu_aventis_e_opex_guide_apps" name="Guide" parent="menu_aventis_e_opex_guide_root" action="action_aventis_e_opex_guide_app" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_aventis_e_opex_guide_flows" name="Guide Flows" parent="menu_aventis_e_opex_guide_root" action="action_aventis_e_opex_guide_flow" sequence="20" groups="base.group_system"/>
+</odoo>

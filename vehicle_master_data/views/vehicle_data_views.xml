@@ -13,6 +13,7 @@
                         <field name="project_name" readonly="1"/>
                         <field name="employee_id"/>
                         <field name="employee_name" readonly="1"/>
+                        <field name="last_kilometer"/>
                         <field name="remark"/>
                     </group>
                 </sheet>
@@ -30,6 +31,8 @@
                 <field name="vendor_id"/>
                 <field name="project_id"/>
                 <field name="employee_id"/>
+                <field name="employee_name"/>
+                <field name="last_kilometer"/>
                 <field name="remark"/>
                 <field name="create_date"/>
                 <field name="write_date"/>

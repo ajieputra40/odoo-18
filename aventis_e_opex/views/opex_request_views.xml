@@ -6,11 +6,17 @@
             <list>
                 <field name="name"/>
                 <field name="requester_user_id"/>
+                <field name="project_code"/>
                 <field name="project_name"/>
                 <field name="pm_id"/>
-                <field name="request_type"/>
+                <field name="activity_label" string="Aktivitas"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="request_type_label" string="Jenis Request"/>
                 <field name="request_amount"/>
-                <field name="state"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="police_number" optional="show"/>
+                <field name="state_label" string="Status"/>
             </list>
         </field>
     </record>
@@ -22,18 +28,26 @@
             <search>
                 <field name="name"/>
                 <field name="requester_user_id"/>
+                <field name="project_code"/>
                 <field name="project_name"/>
                 <field name="pm_id"/>
+                <field name="activity"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
                 <field name="request_type"/>
-                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
-                <filter string="L1 Approved" name="l1_approved" domain="[('state', '=', 'l1_approved')]"/>
-                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
-                <filter string="Settlement Submitted" name="settlement_submitted" domain="[('state', '=', 'settlement_submitted')]"/>
+                <field name="vehicle_id"/>
+                <field name="police_number"/>
+                <filter string="Diajukan" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Disetujui L1" name="l1_approved" domain="[('state', '=', 'l1_approved')]"/>
+                <filter string="Disetujui" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Settlement Diajukan" name="settlement_submitted" domain="[('state', '=', 'settlement_submitted')]"/>
                 <group expand="1" string="Group By">
                     <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Requester" name="group_requester" context="{'group_by': 'requester_user_id'}"/>
-                    <filter string="Project" name="group_project" context="{'group_by': 'project_name'}"/>
-                    <filter string="PM" name="group_pm" context="{'group_by': 'pm_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'pm_id'}"/>
+                    <filter string="Project Code" name="group_project_code" context="{'group_by': 'project_code'}"/>
+                    <filter string="Activity" name="group_activity" context="{'group_by': 'activity'}"/>
+                    <filter string="Jenis Request" name="group_request_type" context="{'group_by': 'request_type'}"/>
                 </group>
             </search>
         </field>
@@ -45,33 +59,45 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_capture_request_location" string="Capture Lokasi Request" type="object" class="btn-secondary" invisible="state != 'draft'" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
                     <button name="action_submit_request" string="Submit Request" type="object" class="btn-primary" invisible="state != 'draft'" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
-                    <button name="action_l1_approve" string="L1 Approve" type="object" class="btn-primary" invisible="state != 'submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_l1_approve" string="Approve L1" type="object" class="btn-primary" invisible="state != 'submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
                     <button name="action_reject" string="Reject" type="object" class="btn-secondary" invisible="state not in ['submitted','settlement_submitted']" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
-                    <button name="action_l2_approve" string="L2 Approve" type="object" class="btn-primary" invisible="state != 'l1_approved' or request_type != 'special_request'" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
+                    <button name="action_l2_approve" string="Approve L2" type="object" class="btn-primary" invisible="state != 'l1_approved' or request_type != 'special_request'" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
                     <button name="action_reject" string="Reject" type="object" class="btn-secondary" invisible="state != 'l1_approved' or request_type != 'special_request'" groups="aventis_e_opex.group_aventis_e_opex_l2"/>
+                    <button name="action_capture_settlement_location" string="Capture Lokasi Settlement" type="object" class="btn-secondary" invisible="state not in ['approved','settlement_returned']" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
                     <button name="action_submit_settlement" string="Submit Settlement" type="object" class="btn-primary" invisible="state not in ['approved','settlement_returned']" groups="aventis_e_opex.group_aventis_e_opex_field_team"/>
-                    <button name="action_admin_complete" string="Complete" type="object" class="btn-primary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
-                    <button name="action_reject" string="Return Settlement" type="object" class="btn-secondary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_admin_complete" string="Selesaikan" type="object" class="btn-primary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
+                    <button name="action_reject" string="Kembalikan Settlement" type="object" class="btn-secondary" invisible="state != 'settlement_submitted'" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,l1_approved,approved,settlement_submitted,completed,rejected"/>
                 </header>
                 <sheet>
                     <group>
-                        <group string="Request Information">
+                        <group string="Informasi Request">
                             <field name="name" readonly="1"/>
                             <field name="requester_user_id" readonly="1"/>
                             <field name="requester_employee_id" readonly="1"/>
-                            <field name="project_name" readonly="state != 'draft'"/>
                             <field name="pm_id" readonly="state != 'draft'"/>
-                            <field name="request_type" readonly="state != 'draft'"/>
+                            <field name="project_code" readonly="1"/>
+                            <field name="project_name" readonly="1"/>
+                            <field name="activity_label" readonly="1"/>
+                            <field name="period_start" readonly="state != 'draft'"/>
+                            <field name="period_end" readonly="state != 'draft'"/>
+                            <field name="request_type" readonly="state != 'draft'" invisible="state != 'draft'"/>
+                            <field name="request_type_label" readonly="1" invisible="state == 'draft'"/>
                         </group>
-                        <group string="Request Details">
+                        <group string="Detail Request">
                             <field name="request_amount" readonly="state != 'draft'"/>
-                            <field name="activity" readonly="state != 'draft'"/>
-                            <field name="period" readonly="state != 'draft'"/>
-                            <field name="police_number_id" readonly="state != 'draft'"/>
+                            <field name="vehicle_id" readonly="state != 'draft'"/>
+                            <field name="police_number" readonly="1"/>
+                            <field name="vehicle_last_kilometer" readonly="1"/>
                             <field name="request_description" readonly="state != 'draft'"/>
                         </group>
+                    </group>
+
+                    <group string="Lokasi Submit Request">
+                        <field name="request_submit_latitude" readonly="1"/>
+                        <field name="request_submit_longitude" readonly="1"/>
                     </group>
 
                     <notebook>
@@ -79,6 +105,7 @@
                             <group>
                                 <field name="admin_note" groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2"/>
                                 <field name="rejection_reason" groups="aventis_e_opex.group_aventis_e_opex_admin,aventis_e_opex.group_aventis_e_opex_l2"/>
+                                <field name="transfer_evidence_attachment_ids" widget="many2many_binary" readonly="state not in ['submitted']" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
                                 <field name="l1_approved_by" readonly="1"/>
                                 <field name="l1_approved_date" readonly="1"/>
                                 <field name="l2_approved_by" readonly="1"/>
@@ -94,6 +121,10 @@
                                 <field name="settlement_submitted_date" readonly="1"/>
                                 <field name="settlement_review_note" groups="aventis_e_opex.group_aventis_e_opex_admin"/>
                             </group>
+                            <group string="Lokasi Submit Settlement">
+                                <field name="settlement_submit_latitude" readonly="1"/>
+                                <field name="settlement_submit_longitude" readonly="1"/>
+                            </group>
                             <field name="settlement_line_ids" readonly="state not in ['approved','settlement_returned']">
                                 <list editable="bottom">
                                     <field name="site_id"/>
@@ -101,9 +132,37 @@
                                     <field name="note"/>
                                 </list>
                             </field>
-                            <group>
-                                <div class="o_form_label">Settlement evidence can be more than one attachment, but at least one file is required.</div>
-                                <field name="settlement_evidence_attachment_ids" widget="many2many_binary" readonly="state not in ['approved','settlement_returned']"/>
+                            <group string="Bukti Settlement">
+                                <div class="o_form_label">
+                                    Bukti settlement mengikuti jenis request. Upload file wajib, capture lokasi opsional sementara.
+                                </div>
+                                <field name="settlement_evidence_line_ids" readonly="state not in ['approved','settlement_returned']">
+                                    <list create="0" delete="0">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="evidence_label" readonly="1"/>
+                                        <field name="attachment_file" widget="image" class="oe_avatar"/>
+                                        <field name="attachment_filename" invisible="1"/>
+                                        <field name="latitude" readonly="1"/>
+                                        <field name="longitude" readonly="1"/>
+                                        <field name="captured_at" readonly="1"/>
+                                        <button name="action_capture_location" string="Capture Lokasi" type="object" class="btn-secondary"/>
+                                        <field name="note"/>
+                                    </list>
+                                    <form string="Bukti Settlement">
+                                        <group>
+                                            <field name="evidence_label" readonly="1"/>
+                                            <field name="attachment_file" widget="image" class="oe_avatar"/>
+                                            <field name="attachment_filename" invisible="1"/>
+                                            <field name="latitude" readonly="1"/>
+                                            <field name="longitude" readonly="1"/>
+                                            <field name="captured_at" readonly="1"/>
+                                            <field name="note"/>
+                                        </group>
+                                        <footer>
+                                            <button name="action_capture_location" string="Capture Lokasi" type="object" class="btn-primary"/>
+                                        </footer>
+                                    </form>
+                                </field>
                             </group>
                         </page>
 
@@ -111,6 +170,9 @@
                             <group>
                                 <field name="total_settlement_lines" readonly="1"/>
                                 <field name="total_site_count" readonly="1"/>
+                                <field name="total_evidence_count" readonly="1"/>
+                                <field name="current_balance_amount" readonly="1"/>
+                                <field name="total_fuel_amount" readonly="1"/>
                                 <field name="reviewed_by" readonly="1"/>
                                 <field name="reviewed_date" readonly="1"/>
                             </group>

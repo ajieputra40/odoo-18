@@ -1,0 +1,126 @@
+<odoo>
+    <record id="aventis_e_opex_guide_app_main" model="aventis.e.opex.guide.app">
+        <field name="sequence">10</field>
+        <field name="name">Aventis E-OPEX</field>
+        <field name="code">AVENTIS_E_OPEX</field>
+        <field name="module_name">aventis_e_opex</field>
+        <field name="menu_root">Aventis E-OPEX</field>
+        <field name="audience">Field Team, Admin Approver, L2 Approver</field>
+        <field name="summary">Panduan penggunaan Aventis E-OPEX untuk alur request, approval, settlement, dan master data.</field>
+        <field name="overview_html" type="html">
+            <div>
+                <p><strong>Alur utama E-OPEX</strong>: Draft Request - Submitted - L1 Approved / Approved - Settlement Submitted - Completed.</p>
+                <p>Special Request melewati approval tambahan di level L2. Master data project, activity, period, site, dan police number harus tersedia sebelum transaksi dipakai field team.</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="aventis_e_opex_guide_flow_01" model="aventis.e.opex.guide.flow">
+        <field name="app_id" ref="aventis_e_opex_guide_app_main"/>
+        <field name="sequence">10</field>
+        <field name="name">Main Flow</field>
+        <field name="menu_path">Aventis E-OPEX</field>
+        <field name="access_note">Semua role.</field>
+        <field name="trigger_note">Dipakai untuk memahami alur end-to-end E-OPEX.</field>
+        <field name="objective">Menjelaskan proses dari request sampai settlement selesai.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Admin menyiapkan master data: Project, Site, dan Police Number.</li>
+                    <li>Field team membuat request baru.</li>
+                    <li>Admin melakukan L1 approval.</li>
+                    <li>Special Request lanjut ke approval L2.</li>
+                    <li>Setelah approved, field team mengirim settlement.</li>
+                    <li>Admin review settlement lalu complete.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="aventis_e_opex_guide_flow_02" model="aventis.e.opex.guide.flow">
+        <field name="app_id" ref="aventis_e_opex_guide_app_main"/>
+        <field name="sequence">20</field>
+        <field name="name">Admin Master Data</field>
+        <field name="menu_path">Aventis E-OPEX / Master Data</field>
+        <field name="access_note">Role utama: Aventis E-OPEX Admin.</field>
+        <field name="trigger_note">Dipakai sebelum transaksi jalan atau saat ada perubahan data.</field>
+        <field name="objective">Menjelaskan data master yang wajib disiapkan admin.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka Project Master dan isi project code, project name, E-OPEX activity, period start, dan period end.</li>
+                    <li>Buka Site Master lalu buat daftar site yang valid untuk settlement.</li>
+                    <li>Buka Police Number Master lalu hubungkan kendaraan ke employee yang sesuai.</li>
+                    <li>Pastikan employee field team sudah terhubung ke project yang benar pada master employee.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="aventis_e_opex_guide_flow_03" model="aventis.e.opex.guide.flow">
+        <field name="app_id" ref="aventis_e_opex_guide_app_main"/>
+        <field name="sequence">30</field>
+        <field name="name">Field Team Request and Settlement</field>
+        <field name="menu_path">Aventis E-OPEX Field Team / Request Menu and Settlement Menu</field>
+        <field name="access_note">Role utama: Aventis E-OPEX Field Team.</field>
+        <field name="trigger_note">Dipakai saat membuat request dan settlement.</field>
+        <field name="objective">Menjelaskan langkah field team dari request sampai submit settlement.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <p><strong>Request</strong></p>
+                <ol>
+                    <li>Buka Request Menu lalu buat data baru.</li>
+                    <li>Sistem mengambil project, activity, dan period dari project employee.</li>
+                    <li>Isi request type, request amount, police number, dan request description.</li>
+                    <li>Klik Submit Request.</li>
+                </ol>
+                <p><strong>Settlement</strong></p>
+                <ol>
+                    <li>Setelah request approved, buka Settlement Menu.</li>
+                    <li>Isi kilometer, note settlement, dan tambahkan line settlement.</li>
+                    <li>Pilih Site dari master data lalu isi TT / WO.</li>
+                    <li>Upload minimal satu evidence dan klik Submit Settlement.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="aventis_e_opex_guide_flow_04" model="aventis.e.opex.guide.flow">
+        <field name="app_id" ref="aventis_e_opex_guide_app_main"/>
+        <field name="sequence">40</field>
+        <field name="name">Admin Approval and Settlement Review</field>
+        <field name="menu_path">Aventis E-OPEX / L1 / Settlement Queue and All Requests</field>
+        <field name="access_note">Role utama: Aventis E-OPEX Admin.</field>
+        <field name="trigger_note">Dipakai saat review request baru atau settlement submitted.</field>
+        <field name="objective">Menjelaskan tindakan admin pada approval queue dan settlement review.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka L1 / Settlement Queue.</li>
+                    <li>Review request submitted, lalu L1 Approve atau Reject.</li>
+                    <li>Review settlement submitted, lalu Return Settlement atau Complete.</li>
+                    <li>Gunakan All Requests untuk melihat riwayat seluruh transaksi.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+
+    <record id="aventis_e_opex_guide_flow_05" model="aventis.e.opex.guide.flow">
+        <field name="app_id" ref="aventis_e_opex_guide_app_main"/>
+        <field name="sequence">50</field>
+        <field name="name">L2 Approval</field>
+        <field name="menu_path">Aventis E-OPEX / L2 Queue</field>
+        <field name="access_note">Role utama: Aventis E-OPEX L2.</field>
+        <field name="trigger_note">Dipakai saat Special Request sudah lolos L1.</field>
+        <field name="objective">Menjelaskan approval khusus untuk Special Request.</field>
+        <field name="detail_html" type="html">
+            <div>
+                <ol>
+                    <li>Buka L2 Queue.</li>
+                    <li>Review request dengan status L1 Approved dan tipe Special Request.</li>
+                    <li>Jika sesuai, klik L2 Approve. Jika tidak sesuai, klik Reject.</li>
+                </ol>
+            </div>
+        </field>
+    </record>
+</odoo>

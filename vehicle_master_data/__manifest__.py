@@ -7,6 +7,7 @@
     'data': [
         'views/vehicle_data_views.xml',
         'views/project_master_views.xml',
+        'views/hr_employee_views.xml',
         'security/ir.model.access.csv',
         'views/vendor_master_views.xml',
     ],

@@ -400,6 +400,44 @@ class HrWorkflowKontrak(models.Model):
                 subtype_xmlid="mail.mt_note",
             )
 
+    def _send_contract_renewal_email(self):
+        for rec in self:
+            employee = rec.employee_id
+            email_to = employee.work_email or employee.x_personal_email
+            if not email_to:
+                continue
+
+            employee_name = employee.name or "-"
+            employee_nik = employee.x_nik_karyawan or "-"
+            subject = _("Informasi Renewal Contract")
+            body = f"""
+            Dear Bapak/Ibu {employee_name} ({employee_nik}),<br/><br/>
+
+            Dengan ini kami informasikan bahwa renewal contract Bapak/Ibu telah dikirimkan. Untuk pengecekan contract silakan dicek melalui GreatDay &gt; profile GD &gt; my profile &gt; employment data &gt; letter.<br/><br/>
+
+            Mohon untuk ditandatangani kontrak tsb dan dikirimkan kembali ke email Industrial Relationship &lt;<a href="mailto:industrial.relationship@pmt.co.id">industrial.relationship@pmt.co.id</a>&gt; disertai dengan nama lengkap dan NIK karyawan Bapak/Ibu.<br/><br/>
+
+            Demikian yang dapat kami sampaikan, terima kasih.<br/><br/>
+
+            Regards,<br/>
+            Industrial Relation
+            """
+
+            mail_values = {
+                "subject": subject,
+                "body_html": body,
+                "email_to": email_to,
+                "email_cc": "industrial.relationship@pmt.co.id",
+                "email_from": "no-reply@pmt.co.id",
+                "auto_delete": True,
+            }
+
+            try:
+                self.env["mail.mail"].sudo().create(mail_values).send()
+                _logger.info("📧 Renewal contract email sent to %s for %s", email_to, rec.name)
+            except Exception as exc:
+                _logger.warning("⚠️ Failed sending renewal contract email to %s: %s", email_to, exc)
+
     def _build_pkwt_queue_payload(self):
         self.ensure_one()
         return {
@@ -1344,6 +1382,7 @@ class HrWorkflowKontrak(models.Model):
             "pkwt_queue_processed_at": fields.Datetime.now(),
             "pkwt_queue_last_error": False,
         })
+        self._send_contract_renewal_email()
         _log_pkwt("success", "GreatDay PKWT Letter generated and published successfully.", 200)
 
         return {

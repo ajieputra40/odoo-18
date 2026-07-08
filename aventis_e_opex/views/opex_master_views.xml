@@ -1,7 +1,40 @@
 <odoo>
-    <record id="view_aventis_opex_pm_tree" model="ir.ui.view">
-        <field name="name">aventis.opex.pm.tree</field>
-        <field name="model">aventis.opex.pm</field>
+    <record id="action_aventis_opex_project_master" model="ir.actions.act_window">
+        <field name="name">Project Master</field>
+        <field name="res_model">project.master</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_project_master_form_opex" model="ir.ui.view">
+        <field name="name">project.master.form.opex</field>
+        <field name="model">project.master</field>
+        <field name="inherit_id" ref="vehicle_master_data.view_project_master_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description']" position="after">
+                <field name="opex_activity"/>
+                <field name="opex_period_start"/>
+                <field name="opex_period_end"/>
+                <field name="opex_period_label" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_master_tree_opex" model="ir.ui.view">
+        <field name="name">project.master.list.opex</field>
+        <field name="model">project.master</field>
+        <field name="inherit_id" ref="vehicle_master_data.view_project_master_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='project_name']" position="after">
+                <field name="opex_activity" optional="show"/>
+                <field name="opex_period_start" optional="show"/>
+                <field name="opex_period_end" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_aventis_opex_site_tree" model="ir.ui.view">
+        <field name="name">aventis.opex.site.tree</field>
+        <field name="model">aventis.opex.site</field>
         <field name="arch" type="xml">
             <list>
                 <field name="code"/>
@@ -11,9 +44,9 @@
         </field>
     </record>
 
-    <record id="view_aventis_opex_pm_form" model="ir.ui.view">
-        <field name="name">aventis.opex.pm.form</field>
-        <field name="model">aventis.opex.pm</field>
+    <record id="view_aventis_opex_site_form" model="ir.ui.view">
+        <field name="name">aventis.opex.site.form</field>
+        <field name="model">aventis.opex.site</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
@@ -27,9 +60,9 @@
         </field>
     </record>
 
-    <record id="action_aventis_opex_pm" model="ir.actions.act_window">
-        <field name="name">PM Master</field>
-        <field name="res_model">aventis.opex.pm</field>
+    <record id="action_aventis_opex_site" model="ir.actions.act_window">
+        <field name="name">Site Master</field>
+        <field name="res_model">aventis.opex.site</field>
         <field name="view_mode">list,form</field>
     </record>
 
@@ -39,7 +72,10 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="vehicle_last_kilometer"/>
                 <field name="employee_id"/>
+                <field name="project_code"/>
                 <field name="project_name"/>
                 <field name="active"/>
             </list>
@@ -54,8 +90,11 @@
                 <sheet>
                     <group>
                         <field name="name"/>
+                        <field name="vehicle_id"/>
+                        <field name="vehicle_last_kilometer" readonly="1"/>
                         <field name="employee_id"/>
                         <field name="user_id" readonly="1"/>
+                        <field name="project_code" readonly="1"/>
                         <field name="project_name" readonly="1"/>
                         <field name="note"/>
                         <field name="active"/>

@@ -1,5 +1,6 @@
-from odoo import models
+from odoo import fields, models
 
 class HREmployee(models.Model):
     _inherit = 'hr.employee'
-    # _rec_name = 'x_nik_karyawan'
+
+    x_nik_karyawan = fields.Char(string='NIK Karyawan')
